@@ -146,7 +146,7 @@ footer { width: min(1080px, calc(100% - 48px)); margin: 96px auto 0; padding: 24
 .tl-scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; }
 .tl-scroll::-webkit-scrollbar { display: none; }
 .tl-scroll.dragging { cursor: grabbing; user-select: none; }
-.tl-scroll.dragging .entry * { pointer-events: none; }
+.tl-scroll.dragging .entry { pointer-events: none; }
 .tl-scroll:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .tl-inner { position: relative; }
 .tl-axis { position: relative; height: 37px; border-bottom: 1px solid var(--line); }
@@ -158,16 +158,13 @@ footer { width: min(1080px, calc(100% - 48px)); margin: 96px auto 0; padding: 24
 .tl-group h3 { display: none; }
 .tl-rows { position: relative; }
 
-/* Navnet over, feltet under. Navnet blir stående synlig over lange felt når man drar */
-.entry { position: absolute; display: block; height: 34px; pointer-events: none; margin: 0; padding: 0; background: none; border: 0; color: var(--text); font: 500 14px/20px var(--sans); text-align: left; white-space: nowrap; cursor: pointer; -webkit-user-drag: none; }
-.entry .name, .entry .mark { pointer-events: auto; }
-.entry .name { position: sticky; left: 0; display: block; width: fit-content; background: var(--bg); }
-.entry.cut .name { visibility: hidden; }
-.entry .mark { display: block; height: 10px; margin-top: 4px; border-radius: 3px; background: var(--c); }
+/* Navnet står alltid inni boksen, og følger med sammen med fargekanten når man drar */
+.entry { position: absolute; display: block; height: 32px; margin: 0; padding: 0; overflow: clip; background: color-mix(in srgb, var(--c) 9%, #fff); border: 1px solid color-mix(in srgb, var(--c) 45%, #fff); border-radius: 4px; color: var(--text); font: 500 14px/30px var(--sans); text-align: left; white-space: nowrap; cursor: pointer; -webkit-user-drag: none; }
+.entry .name { position: sticky; left: 0; display: block; width: fit-content; padding: 0 12px 0 14px; }
+.entry .name::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--c); }
 .entry:hover .name { text-decoration: underline; text-underline-offset: 3px; }
-.entry.on .mark { outline: 2px solid var(--text); outline-offset: 2px; }
-.entry:focus-visible { outline: 0; }
-.entry:focus-visible .name { outline: 2px solid var(--brass); outline-offset: 2px; }
+.entry.on { outline: 2px solid var(--text); outline-offset: 2px; }
+.entry:focus-visible { outline-offset: 1px; }
 
 .tip { position: fixed; z-index: 120; width: 350px; max-height: calc(100vh - 84px); overflow-y: auto; background: var(--soft); border: 1px solid #c3c8ce; border-radius: 6px; font-size: 14px; line-height: 1.5; box-shadow: 0 10px 32px rgba(21,24,29,.16); }
 .tip:focus { outline: none; }
