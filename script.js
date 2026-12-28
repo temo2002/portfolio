@@ -5,13 +5,12 @@ const $ = (id) => document.getElementById(id);
 const LANG = document.documentElement.lang === "en" ? "en" : "no";
 const ROOT = document.documentElement.dataset.root || "";
 const STR = {
-  no: { ongoing: "pågår", today: "i dag", to: "til", more: "til", go: "klikk for å lese mer →", cats: { work: "Jobb", school: "Skole", hobby: "Hobby" }, empty: "Ingen treff i dette filteret." },
-  en: { ongoing: "ongoing", today: "present", to: "to", more: "more", go: "click to read more →", cats: { work: "Work", school: "School", hobby: "Hobby" }, empty: "No entries match this filter." },
+  no: { ongoing: "pågår", today: "i dag", to: "til", more: "til", go: "Les mer om dette", cats: { work: "Jobb", school: "Skole", hobby: "Hobby" }, empty: "Ingen treff i dette filteret." },
+  en: { ongoing: "ongoing", today: "present", to: "to", more: "more", go: "Read more about this", cats: { work: "Work", school: "School", hobby: "Hobby" }, empty: "No entries match this filter." },
 }[LANG];
 
 // ---------- Små automatikker ----------
 $("year").textContent = new Date().getFullYear();
-$("yearsBiz").textContent = new Date().getFullYear() - 2018; // bedriften startet i 2018
 
 const burger = $("burger"), menu = $("menu");
 burger.addEventListener("click", () => {
@@ -23,10 +22,9 @@ menu.addEventListener("click", (e) => { if (e.target.tagName === "A") { menu.cla
 const io = new IntersectionObserver((entries) => {
   entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-revealed"); io.unobserve(en.target); } });
 }, { threshold: 0.08 });
-document.querySelectorAll(".fade-in").forEach((el) => reduceMotion ? el.classList.add("is-revealed") : io.observe(el));
-// På mobil fader hver boks inn for seg når den kommer til syne, ikke hele seksjonen på en gang
+// Kun på mobil: hver boks fader inn når den kommer til syne. På PC vises alt med en gang.
 if (!reduceMotion && matchMedia("(max-width: 700px)").matches) {
-  document.querySelectorAll(".card, .fact, .step").forEach((el) => { el.classList.add("reveal-card"); io.observe(el); });
+  document.querySelectorAll(".card").forEach((el) => { el.classList.add("reveal-card"); io.observe(el); });
 }
 
 // Skrivemaskin: fraser ligger i data-phrases på elementet, så de kan oversettes
@@ -104,7 +102,7 @@ function layout(items, minYear) {
   items.forEach((it) => {
     it.x = xOf(it.startVal, minYear);
     it.title_ = loc(it, "label") || loc(it, "title");
-    const lab = Math.min(240, Math.round(it.title_.length * 6.6 + 6));
+    const lab = Math.min(240, Math.round(it.title_.length * 7.4 + 6));
     if (it.isRange) {
       it.w = Math.max(xOf(it.endVal, minYear) - it.x, 36);
       it.wMin = it.w;
@@ -231,8 +229,8 @@ function applyFilter() {
 const tip = $("tip");
 function showTip(e, el, pinned = false) {
   const tags = loc(e, "tags") || [];
-  tip.innerHTML = `<span class="tt-cat">${STR.cats[e.category]} · ${fmtDate(e)}${e.status === "ongoing" ? ` · <i class="dot"></i>${STR.ongoing}` : ""}</span>
-    <strong class="tt-title">${esc(loc(e, "title"))}</strong>
+  tip.innerHTML = `<strong class="tt-title">${esc(loc(e, "title"))}</strong>
+    <span class="tt-cat">${STR.cats[e.category]}, ${fmtDate(e)}</span>
     <p>${esc(loc(e, "shortDescription"))}</p>
     ${tags.length ? `<span class="tip-tags">${tags.map((t) => `<i>${esc(t)}</i>`).join("")}</span>` : ""}
     ${e.projectPage ? (pinned ? `<a class="tip-go" href="${pageUrl(e)}">${STR.go}</a>` : `<span class="tip-go">${STR.go}</span>`) : ""}${pinned ? '<button type="button" class="tip-close" aria-label="×">×</button>' : ""}`;

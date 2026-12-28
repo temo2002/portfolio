@@ -358,9 +358,8 @@ def render_page(e0, lang="no"):
 <main class="project-page">
   <a class="back" href="../#{ids["timeline"]}">{ui["back"]}</a>
 
-  <div class="project-meta-row">{" ".join(meta_bits)}</div>
-
   <h1 class="project-title">{esc(e["title"])}</h1>
+  <div class="project-meta-row">{" ".join(meta_bits)}</div>
   <p class="project-lede">{esc(lede)}</p>
   <ul class="tags">{tags}</ul>
   {hero_html}

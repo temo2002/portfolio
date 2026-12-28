@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=fe47fc3c">
+<link rel="stylesheet" href="../style.css?v=9091be64">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/">
@@ -46,89 +46,87 @@
 
 <main id="top">
 
-  <section class="hero fade-in">
+  <section class="hero">
     <div class="hero-text">
-      <p class="eyebrow">electronic systems design · NTNU Trondheim</p>
       <h1>Temmam Nabil Altaie</h1>
       <p class="lead">Electronics student from Lofoten who builds circuits and programs embedded systems. Plays the trumpet on the side. Interested in both technology and people.</p>
       <p class="typed-line">Right now I am thinking about <span id="typed" class="typed" data-phrases='["electronics","filter design","explaining things","leadership and teamwork","trumpet","a summer job in 2027"]'>electronics</span><span class="caret" aria-hidden="true"></span></p>
       <div class="cta">
-        <a class="btn primary" href="#work">selected work ↓</a>
-        <a class="btn" href="#contact">get in touch →</a>
+        <a class="btn primary" href="#work">See selected work</a>
+        <a class="btn" href="#contact">Get in touch</a>
       </div>
     </div>
 
     <aside class="card now">
-      <h2 class="card-title">right now</h2>
+      <h2 class="card-title">Now</h2>
       <dl>
-        <dt>studying</dt><dd>Electronic systems design, bachelor 2024 to 2027</dd>
-        <dt>teaching</dt><dd>Learning assistant in IELS2021 and IELS2022</dd>
-        <dt>leading</dt><dd>Vice president of NTNUI Calisthenics</dd>
-        <dt>playing</dt><dd>Trumpet at funerals, weddings and church services</dd>
-        <dt>from</dt><dd>Lofoten, living in Trondheim</dd>
+        <dt>Studying</dt><dd>Electronic systems design at NTNU, bachelor 2024 to 2027</dd>
+        <dt>Teaching</dt><dd>Learning assistant in IELS2021 and IELS2022</dd>
+        <dt>Leading</dt><dd>Vice president of NTNUI Calisthenics</dd>
+        <dt>Playing</dt><dd>Trumpet at funerals, weddings and church services</dd>
+        <dt>From</dt><dd>Lofoten, living in Trondheim</dd>
       </dl>
-      <canvas id="scope" width="520" height="120" aria-label="Animated signal"></canvas>
-      <p class="scope-label">f = 1.0 kHz · sine + noise</p>
+      <canvas id="scope" role="img" width="520" height="120" aria-label="Animated signal"></canvas>
     </aside>
   </section>
 
-  <section id="work" class="fade-in">
-    <h2 class="sec"><span>01</span> Selected work</h2>
+  <section id="work">
+    <h2 class="sec">Selected work</h2>
     <div class="grid2">
       <article class="card project">
-        <p class="status">group project of three · 2026</p>
         <h3>Object detection for the blind and visually impaired</h3>
+        <p class="status">Group project of three, 2026</p>
         <p>A wearable aid that finds fruit with a camera and shows the direction with a vibration belt and Norwegian speech. I was responsible for the software.</p>
         <ul class="tags"><li>Raspberry Pi 5</li><li>YOLOv8</li><li>ESP32</li><li>Python</li></ul>
-        <p class="more"><a href="../en/projects/2026-01-iels2003-objektdeteksjon-blinde.html">Read more →</a><a href="https://github.com/temo2002/IELS2003_BlindeProsjekt" target="_blank" rel="noopener">GitHub ↗</a></p>
+        <p class="more"><a href="../en/projects/2026-01-iels2003-objektdeteksjon-blinde.html">Read more</a><a href="https://github.com/temo2002/IELS2003_BlindeProsjekt" target="_blank" rel="noopener">GitHub ↗</a></p>
       </article>
       <article class="card project">
-        <p class="status">group project of two · 2025</p>
         <h3>ECG measurement system</h3>
+        <p class="status">Group project of two, 2025</p>
         <p>Analog interface circuit, an ESP32 that computes heart rate and a live view in the browser, from breadboard to a four-layer PCB.</p>
         <ul class="tags"><li>KiCad</li><li>LTspice</li><li>ESP32</li><li>PCB</li></ul>
-        <p class="more"><a href="../en/projects/2025-08-iels2002-ekg-malesystem.html">Read more →</a></p>
+        <p class="more"><a href="../en/projects/2025-08-iels2002-ekg-malesystem.html">Read more</a></p>
       </article>
       <article class="card project">
-        <p class="status">group project of two · 2026</p>
         <h3>Buck converter, 5 V to 1 V</h3>
+        <p class="status">Group project of two, 2026</p>
         <p>Synchronous buck converter with the LTC3807 holding the output within ±30 mV. Two PCB revisions, where the first failed because of a wiring error.</p>
         <ul class="tags"><li>LTC3807</li><li>KiCad</li><li>LTspice</li><li>PCB</li></ul>
-        <p class="more"><a href="../en/projects/2026-02-iels2031-buck-converter.html">Read more →</a></p>
+        <p class="more"><a href="../en/projects/2026-02-iels2031-buck-converter.html">Read more</a></p>
       </article>
       <article class="card project">
-        <p class="status">own project · 2025</p>
         <h3>Drivers for the STM32F411RE</h3>
+        <p class="status">Own project, 2025</p>
         <p>Drivers for GPIO, I2C, SPI and USART written from scratch in C, without HAL, with example programs.</p>
         <ul class="tags"><li>C</li><li>STM32</li><li>I2C</li><li>SPI</li></ul>
-        <p class="more"><a href="../en/projects/2025-08-stm32f411-drivere.html">Read more →</a><a href="https://github.com/temo2002/stm32f411-bare-metal-drivers" target="_blank" rel="noopener">GitHub ↗</a></p>
+        <p class="more"><a href="../en/projects/2025-08-stm32f411-drivere.html">Read more</a><a href="https://github.com/temo2002/stm32f411-bare-metal-drivers" target="_blank" rel="noopener">GitHub ↗</a></p>
       </article>
     </div>
 
     <h3 class="subhead">Alongside my studies</h3>
     <div class="card alongside">
       <div class="al-item">
-        <p class="status">ongoing · 2026 to present</p>
         <h3>Learning assistant</h3>
+        <p class="status">2026 to present</p>
         <p>Guides fellow students in electronics courses at NTNU, in IELS2021 and IELS2022. Has also held own crash courses in C programming and analog electronics with filter design.</p>
       </div>
       <div class="al-item">
-        <p class="status">ongoing · vice president since Jan 2026</p>
         <h3>NTNUI Calisthenics</h3>
+        <p class="status">Vice president since Jan 2026</p>
         <p>Vice president of a group with over 200 athletes. Coordinates a team of 14 coaches and keeps the community running, from planning to the practical side of the training sessions.</p>
       </div>
       <div class="al-item">
-        <p class="status">own business · since 2018</p>
         <h3>Trompet ved Altaie</h3>
+        <p class="status">Own business since 2018</p>
         <p>Trumpeter for funerals, weddings and church services. Small ceremonies where timing, calm and listening are what count.</p>
-        <p class="more"><a href="../en/projects/2018-trompet-ved-altaie.html">Read more →</a></p>
+        <p class="more"><a href="../en/projects/2018-trompet-ved-altaie.html">Read more</a></p>
       </div>
     </div>
   </section>
 
 
-  <section id="timeline" class="fade-in">
-    <h2 class="sec"><span>02</span> Timeline</h2>
+  <section id="timeline">
+    <h2 class="sec">Timeline</h2>
     <p class="muted tl-intro" id="tlIntro" data-touch="Swipe sideways and tap an entry for details.">Each row is something I have worked on. Size and weight show how much it meant. Hover for details.</p>
     <div class="filters" id="filters" role="group" aria-label="Filter the timeline">
       <button class="filter-chip on" data-filter="all">All</button>
@@ -143,8 +141,8 @@
     <div class="tip" id="tip" role="tooltip" hidden></div>
   </section>
 
-  <section id="about" class="fade-in">
-    <h2 class="sec"><span>03</span> About me</h2>
+  <section id="about">
+    <h2 class="sec">About me</h2>
     <div class="about">
       <div class="about-text">
         <p>I grew up in Lofoten, and my interest in electronics started early, with my dad as the biggest source of inspiration. The road here was still a bit winding: sports studies in upper secondary school, military service in the King's Guard, six months as a substitute teacher, then a preparatory science course, then a bachelor in electronic systems design at NTNU. I think that road is why I am good at explaining. I remember well what it is like not to understand it yet. My time in the military, in the King's Guard 3rd Company, taught me discipline, order and precision, which I bring into my engineering work.</p>
@@ -153,29 +151,23 @@
       </div>
       <div class="about-side">
         <figure class="about-photo"><img src="../img/portrett.webp" alt="Temmam Altaie hiking in Lofoten" width="900" height="1125" loading="lazy"></figure>
-        <div class="facts">
-          <div class="fact"><strong id="yearsBiz">8</strong><span>years running my own business</span></div>
-          <div class="fact"><strong>200+</strong><span>athletes in NTNUI Calisthenics</span></div>
-          <div class="fact"><strong>14</strong><span>coaches to coordinate</span></div>
-          <div class="fact"><strong>3</strong><span>languages: Norwegian, English, Arabic</span></div>
-        </div>
       </div>
     </div>
   </section>
 
-  <section id="tools" class="fade-in">
-    <h2 class="sec"><span>04</span> Tools</h2>
-    <div class="chain">
-      <div class="card step"><span class="num">1</span><h3>Measure</h3><p>Oscilloscope, signal generator and multimeter</p></div>
-      <div class="card step"><span class="num">2</span><h3>Design</h3><p>Analog electronics, filter design, radio communication</p></div>
-      <div class="card step"><span class="num">3</span><h3>Program</h3><p>C and embedded systems</p></div>
-      <div class="card step"><span class="num">4</span><h3>Document</h3><p>LaTeX and Overleaf</p></div>
-    </div>
+  <section id="tools">
+    <h2 class="sec">Tools</h2>
+    <dl class="tools">
+      <dt>Measure</dt><dd>Oscilloscope, signal generator and multimeter</dd>
+      <dt>Design</dt><dd>Analog electronics, filter design, radio communication</dd>
+      <dt>Program</dt><dd>C and embedded systems</dd>
+      <dt>Document</dt><dd>LaTeX and Overleaf</dd>
+    </dl>
   </section>
 
-  <section id="contact" class="fade-in">
-    <h2 class="sec"><span>05</span> Contact</h2>
-    <div class="card contact">
+  <section id="contact">
+    <h2 class="sec">Contact</h2>
+    <div class="contact">
       <p>I am looking for a summer job in 2027 within electronics and embedded systems. Feel free to reach out if you have something on your mind.</p>
       <p class="links">
         <a class="btn primary" href="mailto:temmam.nabil@gmail.com">temmam.nabil@gmail.com</a>
@@ -188,9 +180,8 @@
 
 <footer>
   <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
-  <span>served by GitHub Pages</span>
 </footer>
 
-<script src="../script.js?v=cc035165"></script>
+<script src="../script.js?v=306e6390"></script>
 </body>
 </html>

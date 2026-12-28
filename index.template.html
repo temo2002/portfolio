@@ -32,9 +32,8 @@
 
 <main id="top">
 
-  <section class="hero fade-in">
+  <section class="hero">
     <div class="hero-text">
-      <p class="eyebrow">{{hero_eyebrow}}</p>
       <h1>Temmam Nabil Altaie</h1>
       <p class="lead">{{hero_lead}}</p>
       <p class="typed-line">{{typed_prefix}}<span id="typed" class="typed" data-phrases='{{typed_phrases}}'>{{typed_first}}</span><span class="caret" aria-hidden="true"></span></p>
@@ -53,38 +52,37 @@
         <dt>{{now_plays_label}}</dt><dd>{{now_plays}}</dd>
         <dt>{{now_from_label}}</dt><dd>{{now_from}}</dd>
       </dl>
-      <canvas id="scope" width="520" height="120" aria-label="{{scope_aria}}"></canvas>
-      <p class="scope-label">{{scope_label}}</p>
+      <canvas id="scope" role="img" width="520" height="120" aria-label="{{scope_aria}}"></canvas>
     </aside>
   </section>
 
-  <section id="{{id_work}}" class="fade-in">
-    <h2 class="sec"><span>01</span> {{sec_work}}</h2>
+  <section id="{{id_work}}">
+    <h2 class="sec">{{sec_work}}</h2>
     <div class="grid2">
       <article class="card project">
-        <p class="status">{{p1_status}}</p>
         <h3>{{p1_title}}</h3>
+        <p class="status">{{p1_status}}</p>
         <p>{{p1_text}}</p>
         <ul class="tags"><li>{{p1_t1}}</li><li>{{p1_t2}}</li><li>{{p1_t3}}</li><li>{{p1_t4}}</li></ul>
         <p class="more"><a href="{{root}}{{proj_prefix}}2026-01-iels2003-objektdeteksjon-blinde.html">{{more}}</a><a href="https://github.com/temo2002/IELS2003_BlindeProsjekt" target="_blank" rel="noopener">{{github_link}}</a></p>
       </article>
       <article class="card project">
-        <p class="status">{{p2_status}}</p>
         <h3>{{p2_title}}</h3>
+        <p class="status">{{p2_status}}</p>
         <p>{{p2_text}}</p>
         <ul class="tags"><li>{{p2_t1}}</li><li>{{p2_t2}}</li><li>{{p2_t3}}</li><li>{{p2_t4}}</li></ul>
         <p class="more"><a href="{{root}}{{proj_prefix}}2025-08-iels2002-ekg-malesystem.html">{{more}}</a></p>
       </article>
       <article class="card project">
-        <p class="status">{{p3_status}}</p>
         <h3>{{p3_title}}</h3>
+        <p class="status">{{p3_status}}</p>
         <p>{{p3_text}}</p>
         <ul class="tags"><li>{{p3_t1}}</li><li>{{p3_t2}}</li><li>{{p3_t3}}</li><li>{{p3_t4}}</li></ul>
         <p class="more"><a href="{{root}}{{proj_prefix}}2026-02-iels2031-buck-converter.html">{{more}}</a></p>
       </article>
       <article class="card project">
-        <p class="status">{{p4_status}}</p>
         <h3>{{p4_title}}</h3>
+        <p class="status">{{p4_status}}</p>
         <p>{{p4_text}}</p>
         <ul class="tags"><li>{{p4_t1}}</li><li>{{p4_t2}}</li><li>{{p4_t3}}</li><li>{{p4_t4}}</li></ul>
         <p class="more"><a href="{{root}}{{proj_prefix}}2025-08-stm32f411-drivere.html">{{more}}</a><a href="https://github.com/temo2002/stm32f411-bare-metal-drivers" target="_blank" rel="noopener">{{github_link}}</a></p>
@@ -94,18 +92,18 @@
     <h3 class="subhead">{{sec_alongside}}</h3>
     <div class="card alongside">
       <div class="al-item">
-        <p class="status">{{c1_status}}</p>
         <h3>{{c1_title}}</h3>
+        <p class="status">{{c1_status}}</p>
         <p>{{c1_text}}</p>
       </div>
       <div class="al-item">
-        <p class="status">{{c2_status}}</p>
         <h3>{{c2_title}}</h3>
+        <p class="status">{{c2_status}}</p>
         <p>{{c2_text}}</p>
       </div>
       <div class="al-item">
-        <p class="status">{{c3_status}}</p>
         <h3>{{c3_title}}</h3>
+        <p class="status">{{c3_status}}</p>
         <p>{{c3_text}}</p>
         <p class="more"><a href="{{root}}{{proj_prefix}}2018-trompet-ved-altaie.html">{{more}}</a></p>
       </div>
@@ -113,8 +111,8 @@
   </section>
 
   <!-- demo:start -->
-  <section id="verktoy-demo" class="fade-in">
-    <h2 class="sec"><span>·</span> {{sec_demo}}</h2>
+  <section id="verktoy-demo">
+    <h2 class="sec">{{sec_demo}}</h2>
     <div class="card demo">
       <div class="demo-info">
         <h3>{{demo_title}}</h3>
@@ -130,8 +128,8 @@
   </section>
   <!-- demo:end -->
 
-  <section id="{{id_timeline}}" class="fade-in">
-    <h2 class="sec"><span>02</span> {{sec_timeline}}</h2>
+  <section id="{{id_timeline}}">
+    <h2 class="sec">{{sec_timeline}}</h2>
     <p class="muted tl-intro" id="tlIntro" data-touch="{{tl_intro_touch}}">{{tl_intro}}</p>
     <div class="filters" id="filters" role="group" aria-label="{{filter_aria}}">
       <button class="filter-chip on" data-filter="all">{{f_all}}</button>
@@ -146,8 +144,8 @@
     <div class="tip" id="tip" role="tooltip" hidden></div>
   </section>
 
-  <section id="{{id_about}}" class="fade-in">
-    <h2 class="sec"><span>03</span> {{sec_about}}</h2>
+  <section id="{{id_about}}">
+    <h2 class="sec">{{sec_about}}</h2>
     <div class="about">
       <div class="about-text">
         <p>{{about_p1}}</p>
@@ -156,29 +154,23 @@
       </div>
       <div class="about-side">
         <figure class="about-photo"><img src="{{root}}img/portrett.webp" alt="{{about_photo_alt}}" width="900" height="1125" loading="lazy"></figure>
-        <div class="facts">
-          <div class="fact"><strong id="yearsBiz">8</strong><span>{{fact_biz}}</span></div>
-          <div class="fact"><strong>200+</strong><span>{{fact_athletes}}</span></div>
-          <div class="fact"><strong>14</strong><span>{{fact_coaches}}</span></div>
-          <div class="fact"><strong>3</strong><span>{{fact_langs}}</span></div>
-        </div>
       </div>
     </div>
   </section>
 
-  <section id="{{id_tools}}" class="fade-in">
-    <h2 class="sec"><span>04</span> {{sec_tools}}</h2>
-    <div class="chain">
-      <div class="card step"><span class="num">1</span><h3>{{step1_t}}</h3><p>{{step1_d}}</p></div>
-      <div class="card step"><span class="num">2</span><h3>{{step2_t}}</h3><p>{{step2_d}}</p></div>
-      <div class="card step"><span class="num">3</span><h3>{{step3_t}}</h3><p>{{step3_d}}</p></div>
-      <div class="card step"><span class="num">4</span><h3>{{step4_t}}</h3><p>{{step4_d}}</p></div>
-    </div>
+  <section id="{{id_tools}}">
+    <h2 class="sec">{{sec_tools}}</h2>
+    <dl class="tools">
+      <dt>{{step1_t}}</dt><dd>{{step1_d}}</dd>
+      <dt>{{step2_t}}</dt><dd>{{step2_d}}</dd>
+      <dt>{{step3_t}}</dt><dd>{{step3_d}}</dd>
+      <dt>{{step4_t}}</dt><dd>{{step4_d}}</dd>
+    </dl>
   </section>
 
-  <section id="{{id_contact}}" class="fade-in">
-    <h2 class="sec"><span>05</span> {{sec_contact}}</h2>
-    <div class="card contact">
+  <section id="{{id_contact}}">
+    <h2 class="sec">{{sec_contact}}</h2>
+    <div class="contact">
       <p>{{contact_text}}</p>
       <p class="links">
         <a class="btn primary" href="mailto:temmam.nabil@gmail.com">temmam.nabil@gmail.com</a>
@@ -191,7 +183,6 @@
 
 <footer>
   <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
-  <span>{{footer_right}}</span>
 </footer>
 
 <script src="{{root}}script.js?v={{v_js}}"></script>
