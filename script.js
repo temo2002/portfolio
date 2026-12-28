@@ -22,6 +22,16 @@ menu.addEventListener("click", (e) => { if (e.target.tagName === "A") { menu.cla
 // Linjen under menyen viser hvor langt man har rullet, og menyvalget for delen man er i blir markert.
 const spots = [...menu.querySelectorAll('a[href^="#"]')].map((a) => ({ a, sec: $(a.hash.slice(1)) })).filter((s) => s.sec);
 let spot = null, spotWait = 0;
+// Streken under menyvalget glir fra det ene til det andre
+function moveMark(to, jump) {
+  const m = $("navMark");
+  m.style.opacity = to ? 1 : 0;
+  if (!to) return;
+  if (jump) m.style.transition = "opacity .25s"; // første gang: ton inn på riktig plass
+  m.style.width = to.a.offsetWidth + "px";
+  m.style.transform = `translateX(${to.a.offsetLeft}px)`;
+  if (jump) { m.offsetWidth; m.style.transition = ""; }
+}
 function markSpot() {
   spotWait = 0;
   const max = document.documentElement.scrollHeight - innerHeight, at = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
@@ -29,6 +39,7 @@ function markSpot() {
   const line = innerHeight * 0.4;
   const now = scrollY >= max - 2 && max > 0 ? spots[spots.length - 1] : spots.filter((s) => s.sec.getBoundingClientRect().top <= line).pop() || null;
   if (now === spot) return;
+  moveMark(now, !spot);
   if (spot) spot.a.removeAttribute("aria-current");
   if (now) now.a.setAttribute("aria-current", "true");
   $("navNow").textContent = now ? now.a.textContent : "";
@@ -36,7 +47,8 @@ function markSpot() {
 }
 const queueSpot = () => { if (!spotWait) spotWait = requestAnimationFrame(markSpot); };
 addEventListener("scroll", queueSpot, { passive: true });
-addEventListener("resize", queueSpot);
+addEventListener("resize", () => { queueSpot(); moveMark(spot, true); });
+document.fonts.ready.then(() => moveMark(spot, true));
 new ResizeObserver(queueSpot).observe(document.body); // høyden endres når bilder og tidslinje lastes
 markSpot();
 
