@@ -1,0 +1,87 @@
+{
+  "title": "IELS3012 ALU i VHDL",
+  "label": "VHDL ALU",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-09",
+  "importance": 35,
+  "shortDescription": "4-bits aritmetisk-logisk enhet med 15 operasjoner, simulert og testet på FPGA-kortet DE10-Lite.",
+  "tags": [
+    "VHDL",
+    "FPGA",
+    "DE10-Lite",
+    "ALU"
+  ],
+  "lede": "En 4-bits aritmetisk-logisk enhet (ALU) i VHDL, første designøving i IELS3012 Innvevde systemer.",
+  "sections": [
+    {
+      "title": "Løsningen",
+      "paragraphs": [
+        "ALU-en har åtte logiske og sju aritmetiske operasjoner, valgt med en 4-bits kode. Alt er beskrevet med én with/select-setning, så kretsen er ren kombinatorikk uten klokke. Bitbredden er generisk."
+      ]
+    },
+    {
+      "title": "Test",
+      "paragraphs": [
+        "Testbenken går gjennom alle kodene, og resultatene stemte. Designet ble også kjørt på DE10-Lite med bryterne som innganger og lysdiodene som resultat."
+      ]
+    }
+  ],
+  "hero": {
+    "file": "img/kort.webp",
+    "w": 1500,
+    "h": 1022,
+    "bg": "#ffffff",
+    "fit": "contain",
+    "caption": "ALU-en på DE10-Lite, der koden 1000 kopierer a til utgangen."
+  },
+  "figures": [
+    {
+      "file": "img/blokk.webp",
+      "w": 785,
+      "h": 420,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Blokkdiagram for ALU-en."
+    },
+    {
+      "file": "img/simulering.webp",
+      "w": 810,
+      "h": 130,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Simulering der op_code går gjennom alle verdiene."
+    }
+  ],
+  "en": {
+    "title": "IELS3012 ALU in VHDL",
+    "label": "VHDL ALU",
+    "shortDescription": "4-bit arithmetic logic unit with 15 operations, simulated and tested on the DE10-Lite FPGA board.",
+    "tags": [
+      "VHDL",
+      "FPGA",
+      "DE10-Lite",
+      "ALU"
+    ],
+    "lede": "A 4-bit arithmetic logic unit (ALU) in VHDL, the first design exercise in IELS3012 Embedded Systems.",
+    "sections": [
+      {
+        "title": "The solution",
+        "paragraphs": [
+          "The ALU has eight logic and seven arithmetic operations, selected with a 4-bit code. Everything is described with a single with/select statement, so the circuit is purely combinational with no clock. The bit width is generic."
+        ]
+      },
+      {
+        "title": "Test",
+        "paragraphs": [
+          "The test bench goes through all the codes, and the results matched. The design was also run on the DE10-Lite with the switches as inputs and the LEDs as result."
+        ]
+      }
+    ],
+    "captions": {
+      "img/kort.webp": "The ALU on the DE10-Lite, where the code 1000 copies a to the output.",
+      "img/blokk.webp": "Block diagram of the ALU.",
+      "img/simulering.webp": "Simulation where op_code steps through all values."
+    }
+  }
+}

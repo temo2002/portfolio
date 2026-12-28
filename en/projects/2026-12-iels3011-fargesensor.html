@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- generated:import_reports -->
+<!-- Denne siden er laget av tools/import_reports.py. Fjern merket over for å redigere den selv. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELS3011 Colour sensor · Temmam Nabil Altaie</title>
+<meta name="description" content="Colour meter with the TCS3200, NI myDAQ and LabVIEW, tested on twelve screen colours and five objects. Group project of two.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../icon.png">
+<link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<!-- seo:start -->
+<link rel="canonical" href="https://temmamaltaie.no/en/projects/2026-12-iels3011-fargesensor.html">
+<link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-12-iels3011-fargesensor.html">
+<link rel="alternate" hreflang="en" href="https://temmamaltaie.no/en/projects/2026-12-iels3011-fargesensor.html">
+<link rel="alternate" hreflang="x-default" href="https://temmamaltaie.no/projects/2026-12-iels3011-fargesensor.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:site_name" content="Temmam Nabil Altaie">
+<meta property="og:title" content="IELS3011 Colour sensor · Temmam Nabil Altaie">
+<meta property="og:description" content="Colour meter with the TCS3200, NI myDAQ and LabVIEW, tested on twelve screen colours and five objects. Group project of two.">
+<meta property="og:url" content="https://temmamaltaie.no/en/projects/2026-12-iels3011-fargesensor.html">
+<meta property="og:image" content="https://temmamaltaie.no/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../#top">Temmam Altaie</a>
+  <nav class="open-static">
+    <a href="../#work">Work</a>
+    <a href="../#timeline">Timeline</a>
+    <a href="../#about">About</a>
+    <a href="../#contact">Contact</a>
+    <a class="lang-switch" href="../../projects/2026-12-iels3011-fargesensor.html" hreflang="nb" lang="nb" title="Norsk versjon">NO</a>
+  </nav>
+</header>
+
+<main class="project-page">
+  <a class="back" href="../#timeline">← Back to the timeline</a>
+
+  <h1 class="project-title">IELS3011 Colour sensor</h1>
+  <div class="project-meta-row"><span class="cat-tag">school</span> <span class="project-year">2026</span></div>
+  <p class="project-lede">A system that measures colours and shows them on the screen, calibrated against white and black. Group project of two in IELS3011 Advanced Sensor Systems.</p>
+  <ul class="tags"><li>LabVIEW</li><li>NI myDAQ</li><li>TCS3200</li><li>calibration</li></ul>
+  
+
+  <section class="project-section">
+    <h2>The system</h2>
+    <p>The SEN0101 sensor (TCS3200) turns light into frequency. A LabVIEW program switches between red, green and blue filters, measures the frequency and converts it to RGB. The program is built as a state machine.</p><p>The sensor is mounted in a milk carton to keep the distance and light as constant as possible.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>The result</h2>
+    <ul><li>Red, green, cyan, magenta and pink were within 3° in hue</li><li>Orange and purple were furthest off, at 24° and 27°</li><li>The five objects could be clearly told apart</li><li>The system separates colours well, but is not a precise measuring instrument</li></ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Figures</h2>
+    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/rod.webp" data-caption="The sensor measures a red screen, and the program shows the colour it sees." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/rod.webp" alt="The sensor measures a red screen, and the program shows the colour it sees." width="1500" height="1440" loading="lazy"></a><figcaption>The sensor measures a red screen, and the program shows the colour it sees.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/sensor.webp" data-caption="The sensor mounted in the carton, with the LEDs on." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/sensor.webp" alt="The sensor mounted in the carton, with the LEDs on." width="875" height="1500" loading="lazy"></a><figcaption>The sensor mounted in the carton, with the LEDs on.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/botte.webp" data-caption="Measuring a blue bucket." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/botte.webp" alt="Measuring a blue bucket." width="1500" height="1356" loading="lazy"></a><figcaption>Measuring a blue bucket.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/rosa.webp" data-caption="The program while measuring pink." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/rosa.webp" alt="The program while measuring pink." width="1500" height="1263" loading="lazy"></a><figcaption>The program while measuring pink.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/tilstander.webp" data-caption="The state machine in the LabVIEW program." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/tilstander.webp" alt="The state machine in the LabVIEW program." width="1377" height="624" loading="lazy"></a><figcaption>The state machine in the LabVIEW program.</figcaption></figure></div>
+  </section>
+
+  <a class="back" href="../#timeline">← Back to the timeline</a>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../../lightbox.js?v=da3308d5"></script>
+</body>
+</html>

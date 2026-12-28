@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- generated:import_reports -->
+<!-- Denne siden er laget av tools/import_reports.py. Fjern merket over for å redigere den selv. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELS3012 Sekvensdetektor i VHDL · Temmam Nabil Altaie</title>
+<meta name="description" content="Finner mønsteret 1011 i en bitstrøm. Løst både som tilstandsmaskin og med skiftregister, og testet med over 2000 bit uten feil.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=46713bbe">
+<!-- seo:start -->
+<link rel="canonical" href="https://temmamaltaie.no/projects/2026-10-iels3012-sekvensdetektor.html">
+<link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-10-iels3012-sekvensdetektor.html">
+<link rel="alternate" hreflang="en" href="https://temmamaltaie.no/en/projects/2026-10-iels3012-sekvensdetektor.html">
+<link rel="alternate" hreflang="x-default" href="https://temmamaltaie.no/projects/2026-10-iels3012-sekvensdetektor.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Temmam Nabil Altaie">
+<meta property="og:title" content="IELS3012 Sekvensdetektor i VHDL · Temmam Nabil Altaie">
+<meta property="og:description" content="Finner mønsteret 1011 i en bitstrøm. Løst både som tilstandsmaskin og med skiftregister, og testet med over 2000 bit uten feil.">
+<meta property="og:url" content="https://temmamaltaie.no/projects/2026-10-iels3012-sekvensdetektor.html">
+<meta property="og:image" content="https://temmamaltaie.no/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../#top">Temmam Altaie</a>
+  <nav class="open-static">
+    <a href="../#arbeid">Arbeid</a>
+    <a href="../#tidslinje">Tidslinje</a>
+    <a href="../#om">Om meg</a>
+    <a href="../#kontakt">Kontakt</a>
+    <a class="lang-switch" href="../en/projects/2026-10-iels3012-sekvensdetektor.html" hreflang="en" lang="en" title="English version">EN</a>
+  </nav>
+</header>
+
+<main class="project-page">
+  <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>
+
+  <h1 class="project-title">IELS3012 Sekvensdetektor i VHDL</h1>
+  <div class="project-meta-row"><span class="cat-tag">skole</span> <span class="project-year">2026</span></div>
+  <p class="project-lede">En krets som finner mønsteret 1011 i en strøm av bit, også når treffene overlapper.</p>
+  <ul class="tags"><li>VHDL</li><li>FPGA</li><li>tilstandsmaskin</li><li>testbenk</li></ul>
+  <figure class="fig fig-hero"><a class="tile" href="../reports/2026-10-iels3012-sekvensdetektor/img/tilstander.webp" data-caption="Tilstandsdiagrammet. Pilene viser verdien på inngangen." style="--bg:#ffffff;--fit:contain;--src:url(../reports/2026-10-iels3012-sekvensdetektor/img/tilstander.webp)"><img src="../reports/2026-10-iels3012-sekvensdetektor/img/tilstander.webp" alt="Tilstandsdiagrammet. Pilene viser verdien på inngangen." width="1500" height="678"></a><figcaption>Tilstandsdiagrammet. Pilene viser verdien på inngangen.</figcaption></figure>
+
+  <section class="project-section">
+    <h2>To løsninger</h2>
+    <p>Hovedløsningen er en Moore-tilstandsmaskin med fem tilstander. Jeg laget også en versjon med skiftregister, og sammenlignet de to.</p><ul><li>Begge bruker 5 logikkelementer</li><li>Tilstandsmaskinen bruker 3 registre, skiftregisteret 4</li><li>Skiftregisteret er enklere å endre til et annet mønster</li></ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Test</h2>
+    <p>Jeg utvidet testbenken med overlappende sekvenser, 2000 pseudotilfeldige bit og reset midt i en sekvens. Begge løsningene ga 121 treff og 0 feil.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Figurer</h2>
+    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-10-iels3012-sekvensdetektor/img/simulering.webp" data-caption="Simulering med to treff. Det andre overlapper med det første." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3012-sekvensdetektor/img/simulering.webp" alt="Simulering med to treff. Det andre overlapper med det første." width="1500" height="663" loading="lazy"></a><figcaption>Simulering med to treff. Det andre overlapper med det første.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-10-iels3012-sekvensdetektor/img/rtl.webp" data-caption="Tilstandsmaskinen slik Quartus tolker den." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3012-sekvensdetektor/img/rtl.webp" alt="Tilstandsmaskinen slik Quartus tolker den." width="1040" height="590" loading="lazy"></a><figcaption>Tilstandsmaskinen slik Quartus tolker den.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Rapporten</h2>
+    <p class="project-links"><a class="btn primary" href="../reports/2026-10-iels3012-sekvensdetektor/main.pdf" target="_blank" rel="noopener">Åpne PDF ↗</a></p>
+    <object class="pdf-view" data="../reports/2026-10-iels3012-sekvensdetektor/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
+      <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2026-10-iels3012-sekvensdetektor/main.pdf">Last ned rapporten her</a>.</p>
+    </object>
+  </section>
+
+  <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../lightbox.js?v=da3308d5"></script>
+</body>
+</html>

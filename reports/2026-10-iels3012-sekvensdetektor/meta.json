@@ -1,0 +1,97 @@
+{
+  "title": "IELS3012 Sekvensdetektor i VHDL",
+  "label": "VHDL sekvensdetektor",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-10",
+  "importance": 38,
+  "shortDescription": "Finner mønsteret 1011 i en bitstrøm. Løst både som tilstandsmaskin og med skiftregister, og testet med over 2000 bit uten feil.",
+  "tags": [
+    "VHDL",
+    "FPGA",
+    "tilstandsmaskin",
+    "testbenk"
+  ],
+  "lede": "En krets som finner mønsteret 1011 i en strøm av bit, også når treffene overlapper.",
+  "sections": [
+    {
+      "title": "To løsninger",
+      "paragraphs": [
+        "Hovedløsningen er en Moore-tilstandsmaskin med fem tilstander. Jeg laget også en versjon med skiftregister, og sammenlignet de to."
+      ],
+      "bullets": [
+        "Begge bruker 5 logikkelementer",
+        "Tilstandsmaskinen bruker 3 registre, skiftregisteret 4",
+        "Skiftregisteret er enklere å endre til et annet mønster"
+      ]
+    },
+    {
+      "title": "Test",
+      "paragraphs": [
+        "Jeg utvidet testbenken med overlappende sekvenser, 2000 pseudotilfeldige bit og reset midt i en sekvens. Begge løsningene ga 121 treff og 0 feil."
+      ]
+    }
+  ],
+  "hero": {
+    "file": "img/tilstander.webp",
+    "w": 1500,
+    "h": 678,
+    "bg": "#ffffff",
+    "fit": "contain",
+    "caption": "Tilstandsdiagrammet. Pilene viser verdien på inngangen."
+  },
+  "figures": [
+    {
+      "file": "img/simulering.webp",
+      "w": 1500,
+      "h": 663,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Simulering med to treff. Det andre overlapper med det første."
+    },
+    {
+      "file": "img/rtl.webp",
+      "w": 1040,
+      "h": 590,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Tilstandsmaskinen slik Quartus tolker den."
+    }
+  ],
+  "en": {
+    "title": "IELS3012 Sequence detector in VHDL",
+    "label": "VHDL sequence detector",
+    "shortDescription": "Finds the pattern 1011 in a bit stream. Solved both as a state machine and with a shift register, and tested with over 2000 bits without errors.",
+    "tags": [
+      "VHDL",
+      "FPGA",
+      "state machine",
+      "test bench"
+    ],
+    "lede": "A circuit that finds the pattern 1011 in a stream of bits, even when the hits overlap.",
+    "sections": [
+      {
+        "title": "Two solutions",
+        "paragraphs": [
+          "The main solution is a Moore state machine with five states. I also made a version with a shift register, and compared the two."
+        ],
+        "bullets": [
+          "Both use 5 logic elements",
+          "The state machine uses 3 registers, the shift register 4",
+          "The shift register is easier to change to another pattern"
+        ]
+      },
+      {
+        "title": "Test",
+        "paragraphs": [
+          "I extended the test bench with overlapping sequences, 2000 pseudo-random bits and a reset in the middle of a sequence. Both solutions gave 121 hits and 0 errors."
+        ]
+      }
+    ],
+    "captions": {
+      "img/tilstander.webp": "The state diagram. The arrows show the input value.",
+      "img/simulering.webp": "Simulation with two hits. The second overlaps with the first.",
+      "img/rtl.webp": "The state machine as interpreted by Quartus."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "2026-09-iels3012-teller-lfsr",
+  "title": "IELS3012 Teller med LFSR i VHDL",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-09",
+  "shortDescription": "10-bits teller som teller binært eller pseudotilfeldig med en LFSR. Bruker 29 logikkelementer på en MAX 10.",
+  "tags": [
+    "VHDL",
+    "FPGA",
+    "DE10-Lite",
+    "LFSR"
+  ],
+  "importance": 35,
+  "projectPage": "projects/2026-09-iels3012-teller-lfsr",
+  "generated": true,
+  "label": "VHDL teller",
+  "en": {
+    "title": "IELS3012 Counter with LFSR in VHDL",
+    "label": "VHDL counter",
+    "shortDescription": "10-bit counter that counts in binary or pseudo-randomly with an LFSR. Uses 29 logic elements on a MAX 10.",
+    "tags": [
+      "VHDL",
+      "FPGA",
+      "DE10-Lite",
+      "LFSR"
+    ]
+  }
+}

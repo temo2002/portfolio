@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- generated:import_reports -->
+<!-- Denne siden er laget av tools/import_reports.py. Fjern merket over for å redigere den selv. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELS3011 Infrared versus ultrasound · Temmam Nabil Altaie</title>
+<meta name="description" content="Comparison of two distance sensors for Colorophone, an aid that turns colours into sound for visually impaired people. Group project of two.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../icon.png">
+<link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<!-- seo:start -->
+<link rel="canonical" href="https://temmamaltaie.no/en/projects/2026-11-iels3011-avstandssensorer.html">
+<link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-11-iels3011-avstandssensorer.html">
+<link rel="alternate" hreflang="en" href="https://temmamaltaie.no/en/projects/2026-11-iels3011-avstandssensorer.html">
+<link rel="alternate" hreflang="x-default" href="https://temmamaltaie.no/projects/2026-11-iels3011-avstandssensorer.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:site_name" content="Temmam Nabil Altaie">
+<meta property="og:title" content="IELS3011 Infrared versus ultrasound · Temmam Nabil Altaie">
+<meta property="og:description" content="Comparison of two distance sensors for Colorophone, an aid that turns colours into sound for visually impaired people. Group project of two.">
+<meta property="og:url" content="https://temmamaltaie.no/en/projects/2026-11-iels3011-avstandssensorer.html">
+<meta property="og:image" content="https://temmamaltaie.no/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../#top">Temmam Altaie</a>
+  <nav class="open-static">
+    <a href="../#work">Work</a>
+    <a href="../#timeline">Timeline</a>
+    <a href="../#about">About</a>
+    <a href="../#contact">Contact</a>
+    <a class="lang-switch" href="../../projects/2026-11-iels3011-avstandssensorer.html" hreflang="nb" lang="nb" title="Norsk versjon">NO</a>
+  </nav>
+</header>
+
+<main class="project-page">
+  <a class="back" href="../#timeline">← Back to the timeline</a>
+
+  <h1 class="project-title">IELS3011 Infrared versus ultrasound</h1>
+  <div class="project-meta-row"><span class="cat-tag">school</span> <span class="project-year">2026</span></div>
+  <p class="project-lede">Colorophone is an aid developed at NTNU that turns colours into sound for visually impaired people. We looked at which distance sensor suits it best. Group project of two in IELS3011 Advanced Sensor Systems.</p>
+  <ul class="tags"><li>LabVIEW</li><li>NI myDAQ</li><li>ultrasound</li><li>infrared</li><li>calibration</li></ul>
+  
+
+  <section class="project-section">
+    <h2>The setup</h2>
+    <p>An infrared Sharp GP2Y0A02YK0F and an ultrasonic sensor, Maxbotix LV-EZ0, were connected to an NI myDAQ. We made a LabVIEW program that calibrates, filters and stores the measurements, and measured from 20 to 100 cm.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>The result</h2>
+    <ul><li>Ultrasound is almost linear (2.1 % nonlinearity), but measures in steps of 2.54 cm and sees up to 55 cm wide at a distance of 60 cm</li><li>Infrared is strongly nonlinear (23.4 %), but its zone is only about 2 cm wide</li><li>Normal room lighting had no measurable effect on either</li><li>Neither gave usable measurements against a black bottle</li></ul>
+  </section>
+
+  <section class="project-section">
+    <h2>The recommendation</h2>
+    <p>Infrared below about 80 cm, because it measures the distance to what you point at. Ultrasound if the goal is to detect obstacles further away. The sensors have not been tested on Colorophone itself.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Figures</h2>
+    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3011-avstandssensorer/img/oppsett.webp" data-caption="Both sensors connected to the NI myDAQ." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3011-avstandssensorer/img/oppsett.webp" alt="Both sensors connected to the NI myDAQ." width="965" height="1500" loading="lazy"></a><figcaption>Both sensors connected to the NI myDAQ.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3011-avstandssensorer/img/stralemonster.webp" data-caption="How wide the sensors see. Infrared in blue, ultrasound in red." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3011-avstandssensorer/img/stralemonster.webp" alt="How wide the sensors see. Infrared in blue, ultrasound in red." width="1254" height="1187" loading="lazy"></a><figcaption>How wide the sensors see. Infrared in blue, ultrasound in red.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3011-avstandssensorer/img/sharp.webp" data-caption="Measured curve for the infrared sensor." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3011-avstandssensorer/img/sharp.webp" alt="Measured curve for the infrared sensor." width="950" height="827" loading="lazy"></a><figcaption>Measured curve for the infrared sensor.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3011-avstandssensorer/img/maxbotix.webp" data-caption="Measured curve for the ultrasonic sensor." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3011-avstandssensorer/img/maxbotix.webp" alt="Measured curve for the ultrasonic sensor." width="950" height="827" loading="lazy"></a><figcaption>Measured curve for the ultrasonic sensor.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3011-avstandssensorer/img/labview.webp" data-caption="The LabVIEW program with an alarm below 40 cm." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3011-avstandssensorer/img/labview.webp" alt="The LabVIEW program with an alarm below 40 cm." width="1087" height="917" loading="lazy"></a><figcaption>The LabVIEW program with an alarm below 40 cm.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3011-avstandssensorer/img/multimeter.webp" data-caption="Checking the sensor voltage with a multimeter." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3011-avstandssensorer/img/multimeter.webp" alt="Checking the sensor voltage with a multimeter." width="1500" height="1289" loading="lazy"></a><figcaption>Checking the sensor voltage with a multimeter.</figcaption></figure></div>
+  </section>
+
+  <a class="back" href="../#timeline">← Back to the timeline</a>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../../lightbox.js?v=da3308d5"></script>
+</body>
+</html>

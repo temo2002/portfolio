@@ -1,0 +1,78 @@
+{
+  "title": "IELS3012 Teller med LFSR i VHDL",
+  "label": "VHDL teller",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-09",
+  "importance": 35,
+  "shortDescription": "10-bits teller som teller binært eller pseudotilfeldig med en LFSR. Bruker 29 logikkelementer på en MAX 10.",
+  "tags": [
+    "VHDL",
+    "FPGA",
+    "DE10-Lite",
+    "LFSR"
+  ],
+  "lede": "En 10-bits teller i VHDL med to moduser: vanlig binær telling, eller en pseudotilfeldig rekke fra et tilbakekoblet skiftregister (LFSR).",
+  "sections": [
+    {
+      "title": "Løsningen",
+      "paragraphs": [
+        "En intern teller deler ned klokka på 50 MHz, så utgangen oppdateres hvert 0,1 sekund. LFSR-en bruker polynomet x¹⁰ + x⁷ + 1, som gir 1023 verdier før rekka gjentar seg."
+      ]
+    },
+    {
+      "title": "Test",
+      "paragraphs": [
+        "Simulert i Questa og testet på DE10-Lite. Alle kravene ble oppfylt. Designet bruker 29 logikkelementer og 23 registre."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "file": "img/blokk.webp",
+      "w": 1500,
+      "h": 502,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Blokkdiagram for telleren."
+    },
+    {
+      "file": "img/simulering.webp",
+      "w": 820,
+      "h": 256,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Slutten av simuleringen i LFSR-modus. Telleren fryser når ena går lav."
+    }
+  ],
+  "en": {
+    "title": "IELS3012 Counter with LFSR in VHDL",
+    "label": "VHDL counter",
+    "shortDescription": "10-bit counter that counts in binary or pseudo-randomly with an LFSR. Uses 29 logic elements on a MAX 10.",
+    "tags": [
+      "VHDL",
+      "FPGA",
+      "DE10-Lite",
+      "LFSR"
+    ],
+    "lede": "A 10-bit counter in VHDL with two modes: ordinary binary counting, or a pseudo-random sequence from a linear feedback shift register (LFSR).",
+    "sections": [
+      {
+        "title": "The solution",
+        "paragraphs": [
+          "An internal counter divides the 50 MHz clock so the output updates every 0.1 seconds. The LFSR uses the polynomial x¹⁰ + x⁷ + 1, which gives 1023 values before the sequence repeats."
+        ]
+      },
+      {
+        "title": "Test",
+        "paragraphs": [
+          "Simulated in Questa and tested on the DE10-Lite. All requirements were met. The design uses 29 logic elements and 23 registers."
+        ]
+      }
+    ],
+    "captions": {
+      "img/blokk.webp": "Block diagram of the counter.",
+      "img/simulering.webp": "The end of the simulation in LFSR mode. The counter freezes when ena goes low."
+    }
+  }
+}

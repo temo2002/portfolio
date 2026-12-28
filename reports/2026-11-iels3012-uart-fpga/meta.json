@@ -1,0 +1,138 @@
+{
+  "title": "IELS3012 UART på FPGA",
+  "label": "IELS3012 UART",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-11",
+  "end": "2026-12",
+  "importance": 72,
+  "shortDescription": "UART i VHDL på en MAX 10 FPGA, med 11 baudrater opp til 1 Mbit/s. Testet mot en ESP32 uten feil. Gruppeprosjekt på to.",
+  "tags": [
+    "VHDL",
+    "FPGA",
+    "UART",
+    "Quartus",
+    "ESP32"
+  ],
+  "lede": "En komplett UART-modul i VHDL på DE10-Lite, med mottaker, sender og styring. Semesterprosjekt på to i IELS3012 Innvevde systemer.",
+  "sections": [
+    {
+      "title": "Modulen",
+      "bullets": [
+        "11 baudrater fra 100 kbit/s til 1 Mbit/s, valgt med brytere mens den kjører",
+        "8x oversampling og flertallsvalg over fem prøver per bit, så korte støypulser ikke gir feil",
+        "FIFO på 16 byte, og valgfri paritet",
+        "Mottatte tegn vises på 7-segment og sendes tilbake som ekko",
+        "Bruker 400 av 49 760 logikkelementer"
+      ]
+    },
+    {
+      "title": "Feilen vi fant",
+      "paragraphs": [
+        "Den første mottakeren virket på enkelttegn, men ga 36 feil da vi sendte 100 tegn helt tett. Med logikkanalysator så vi at forsinkelsen vokste litt for hvert tegn. Baudtelleren talte én klokkesyklus for mye per bit. Vi rettet telleren og bygde om mottakeren."
+      ]
+    },
+    {
+      "title": "Resultatet",
+      "paragraphs": [
+        "Mot en ESP32 kom alle 256 byteverdier riktig tilbake på alle 11 baudratene, og 100 av 100 tegn sendt helt tett. I simulering tåler mottakeren at senderen går fra 5 % for sakte til 4 % for fort. Paritet er bare testet i simulering."
+      ]
+    }
+  ],
+  "hero": {
+    "file": "img/oppsett.webp",
+    "w": 1440,
+    "h": 750,
+    "bg": "#ffffff",
+    "fit": "contain",
+    "caption": "DE10-Lite koblet til en ESP32, under test av baudrate."
+  },
+  "figures": [
+    {
+      "file": "img/toppniva.webp",
+      "w": 1500,
+      "h": 697,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "De tre hovedmodulene og signalene mellom dem."
+    },
+    {
+      "file": "img/mottaker.webp",
+      "w": 1500,
+      "h": 835,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Oppbygningen av mottakeren."
+    },
+    {
+      "file": "img/feil.webp",
+      "w": 1500,
+      "h": 485,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Feilen i den første mottakeren: forsinkelsen vokser, og fra tegn 63 blir ekkoet feil."
+    },
+    {
+      "file": "img/ekko.webp",
+      "w": 1500,
+      "h": 990,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Simulering av ett tegn, fra mottak til ekko."
+    },
+    {
+      "file": "img/toleranse.webp",
+      "w": 1190,
+      "h": 578,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Hvor stort avvik i baudrate mottakeren tåler."
+    }
+  ],
+  "noPdf": true,
+  "en": {
+    "title": "IELS3012 UART on an FPGA",
+    "label": "IELS3012 UART",
+    "shortDescription": "UART in VHDL on a MAX 10 FPGA, with 11 baud rates up to 1 Mbit/s. Tested against an ESP32 without errors. Group project of two.",
+    "tags": [
+      "VHDL",
+      "FPGA",
+      "UART",
+      "Quartus",
+      "ESP32"
+    ],
+    "lede": "A complete UART module in VHDL on the DE10-Lite, with receiver, transmitter and control. Semester project for two in IELS3012 Embedded Systems.",
+    "sections": [
+      {
+        "title": "The module",
+        "bullets": [
+          "11 baud rates from 100 kbit/s to 1 Mbit/s, selected with switches while it runs",
+          "8x oversampling and majority vote over five samples per bit, so short noise pulses do not cause errors",
+          "16-byte FIFO, and optional parity",
+          "Received characters are shown on 7-segment displays and echoed back",
+          "Uses 400 of 49,760 logic elements"
+        ]
+      },
+      {
+        "title": "The bug we found",
+        "paragraphs": [
+          "The first receiver worked for single characters, but gave 36 errors when we sent 100 characters back to back. With a logic analyser we saw the delay grow slightly for each character. The baud counter counted one clock cycle too many per bit. We fixed the counter and rebuilt the receiver."
+        ]
+      },
+      {
+        "title": "The result",
+        "paragraphs": [
+          "Against an ESP32, all 256 byte values came back correctly at all 11 baud rates, and 100 of 100 characters sent back to back. In simulation the receiver tolerates a transmitter running from 5 % too slow to 4 % too fast. Parity has only been tested in simulation."
+        ]
+      }
+    ],
+    "captions": {
+      "img/oppsett.webp": "DE10-Lite connected to an ESP32 while testing the baud rate.",
+      "img/toppniva.webp": "The three main modules and the signals between them.",
+      "img/mottaker.webp": "The structure of the receiver.",
+      "img/feil.webp": "The bug in the first receiver: the delay grows, and from character 63 the echo is wrong.",
+      "img/ekko.webp": "Simulation of one character, from reception to echo.",
+      "img/toleranse.webp": "How much baud rate error the receiver tolerates."
+    }
+  }
+}

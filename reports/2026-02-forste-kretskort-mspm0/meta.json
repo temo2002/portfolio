@@ -1,0 +1,87 @@
+{
+  "title": "Mitt første kretskort, MSPM0",
+  "label": "Første kretskort",
+  "category": "hobby",
+  "isProject": true,
+  "start": "2026-02",
+  "importance": 45,
+  "shortDescription": "Tolags kort i KiCad med mikrokontrolleren MSPM0G3507, USB-C og akselerometer. Laget med et kurs fra Phil’s Lab for å lære PCB-design.",
+  "tags": [
+    "KiCad",
+    "PCB",
+    "MSPM0",
+    "USB-C"
+  ],
+  "lede": "Et øvingskort jeg tegnet i KiCad for å lære PCB-design. Jeg fulgte et opplegg fra Phil’s Lab, så kretsen er ikke min egen idé.",
+  "sections": [
+    {
+      "title": "Kortet",
+      "bullets": [
+        "MSPM0G3507, en Cortex-M0+ fra Texas Instruments",
+        "USB-C med ESD-beskyttelse og CH340E som USB til UART",
+        "LIS2DH akselerometer",
+        "3,3 V lineærregulator",
+        "Programmering over SWD med Tag-Connect"
+      ]
+    },
+    {
+      "title": "Omfang",
+      "paragraphs": [
+        "Skjema, fotavtrykk, utlegg med jordplan på undersiden og ferdige produksjonsfiler. Laget samme semester som buck-converteren i IELS2031."
+      ]
+    }
+  ],
+  "hero": {
+    "file": "img/overside.webp",
+    "w": 1500,
+    "h": 796,
+    "bg": "#ffffff",
+    "fit": "contain",
+    "caption": "Oversiden, tegnet ut fra produksjonsfilene (Gerber)."
+  },
+  "figures": [
+    {
+      "file": "img/underside.webp",
+      "w": 1500,
+      "h": 796,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Undersiden er nesten bare jordplan."
+    }
+  ],
+  "noPdf": true,
+  "en": {
+    "title": "My first circuit board, MSPM0",
+    "label": "First PCB",
+    "shortDescription": "Two-layer board in KiCad with the MSPM0G3507 microcontroller, USB-C and an accelerometer. Made with a tutorial from Phil’s Lab to learn PCB design.",
+    "tags": [
+      "KiCad",
+      "PCB",
+      "MSPM0",
+      "USB-C"
+    ],
+    "lede": "A practice board I drew in KiCad to learn PCB design. I followed a tutorial from Phil’s Lab, so the circuit is not my own idea.",
+    "sections": [
+      {
+        "title": "The board",
+        "bullets": [
+          "MSPM0G3507, a Cortex-M0+ from Texas Instruments",
+          "USB-C with ESD protection and a CH340E as USB to UART",
+          "LIS2DH accelerometer",
+          "3.3 V linear regulator",
+          "Programming over SWD with Tag-Connect"
+        ]
+      },
+      {
+        "title": "Scope",
+        "paragraphs": [
+          "Schematic, footprints, layout with a ground plane on the bottom side and finished production files. Made the same semester as the buck converter in IELS2031."
+        ]
+      }
+    ],
+    "captions": {
+      "img/overside.webp": "Top side, rendered from the production files (Gerber).",
+      "img/underside.webp": "The bottom side is almost all ground plane."
+    }
+  }
+}

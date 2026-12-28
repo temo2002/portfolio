@@ -1,0 +1,29 @@
+{
+  "id": "2026-10-iels3012-pwm",
+  "title": "IELS3012 PWM i VHDL",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-10",
+  "shortDescription": "Pulsbreddemodulator med åtte nivåer og 60 ns oppløsning, med egen testbenk som sjekker seg selv.",
+  "tags": [
+    "VHDL",
+    "FPGA",
+    "DE10-Lite",
+    "PWM"
+  ],
+  "importance": 35,
+  "projectPage": "projects/2026-10-iels3012-pwm",
+  "generated": true,
+  "label": "VHDL PWM",
+  "en": {
+    "title": "IELS3012 PWM in VHDL",
+    "label": "VHDL PWM",
+    "shortDescription": "Pulse-width modulator with eight levels and 60 ns resolution, with a self-checking test bench.",
+    "tags": [
+      "VHDL",
+      "FPGA",
+      "DE10-Lite",
+      "PWM"
+    ]
+  }
+}

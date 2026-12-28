@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- generated:import_reports -->
+<!-- Denne siden er laget av tools/import_reports.py. Fjern merket over for å redigere den selv. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELS3012 UART on an FPGA · Temmam Nabil Altaie</title>
+<meta name="description" content="UART in VHDL on a MAX 10 FPGA, with 11 baud rates up to 1 Mbit/s. Tested against an ESP32 without errors. Group project of two.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../icon.png">
+<link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<!-- seo:start -->
+<link rel="canonical" href="https://temmamaltaie.no/en/projects/2026-11-iels3012-uart-fpga.html">
+<link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-11-iels3012-uart-fpga.html">
+<link rel="alternate" hreflang="en" href="https://temmamaltaie.no/en/projects/2026-11-iels3012-uart-fpga.html">
+<link rel="alternate" hreflang="x-default" href="https://temmamaltaie.no/projects/2026-11-iels3012-uart-fpga.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:site_name" content="Temmam Nabil Altaie">
+<meta property="og:title" content="IELS3012 UART on an FPGA · Temmam Nabil Altaie">
+<meta property="og:description" content="UART in VHDL on a MAX 10 FPGA, with 11 baud rates up to 1 Mbit/s. Tested against an ESP32 without errors. Group project of two.">
+<meta property="og:url" content="https://temmamaltaie.no/en/projects/2026-11-iels3012-uart-fpga.html">
+<meta property="og:image" content="https://temmamaltaie.no/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../#top">Temmam Altaie</a>
+  <nav class="open-static">
+    <a href="../#work">Work</a>
+    <a href="../#timeline">Timeline</a>
+    <a href="../#about">About</a>
+    <a href="../#contact">Contact</a>
+    <a class="lang-switch" href="../../projects/2026-11-iels3012-uart-fpga.html" hreflang="nb" lang="nb" title="Norsk versjon">NO</a>
+  </nav>
+</header>
+
+<main class="project-page">
+  <a class="back" href="../#timeline">← Back to the timeline</a>
+
+  <h1 class="project-title">IELS3012 UART on an FPGA</h1>
+  <div class="project-meta-row"><span class="cat-tag">school</span> <span class="project-year">2026</span></div>
+  <p class="project-lede">A complete UART module in VHDL on the DE10-Lite, with receiver, transmitter and control. Semester project for two in IELS3012 Embedded Systems.</p>
+  <ul class="tags"><li>VHDL</li><li>FPGA</li><li>UART</li><li>Quartus</li><li>ESP32</li></ul>
+  <figure class="fig fig-hero"><a class="tile" href="../../reports/2026-11-iels3012-uart-fpga/img/oppsett.webp" data-caption="DE10-Lite connected to an ESP32 while testing the baud rate." style="--bg:#ffffff;--fit:contain;--src:url(../../reports/2026-11-iels3012-uart-fpga/img/oppsett.webp)"><img src="../../reports/2026-11-iels3012-uart-fpga/img/oppsett.webp" alt="DE10-Lite connected to an ESP32 while testing the baud rate." width="1440" height="750"></a><figcaption>DE10-Lite connected to an ESP32 while testing the baud rate.</figcaption></figure>
+
+  <section class="project-section">
+    <h2>The module</h2>
+    <ul><li>11 baud rates from 100 kbit/s to 1 Mbit/s, selected with switches while it runs</li><li>8x oversampling and majority vote over five samples per bit, so short noise pulses do not cause errors</li><li>16-byte FIFO, and optional parity</li><li>Received characters are shown on 7-segment displays and echoed back</li><li>Uses 400 of 49,760 logic elements</li></ul>
+  </section>
+
+  <section class="project-section">
+    <h2>The bug we found</h2>
+    <p>The first receiver worked for single characters, but gave 36 errors when we sent 100 characters back to back. With a logic analyser we saw the delay grow slightly for each character. The baud counter counted one clock cycle too many per bit. We fixed the counter and rebuilt the receiver.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>The result</h2>
+    <p>Against an ESP32, all 256 byte values came back correctly at all 11 baud rates, and 100 of 100 characters sent back to back. In simulation the receiver tolerates a transmitter running from 5 % too slow to 4 % too fast. Parity has only been tested in simulation.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Figures</h2>
+    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3012-uart-fpga/img/toppniva.webp" data-caption="The three main modules and the signals between them." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3012-uart-fpga/img/toppniva.webp" alt="The three main modules and the signals between them." width="1500" height="697" loading="lazy"></a><figcaption>The three main modules and the signals between them.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3012-uart-fpga/img/mottaker.webp" data-caption="The structure of the receiver." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3012-uart-fpga/img/mottaker.webp" alt="The structure of the receiver." width="1500" height="835" loading="lazy"></a><figcaption>The structure of the receiver.</figcaption></figure><figure class="fig wide"><a class="tile" href="../../reports/2026-11-iels3012-uart-fpga/img/feil.webp" data-caption="The bug in the first receiver: the delay grows, and from character 63 the echo is wrong." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3012-uart-fpga/img/feil.webp" alt="The bug in the first receiver: the delay grows, and from character 63 the echo is wrong." width="1500" height="485" loading="lazy"></a><figcaption>The bug in the first receiver: the delay grows, and from character 63 the echo is wrong.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3012-uart-fpga/img/ekko.webp" data-caption="Simulation of one character, from reception to echo." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3012-uart-fpga/img/ekko.webp" alt="Simulation of one character, from reception to echo." width="1500" height="990" loading="lazy"></a><figcaption>Simulation of one character, from reception to echo.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3012-uart-fpga/img/toleranse.webp" data-caption="How much baud rate error the receiver tolerates." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3012-uart-fpga/img/toleranse.webp" alt="How much baud rate error the receiver tolerates." width="1190" height="578" loading="lazy"></a><figcaption>How much baud rate error the receiver tolerates.</figcaption></figure></div>
+  </section>
+
+  <a class="back" href="../#timeline">← Back to the timeline</a>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../../lightbox.js?v=da3308d5"></script>
+</body>
+</html>

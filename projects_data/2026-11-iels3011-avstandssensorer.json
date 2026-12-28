@@ -1,0 +1,31 @@
+{
+  "id": "2026-11-iels3011-avstandssensorer",
+  "title": "IELS3011 Infrarød mot ultralyd",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-11",
+  "shortDescription": "Sammenligning av to avstandssensorer for Colorophone, et hjelpemiddel som gjør farger om til lyd for synshemmede. Gruppeprosjekt på to.",
+  "tags": [
+    "LabVIEW",
+    "NI myDAQ",
+    "ultralyd",
+    "infrarød",
+    "kalibrering"
+  ],
+  "importance": 50,
+  "projectPage": "projects/2026-11-iels3011-avstandssensorer",
+  "generated": true,
+  "label": "IELS3011 Avstandssensor",
+  "en": {
+    "title": "IELS3011 Infrared versus ultrasound",
+    "label": "IELS3011 Distance sensor",
+    "shortDescription": "Comparison of two distance sensors for Colorophone, an aid that turns colours into sound for visually impaired people. Group project of two.",
+    "tags": [
+      "LabVIEW",
+      "NI myDAQ",
+      "ultrasound",
+      "infrared",
+      "calibration"
+    ]
+  }
+}

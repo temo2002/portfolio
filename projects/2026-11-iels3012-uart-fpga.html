@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- generated:import_reports -->
+<!-- Denne siden er laget av tools/import_reports.py. Fjern merket over for å redigere den selv. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELS3012 UART på FPGA · Temmam Nabil Altaie</title>
+<meta name="description" content="UART i VHDL på en MAX 10 FPGA, med 11 baudrater opp til 1 Mbit/s. Testet mot en ESP32 uten feil. Gruppeprosjekt på to.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=46713bbe">
+<!-- seo:start -->
+<link rel="canonical" href="https://temmamaltaie.no/projects/2026-11-iels3012-uart-fpga.html">
+<link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-11-iels3012-uart-fpga.html">
+<link rel="alternate" hreflang="en" href="https://temmamaltaie.no/en/projects/2026-11-iels3012-uart-fpga.html">
+<link rel="alternate" hreflang="x-default" href="https://temmamaltaie.no/projects/2026-11-iels3012-uart-fpga.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Temmam Nabil Altaie">
+<meta property="og:title" content="IELS3012 UART på FPGA · Temmam Nabil Altaie">
+<meta property="og:description" content="UART i VHDL på en MAX 10 FPGA, med 11 baudrater opp til 1 Mbit/s. Testet mot en ESP32 uten feil. Gruppeprosjekt på to.">
+<meta property="og:url" content="https://temmamaltaie.no/projects/2026-11-iels3012-uart-fpga.html">
+<meta property="og:image" content="https://temmamaltaie.no/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../#top">Temmam Altaie</a>
+  <nav class="open-static">
+    <a href="../#arbeid">Arbeid</a>
+    <a href="../#tidslinje">Tidslinje</a>
+    <a href="../#om">Om meg</a>
+    <a href="../#kontakt">Kontakt</a>
+    <a class="lang-switch" href="../en/projects/2026-11-iels3012-uart-fpga.html" hreflang="en" lang="en" title="English version">EN</a>
+  </nav>
+</header>
+
+<main class="project-page">
+  <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>
+
+  <h1 class="project-title">IELS3012 UART på FPGA</h1>
+  <div class="project-meta-row"><span class="cat-tag">skole</span> <span class="project-year">2026</span></div>
+  <p class="project-lede">En komplett UART-modul i VHDL på DE10-Lite, med mottaker, sender og styring. Semesterprosjekt på to i IELS3012 Innvevde systemer.</p>
+  <ul class="tags"><li>VHDL</li><li>FPGA</li><li>UART</li><li>Quartus</li><li>ESP32</li></ul>
+  <figure class="fig fig-hero"><a class="tile" href="../reports/2026-11-iels3012-uart-fpga/img/oppsett.webp" data-caption="DE10-Lite koblet til en ESP32, under test av baudrate." style="--bg:#ffffff;--fit:contain;--src:url(../reports/2026-11-iels3012-uart-fpga/img/oppsett.webp)"><img src="../reports/2026-11-iels3012-uart-fpga/img/oppsett.webp" alt="DE10-Lite koblet til en ESP32, under test av baudrate." width="1440" height="750"></a><figcaption>DE10-Lite koblet til en ESP32, under test av baudrate.</figcaption></figure>
+
+  <section class="project-section">
+    <h2>Modulen</h2>
+    <ul><li>11 baudrater fra 100 kbit/s til 1 Mbit/s, valgt med brytere mens den kjører</li><li>8x oversampling og flertallsvalg over fem prøver per bit, så korte støypulser ikke gir feil</li><li>FIFO på 16 byte, og valgfri paritet</li><li>Mottatte tegn vises på 7-segment og sendes tilbake som ekko</li><li>Bruker 400 av 49 760 logikkelementer</li></ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Feilen vi fant</h2>
+    <p>Den første mottakeren virket på enkelttegn, men ga 36 feil da vi sendte 100 tegn helt tett. Med logikkanalysator så vi at forsinkelsen vokste litt for hvert tegn. Baudtelleren talte én klokkesyklus for mye per bit. Vi rettet telleren og bygde om mottakeren.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Resultatet</h2>
+    <p>Mot en ESP32 kom alle 256 byteverdier riktig tilbake på alle 11 baudratene, og 100 av 100 tegn sendt helt tett. I simulering tåler mottakeren at senderen går fra 5 % for sakte til 4 % for fort. Paritet er bare testet i simulering.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Figurer</h2>
+    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-11-iels3012-uart-fpga/img/toppniva.webp" data-caption="De tre hovedmodulene og signalene mellom dem." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3012-uart-fpga/img/toppniva.webp" alt="De tre hovedmodulene og signalene mellom dem." width="1500" height="697" loading="lazy"></a><figcaption>De tre hovedmodulene og signalene mellom dem.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-11-iels3012-uart-fpga/img/mottaker.webp" data-caption="Oppbygningen av mottakeren." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3012-uart-fpga/img/mottaker.webp" alt="Oppbygningen av mottakeren." width="1500" height="835" loading="lazy"></a><figcaption>Oppbygningen av mottakeren.</figcaption></figure><figure class="fig wide"><a class="tile" href="../reports/2026-11-iels3012-uart-fpga/img/feil.webp" data-caption="Feilen i den første mottakeren: forsinkelsen vokser, og fra tegn 63 blir ekkoet feil." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3012-uart-fpga/img/feil.webp" alt="Feilen i den første mottakeren: forsinkelsen vokser, og fra tegn 63 blir ekkoet feil." width="1500" height="485" loading="lazy"></a><figcaption>Feilen i den første mottakeren: forsinkelsen vokser, og fra tegn 63 blir ekkoet feil.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-11-iels3012-uart-fpga/img/ekko.webp" data-caption="Simulering av ett tegn, fra mottak til ekko." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3012-uart-fpga/img/ekko.webp" alt="Simulering av ett tegn, fra mottak til ekko." width="1500" height="990" loading="lazy"></a><figcaption>Simulering av ett tegn, fra mottak til ekko.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-11-iels3012-uart-fpga/img/toleranse.webp" data-caption="Hvor stort avvik i baudrate mottakeren tåler." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3012-uart-fpga/img/toleranse.webp" alt="Hvor stort avvik i baudrate mottakeren tåler." width="1190" height="578" loading="lazy"></a><figcaption>Hvor stort avvik i baudrate mottakeren tåler.</figcaption></figure></div>
+  </section>
+
+  <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../lightbox.js?v=da3308d5"></script>
+</body>
+</html>

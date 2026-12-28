@@ -1,0 +1,135 @@
+{
+  "title": "IELS3011 Infrarød mot ultralyd",
+  "label": "IELS3011 Avstandssensor",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-11",
+  "importance": 50,
+  "shortDescription": "Sammenligning av to avstandssensorer for Colorophone, et hjelpemiddel som gjør farger om til lyd for synshemmede. Gruppeprosjekt på to.",
+  "tags": [
+    "LabVIEW",
+    "NI myDAQ",
+    "ultralyd",
+    "infrarød",
+    "kalibrering"
+  ],
+  "lede": "Colorophone er et hjelpemiddel utviklet ved NTNU som gjør farger om til lyd for synshemmede. Vi undersøkte hvilken avstandssensor som passer best til den. Gruppeprosjekt på to i IELS3011 Avanserte sensorsystemer.",
+  "sections": [
+    {
+      "title": "Oppsettet",
+      "paragraphs": [
+        "En infrarød Sharp GP2Y0A02YK0F og en ultralydsensor, Maxbotix LV-EZ0, ble koblet til en NI myDAQ. Vi laget et LabVIEW-program som kalibrerer, filtrerer og lagrer målingene, og målte fra 20 til 100 cm."
+      ]
+    },
+    {
+      "title": "Resultatet",
+      "bullets": [
+        "Ultralyd er nesten lineær (2,1 % ulinearitet), men måler i trinn på 2,54 cm og ser opptil 55 cm bredt på 60 cm avstand",
+        "Infrarød er kraftig ulineær (23,4 %), men sonen er bare rundt 2 cm bred",
+        "Vanlig rombelysning påvirket ingen av dem målbart",
+        "Ingen av dem ga tolkbare målinger mot en svart flaske"
+      ]
+    },
+    {
+      "title": "Anbefalingen",
+      "paragraphs": [
+        "Infrarød under omtrent 80 cm, fordi den måler avstanden til det man peker på. Ultralyd hvis målet er å oppdage hindringer lenger unna. Sensorene er ikke testet på selve Colorophone."
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "file": "img/oppsett.webp",
+      "w": 965,
+      "h": 1500,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Begge sensorene koblet til NI myDAQ."
+    },
+    {
+      "file": "img/stralemonster.webp",
+      "w": 1254,
+      "h": 1187,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Hvor bredt sensorene ser. Infrarød i blått, ultralyd i rødt."
+    },
+    {
+      "file": "img/sharp.webp",
+      "w": 950,
+      "h": 827,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Målt kurve for den infrarøde sensoren."
+    },
+    {
+      "file": "img/maxbotix.webp",
+      "w": 950,
+      "h": 827,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Målt kurve for ultralydsensoren."
+    },
+    {
+      "file": "img/labview.webp",
+      "w": 1087,
+      "h": 917,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "LabVIEW-programmet med alarm under 40 cm."
+    },
+    {
+      "file": "img/multimeter.webp",
+      "w": 1500,
+      "h": 1289,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Kontroll av sensorspenningen med multimeter."
+    }
+  ],
+  "noPdf": true,
+  "en": {
+    "title": "IELS3011 Infrared versus ultrasound",
+    "label": "IELS3011 Distance sensor",
+    "shortDescription": "Comparison of two distance sensors for Colorophone, an aid that turns colours into sound for visually impaired people. Group project of two.",
+    "tags": [
+      "LabVIEW",
+      "NI myDAQ",
+      "ultrasound",
+      "infrared",
+      "calibration"
+    ],
+    "lede": "Colorophone is an aid developed at NTNU that turns colours into sound for visually impaired people. We looked at which distance sensor suits it best. Group project of two in IELS3011 Advanced Sensor Systems.",
+    "sections": [
+      {
+        "title": "The setup",
+        "paragraphs": [
+          "An infrared Sharp GP2Y0A02YK0F and an ultrasonic sensor, Maxbotix LV-EZ0, were connected to an NI myDAQ. We made a LabVIEW program that calibrates, filters and stores the measurements, and measured from 20 to 100 cm."
+        ]
+      },
+      {
+        "title": "The result",
+        "bullets": [
+          "Ultrasound is almost linear (2.1 % nonlinearity), but measures in steps of 2.54 cm and sees up to 55 cm wide at a distance of 60 cm",
+          "Infrared is strongly nonlinear (23.4 %), but its zone is only about 2 cm wide",
+          "Normal room lighting had no measurable effect on either",
+          "Neither gave usable measurements against a black bottle"
+        ]
+      },
+      {
+        "title": "The recommendation",
+        "paragraphs": [
+          "Infrared below about 80 cm, because it measures the distance to what you point at. Ultrasound if the goal is to detect obstacles further away. The sensors have not been tested on Colorophone itself."
+        ]
+      }
+    ],
+    "captions": {
+      "img/oppsett.webp": "Both sensors connected to the NI myDAQ.",
+      "img/stralemonster.webp": "How wide the sensors see. Infrared in blue, ultrasound in red.",
+      "img/sharp.webp": "Measured curve for the infrared sensor.",
+      "img/maxbotix.webp": "Measured curve for the ultrasonic sensor.",
+      "img/labview.webp": "The LabVIEW program with an alarm below 40 cm.",
+      "img/multimeter.webp": "Checking the sensor voltage with a multimeter."
+    }
+  }
+}

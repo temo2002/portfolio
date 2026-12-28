@@ -1,0 +1,29 @@
+{
+  "id": "2026-11-iels3012-safe",
+  "title": "IELS3012 Safe på FPGA",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-11",
+  "shortDescription": "Kodelås i VHDL på DE10-Lite. Koden stilles inn med knapp og brytere, vises på 7-segment, og safen åpnes bare med riktig tall.",
+  "tags": [
+    "VHDL",
+    "FPGA",
+    "DE10-Lite",
+    "7-segment"
+  ],
+  "importance": 42,
+  "projectPage": "projects/2026-11-iels3012-safe",
+  "generated": true,
+  "label": "VHDL safe",
+  "en": {
+    "title": "IELS3012 Safe on an FPGA",
+    "label": "VHDL safe",
+    "shortDescription": "Code lock in VHDL on the DE10-Lite. The code is set with a button and switches, shown on 7-segment displays, and the safe only opens with the right number.",
+    "tags": [
+      "VHDL",
+      "FPGA",
+      "DE10-Lite",
+      "7-segment"
+    ]
+  }
+}

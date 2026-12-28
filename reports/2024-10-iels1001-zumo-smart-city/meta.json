@@ -1,0 +1,72 @@
+{
+  "title": "IELS1001 Selvkjørende Zumo i smart by",
+  "label": "IELS1001 Zumo",
+  "category": "school",
+  "isProject": true,
+  "start": "2024-10",
+  "end": "2024-12",
+  "importance": 45,
+  "shortDescription": "Zumo-robot som følger en linje med PID-regulering, kjenner igjen kryss og holder styr på et simulert batteri. Gruppeprosjekt på tre.",
+  "tags": [
+    "C++",
+    "PID",
+    "PlatformIO",
+    "Zumo 32U4"
+  ],
+  "lede": "Hovedprosjektet i første semester: en liten beltebil som kjører selv på en bane. Gruppeprosjekt på tre i emnet IELS1001.",
+  "sections": [
+    {
+      "title": "Bilen",
+      "paragraphs": [
+        "Plattformen er en Zumo 32U4, programmert i C++ med PlatformIO."
+      ],
+      "bullets": [
+        "Følger linja og svinger i kryss",
+        "Simulert batteri som tappes etter kjøring og må lades",
+        "Leser infrarøde signaler langs banen",
+        "Viser status på skjermen"
+      ]
+    },
+    {
+      "title": "Min del",
+      "paragraphs": [
+        "Jeg jobbet mest med linjefølgingen. En PID-regulator bruker de fem linjesensorene til å styre farten på hvert belte. Integralleddet er begrenset, så det ikke bygger seg opp i svingene. Jeg skrev også funksjonene som oppdager kryss og svinger."
+      ]
+    }
+  ],
+  "figures": [],
+  "noPdf": true,
+  "en": {
+    "title": "IELS1001 Self-driving Zumo in a smart city",
+    "label": "IELS1001 Zumo",
+    "shortDescription": "Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery. Group project of three.",
+    "tags": [
+      "C++",
+      "PID",
+      "PlatformIO",
+      "Zumo 32U4"
+    ],
+    "lede": "The main project of the first semester: a small tracked robot that drives itself around a course. Group project of three in the course IELS1001.",
+    "sections": [
+      {
+        "title": "The car",
+        "paragraphs": [
+          "The platform is a Zumo 32U4, programmed in C++ with PlatformIO."
+        ],
+        "bullets": [
+          "Follows the line and turns at intersections",
+          "Simulated battery that drains with driving and has to be charged",
+          "Reads infrared signals along the course",
+          "Shows status on the display"
+        ]
+      },
+      {
+        "title": "My part",
+        "paragraphs": [
+          "I worked mostly on the line following. A PID controller uses the five line sensors to set the speed of each track. The integral term is limited so it does not build up in turns. I also wrote the functions that detect intersections and turns."
+        ]
+      }
+    ],
+    "captions": {}
+  }
+}

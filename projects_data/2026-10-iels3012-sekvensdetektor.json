@@ -1,0 +1,29 @@
+{
+  "id": "2026-10-iels3012-sekvensdetektor",
+  "title": "IELS3012 Sekvensdetektor i VHDL",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-10",
+  "shortDescription": "Finner mønsteret 1011 i en bitstrøm. Løst både som tilstandsmaskin og med skiftregister, og testet med over 2000 bit uten feil.",
+  "tags": [
+    "VHDL",
+    "FPGA",
+    "tilstandsmaskin",
+    "testbenk"
+  ],
+  "importance": 38,
+  "projectPage": "projects/2026-10-iels3012-sekvensdetektor",
+  "generated": true,
+  "label": "VHDL sekvensdetektor",
+  "en": {
+    "title": "IELS3012 Sequence detector in VHDL",
+    "label": "VHDL sequence detector",
+    "shortDescription": "Finds the pattern 1011 in a bit stream. Solved both as a state machine and with a shift register, and tested with over 2000 bits without errors.",
+    "tags": [
+      "VHDL",
+      "FPGA",
+      "state machine",
+      "test bench"
+    ]
+  }
+}

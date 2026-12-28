@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- generated:import_reports -->
+<!-- Denne siden er laget av tools/import_reports.py. Fjern merket over for å redigere den selv. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELS3012 Sequence detector in VHDL · Temmam Nabil Altaie</title>
+<meta name="description" content="Finds the pattern 1011 in a bit stream. Solved both as a state machine and with a shift register, and tested with over 2000 bits without errors.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../icon.png">
+<link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<!-- seo:start -->
+<link rel="canonical" href="https://temmamaltaie.no/en/projects/2026-10-iels3012-sekvensdetektor.html">
+<link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-10-iels3012-sekvensdetektor.html">
+<link rel="alternate" hreflang="en" href="https://temmamaltaie.no/en/projects/2026-10-iels3012-sekvensdetektor.html">
+<link rel="alternate" hreflang="x-default" href="https://temmamaltaie.no/projects/2026-10-iels3012-sekvensdetektor.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:site_name" content="Temmam Nabil Altaie">
+<meta property="og:title" content="IELS3012 Sequence detector in VHDL · Temmam Nabil Altaie">
+<meta property="og:description" content="Finds the pattern 1011 in a bit stream. Solved both as a state machine and with a shift register, and tested with over 2000 bits without errors.">
+<meta property="og:url" content="https://temmamaltaie.no/en/projects/2026-10-iels3012-sekvensdetektor.html">
+<meta property="og:image" content="https://temmamaltaie.no/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../#top">Temmam Altaie</a>
+  <nav class="open-static">
+    <a href="../#work">Work</a>
+    <a href="../#timeline">Timeline</a>
+    <a href="../#about">About</a>
+    <a href="../#contact">Contact</a>
+    <a class="lang-switch" href="../../projects/2026-10-iels3012-sekvensdetektor.html" hreflang="nb" lang="nb" title="Norsk versjon">NO</a>
+  </nav>
+</header>
+
+<main class="project-page">
+  <a class="back" href="../#timeline">← Back to the timeline</a>
+
+  <h1 class="project-title">IELS3012 Sequence detector in VHDL</h1>
+  <div class="project-meta-row"><span class="cat-tag">school</span> <span class="project-year">2026</span></div>
+  <p class="project-lede">A circuit that finds the pattern 1011 in a stream of bits, even when the hits overlap.</p>
+  <ul class="tags"><li>VHDL</li><li>FPGA</li><li>state machine</li><li>test bench</li></ul>
+  <figure class="fig fig-hero"><a class="tile" href="../../reports/2026-10-iels3012-sekvensdetektor/img/tilstander.webp" data-caption="The state diagram. The arrows show the input value." style="--bg:#ffffff;--fit:contain;--src:url(../../reports/2026-10-iels3012-sekvensdetektor/img/tilstander.webp)"><img src="../../reports/2026-10-iels3012-sekvensdetektor/img/tilstander.webp" alt="The state diagram. The arrows show the input value." width="1500" height="678"></a><figcaption>The state diagram. The arrows show the input value.</figcaption></figure>
+
+  <section class="project-section">
+    <h2>Two solutions</h2>
+    <p>The main solution is a Moore state machine with five states. I also made a version with a shift register, and compared the two.</p><ul><li>Both use 5 logic elements</li><li>The state machine uses 3 registers, the shift register 4</li><li>The shift register is easier to change to another pattern</li></ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Test</h2>
+    <p>I extended the test bench with overlapping sequences, 2000 pseudo-random bits and a reset in the middle of a sequence. Both solutions gave 121 hits and 0 errors.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Figures</h2>
+    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-10-iels3012-sekvensdetektor/img/simulering.webp" data-caption="Simulation with two hits. The second overlaps with the first." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-10-iels3012-sekvensdetektor/img/simulering.webp" alt="Simulation with two hits. The second overlaps with the first." width="1500" height="663" loading="lazy"></a><figcaption>Simulation with two hits. The second overlaps with the first.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-10-iels3012-sekvensdetektor/img/rtl.webp" data-caption="The state machine as interpreted by Quartus." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-10-iels3012-sekvensdetektor/img/rtl.webp" alt="The state machine as interpreted by Quartus." width="1040" height="590" loading="lazy"></a><figcaption>The state machine as interpreted by Quartus.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>The report</h2>
+    <p class="project-links"><a class="btn primary" href="../../reports/2026-10-iels3012-sekvensdetektor/main.pdf" target="_blank" rel="noopener">Open PDF ↗</a></p>
+    <object class="pdf-view" data="../../reports/2026-10-iels3012-sekvensdetektor/main.pdf#view=FitH" type="application/pdf" aria-label="Report as PDF">
+      <p class="muted">Your browser cannot display PDFs directly. <a href="../../reports/2026-10-iels3012-sekvensdetektor/main.pdf">Download the report here</a>.</p>
+    </object>
+  </section>
+
+  <a class="back" href="../#timeline">← Back to the timeline</a>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../../lightbox.js?v=da3308d5"></script>
+</body>
+</html>

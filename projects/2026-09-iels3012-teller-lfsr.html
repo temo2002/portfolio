@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- generated:import_reports -->
+<!-- Denne siden er laget av tools/import_reports.py. Fjern merket over for å redigere den selv. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELS3012 Teller med LFSR i VHDL · Temmam Nabil Altaie</title>
+<meta name="description" content="10-bits teller som teller binært eller pseudotilfeldig med en LFSR. Bruker 29 logikkelementer på en MAX 10.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=46713bbe">
+<!-- seo:start -->
+<link rel="canonical" href="https://temmamaltaie.no/projects/2026-09-iels3012-teller-lfsr.html">
+<link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-09-iels3012-teller-lfsr.html">
+<link rel="alternate" hreflang="en" href="https://temmamaltaie.no/en/projects/2026-09-iels3012-teller-lfsr.html">
+<link rel="alternate" hreflang="x-default" href="https://temmamaltaie.no/projects/2026-09-iels3012-teller-lfsr.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Temmam Nabil Altaie">
+<meta property="og:title" content="IELS3012 Teller med LFSR i VHDL · Temmam Nabil Altaie">
+<meta property="og:description" content="10-bits teller som teller binært eller pseudotilfeldig med en LFSR. Bruker 29 logikkelementer på en MAX 10.">
+<meta property="og:url" content="https://temmamaltaie.no/projects/2026-09-iels3012-teller-lfsr.html">
+<meta property="og:image" content="https://temmamaltaie.no/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../#top">Temmam Altaie</a>
+  <nav class="open-static">
+    <a href="../#arbeid">Arbeid</a>
+    <a href="../#tidslinje">Tidslinje</a>
+    <a href="../#om">Om meg</a>
+    <a href="../#kontakt">Kontakt</a>
+    <a class="lang-switch" href="../en/projects/2026-09-iels3012-teller-lfsr.html" hreflang="en" lang="en" title="English version">EN</a>
+  </nav>
+</header>
+
+<main class="project-page">
+  <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>
+
+  <h1 class="project-title">IELS3012 Teller med LFSR i VHDL</h1>
+  <div class="project-meta-row"><span class="cat-tag">skole</span> <span class="project-year">2026</span></div>
+  <p class="project-lede">En 10-bits teller i VHDL med to moduser: vanlig binær telling, eller en pseudotilfeldig rekke fra et tilbakekoblet skiftregister (LFSR).</p>
+  <ul class="tags"><li>VHDL</li><li>FPGA</li><li>DE10-Lite</li><li>LFSR</li></ul>
+  
+
+  <section class="project-section">
+    <h2>Løsningen</h2>
+    <p>En intern teller deler ned klokka på 50 MHz, så utgangen oppdateres hvert 0,1 sekund. LFSR-en bruker polynomet x¹⁰ + x⁷ + 1, som gir 1023 verdier før rekka gjentar seg.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Test</h2>
+    <p>Simulert i Questa og testet på DE10-Lite. Alle kravene ble oppfylt. Designet bruker 29 logikkelementer og 23 registre.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Figurer</h2>
+    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-09-iels3012-teller-lfsr/img/blokk.webp" data-caption="Blokkdiagram for telleren." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-09-iels3012-teller-lfsr/img/blokk.webp" alt="Blokkdiagram for telleren." width="1500" height="502" loading="lazy"></a><figcaption>Blokkdiagram for telleren.</figcaption></figure><figure class="fig wide"><a class="tile" href="../reports/2026-09-iels3012-teller-lfsr/img/simulering.webp" data-caption="Slutten av simuleringen i LFSR-modus. Telleren fryser når ena går lav." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-09-iels3012-teller-lfsr/img/simulering.webp" alt="Slutten av simuleringen i LFSR-modus. Telleren fryser når ena går lav." width="820" height="256" loading="lazy"></a><figcaption>Slutten av simuleringen i LFSR-modus. Telleren fryser når ena går lav.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Rapporten</h2>
+    <p class="project-links"><a class="btn primary" href="../reports/2026-09-iels3012-teller-lfsr/main.pdf" target="_blank" rel="noopener">Åpne PDF ↗</a></p>
+    <object class="pdf-view" data="../reports/2026-09-iels3012-teller-lfsr/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
+      <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2026-09-iels3012-teller-lfsr/main.pdf">Last ned rapporten her</a>.</p>
+    </object>
+  </section>
+
+  <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../lightbox.js?v=da3308d5"></script>
+</body>
+</html>

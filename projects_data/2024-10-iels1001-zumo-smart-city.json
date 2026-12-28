@@ -1,0 +1,30 @@
+{
+  "id": "2024-10-iels1001-zumo-smart-city",
+  "title": "IELS1001 Selvkjørende Zumo i smart by",
+  "category": "school",
+  "isProject": true,
+  "start": "2024-10",
+  "shortDescription": "Zumo-robot som følger en linje med PID-regulering, kjenner igjen kryss og holder styr på et simulert batteri. Gruppeprosjekt på tre.",
+  "tags": [
+    "C++",
+    "PID",
+    "PlatformIO",
+    "Zumo 32U4"
+  ],
+  "importance": 45,
+  "projectPage": "projects/2024-10-iels1001-zumo-smart-city",
+  "generated": true,
+  "label": "IELS1001 Zumo",
+  "end": "2024-12",
+  "en": {
+    "title": "IELS1001 Self-driving Zumo in a smart city",
+    "label": "IELS1001 Zumo",
+    "shortDescription": "Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery. Group project of three.",
+    "tags": [
+      "C++",
+      "PID",
+      "PlatformIO",
+      "Zumo 32U4"
+    ]
+  }
+}

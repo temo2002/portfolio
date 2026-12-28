@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- generated:import_reports -->
+<!-- Denne siden er laget av tools/import_reports.py. Fjern merket over for å redigere den selv. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELS3011 Infrarød mot ultralyd · Temmam Nabil Altaie</title>
+<meta name="description" content="Sammenligning av to avstandssensorer for Colorophone, et hjelpemiddel som gjør farger om til lyd for synshemmede. Gruppeprosjekt på to.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=46713bbe">
+<!-- seo:start -->
+<link rel="canonical" href="https://temmamaltaie.no/projects/2026-11-iels3011-avstandssensorer.html">
+<link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-11-iels3011-avstandssensorer.html">
+<link rel="alternate" hreflang="en" href="https://temmamaltaie.no/en/projects/2026-11-iels3011-avstandssensorer.html">
+<link rel="alternate" hreflang="x-default" href="https://temmamaltaie.no/projects/2026-11-iels3011-avstandssensorer.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Temmam Nabil Altaie">
+<meta property="og:title" content="IELS3011 Infrarød mot ultralyd · Temmam Nabil Altaie">
+<meta property="og:description" content="Sammenligning av to avstandssensorer for Colorophone, et hjelpemiddel som gjør farger om til lyd for synshemmede. Gruppeprosjekt på to.">
+<meta property="og:url" content="https://temmamaltaie.no/projects/2026-11-iels3011-avstandssensorer.html">
+<meta property="og:image" content="https://temmamaltaie.no/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../#top">Temmam Altaie</a>
+  <nav class="open-static">
+    <a href="../#arbeid">Arbeid</a>
+    <a href="../#tidslinje">Tidslinje</a>
+    <a href="../#om">Om meg</a>
+    <a href="../#kontakt">Kontakt</a>
+    <a class="lang-switch" href="../en/projects/2026-11-iels3011-avstandssensorer.html" hreflang="en" lang="en" title="English version">EN</a>
+  </nav>
+</header>
+
+<main class="project-page">
+  <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>
+
+  <h1 class="project-title">IELS3011 Infrarød mot ultralyd</h1>
+  <div class="project-meta-row"><span class="cat-tag">skole</span> <span class="project-year">2026</span></div>
+  <p class="project-lede">Colorophone er et hjelpemiddel utviklet ved NTNU som gjør farger om til lyd for synshemmede. Vi undersøkte hvilken avstandssensor som passer best til den. Gruppeprosjekt på to i IELS3011 Avanserte sensorsystemer.</p>
+  <ul class="tags"><li>LabVIEW</li><li>NI myDAQ</li><li>ultralyd</li><li>infrarød</li><li>kalibrering</li></ul>
+  
+
+  <section class="project-section">
+    <h2>Oppsettet</h2>
+    <p>En infrarød Sharp GP2Y0A02YK0F og en ultralydsensor, Maxbotix LV-EZ0, ble koblet til en NI myDAQ. Vi laget et LabVIEW-program som kalibrerer, filtrerer og lagrer målingene, og målte fra 20 til 100 cm.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Resultatet</h2>
+    <ul><li>Ultralyd er nesten lineær (2,1 % ulinearitet), men måler i trinn på 2,54 cm og ser opptil 55 cm bredt på 60 cm avstand</li><li>Infrarød er kraftig ulineær (23,4 %), men sonen er bare rundt 2 cm bred</li><li>Vanlig rombelysning påvirket ingen av dem målbart</li><li>Ingen av dem ga tolkbare målinger mot en svart flaske</li></ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Anbefalingen</h2>
+    <p>Infrarød under omtrent 80 cm, fordi den måler avstanden til det man peker på. Ultralyd hvis målet er å oppdage hindringer lenger unna. Sensorene er ikke testet på selve Colorophone.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Figurer</h2>
+    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-11-iels3011-avstandssensorer/img/oppsett.webp" data-caption="Begge sensorene koblet til NI myDAQ." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3011-avstandssensorer/img/oppsett.webp" alt="Begge sensorene koblet til NI myDAQ." width="965" height="1500" loading="lazy"></a><figcaption>Begge sensorene koblet til NI myDAQ.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-11-iels3011-avstandssensorer/img/stralemonster.webp" data-caption="Hvor bredt sensorene ser. Infrarød i blått, ultralyd i rødt." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3011-avstandssensorer/img/stralemonster.webp" alt="Hvor bredt sensorene ser. Infrarød i blått, ultralyd i rødt." width="1254" height="1187" loading="lazy"></a><figcaption>Hvor bredt sensorene ser. Infrarød i blått, ultralyd i rødt.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-11-iels3011-avstandssensorer/img/sharp.webp" data-caption="Målt kurve for den infrarøde sensoren." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3011-avstandssensorer/img/sharp.webp" alt="Målt kurve for den infrarøde sensoren." width="950" height="827" loading="lazy"></a><figcaption>Målt kurve for den infrarøde sensoren.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-11-iels3011-avstandssensorer/img/maxbotix.webp" data-caption="Målt kurve for ultralydsensoren." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3011-avstandssensorer/img/maxbotix.webp" alt="Målt kurve for ultralydsensoren." width="950" height="827" loading="lazy"></a><figcaption>Målt kurve for ultralydsensoren.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-11-iels3011-avstandssensorer/img/labview.webp" data-caption="LabVIEW-programmet med alarm under 40 cm." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3011-avstandssensorer/img/labview.webp" alt="LabVIEW-programmet med alarm under 40 cm." width="1087" height="917" loading="lazy"></a><figcaption>LabVIEW-programmet med alarm under 40 cm.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-11-iels3011-avstandssensorer/img/multimeter.webp" data-caption="Kontroll av sensorspenningen med multimeter." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3011-avstandssensorer/img/multimeter.webp" alt="Kontroll av sensorspenningen med multimeter." width="1500" height="1289" loading="lazy"></a><figcaption>Kontroll av sensorspenningen med multimeter.</figcaption></figure></div>
+  </section>
+
+  <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../lightbox.js?v=da3308d5"></script>
+</body>
+</html>

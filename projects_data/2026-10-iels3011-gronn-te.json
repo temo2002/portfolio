@@ -1,0 +1,27 @@
+{
+  "id": "2026-10-iels3011-gronn-te",
+  "title": "IELS3011 Den perfekte grønne te",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-10",
+  "shortDescription": "Målesystem med termistor, NI myDAQ og LabVIEW som måler når tevannet har kjølt seg ned til 80 °C. Gruppeprosjekt på to.",
+  "tags": [
+    "LabVIEW",
+    "NI myDAQ",
+    "NTC-termistor"
+  ],
+  "importance": 42,
+  "projectPage": "projects/2026-10-iels3011-gronn-te",
+  "generated": true,
+  "label": "IELS3011 Grønn te",
+  "en": {
+    "title": "IELS3011 The perfect green tea",
+    "label": "IELS3011 Green tea",
+    "shortDescription": "Measurement system with a thermistor, NI myDAQ and LabVIEW that finds when the tea water has cooled to 80 °C. Group project of two.",
+    "tags": [
+      "LabVIEW",
+      "NI myDAQ",
+      "NTC thermistor"
+    ]
+  }
+}

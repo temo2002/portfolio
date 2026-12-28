@@ -17,12 +17,12 @@
   "noPdf": true,
   "lede": "Design, simulering, bygging og testing av en synkron nedstigningsomformer i emnet IELS2031 Elektronikkonstruksjon ved NTNU. Gruppeprosjekt på to.",
   "hero": {
-    "file": "img/tidsdomene-rev2.webp",
-    "w": 1008,
-    "h": 677,
+    "file": "img/kort-rev2.webp",
+    "w": 863,
+    "h": 684,
     "bg": "#ffffff",
     "fit": "contain",
-    "caption": "Målt utgangsspenning i revisjon 2 for de fire lastene, over to perioder."
+    "caption": "Ferdig loddet kort, revisjon 2."
   },
   "sections": [
     {
@@ -62,12 +62,28 @@
   ],
   "figures": [
     {
+      "file": "img/tidsdomene-rev2.webp",
+      "w": 1008,
+      "h": 677,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Målt utgangsspenning i revisjon 2 for de fire lastene, over to perioder."
+    },
+    {
       "file": "img/feilkobling.webp",
       "w": 1224,
       "h": 950,
       "bg": "#ffffff",
       "fit": "contain",
       "caption": "Koblingsfeilen i revisjon 1 (til venstre) og riktig kobling i revisjon 2 (til høyre)."
+    },
+    {
+      "file": "img/kort-rev1.webp",
+      "w": 1403,
+      "h": 1085,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Revisjon 1, som ikke klarte den tyngste lasten."
     },
     {
       "file": "img/tidsdomene-rev1.webp",
@@ -174,7 +190,9 @@
       "img/hot-loop.webp": "Hot loop (red) and low-side loop (blue) in a buck converter.",
       "img/layout-rev2.webp": "PCB layout, top layer, revision 2.",
       "img/simulering.webp": "Simulated output voltage in LTspice for the four loads.",
-      "img/tidsdomene-1ohm.webp": "1 ohm load in revision 2, where the efficiency was highest (85.4 %)."
+      "img/tidsdomene-1ohm.webp": "1 ohm load in revision 2, where the efficiency was highest (85.4 %).",
+      "img/kort-rev2.webp": "The assembled board, revision 2.",
+      "img/kort-rev1.webp": "Revision 1, which could not handle the heaviest load."
     }
   }
 }

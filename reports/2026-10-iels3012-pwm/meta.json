@@ -1,0 +1,78 @@
+{
+  "title": "IELS3012 PWM i VHDL",
+  "label": "VHDL PWM",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-10",
+  "importance": 35,
+  "shortDescription": "Pulsbreddemodulator med åtte nivåer og 60 ns oppløsning, med egen testbenk som sjekker seg selv.",
+  "tags": [
+    "VHDL",
+    "FPGA",
+    "DE10-Lite",
+    "PWM"
+  ],
+  "lede": "En pulsbreddemodulator i VHDL som dimmer en lysdiode på DE10-Lite i åtte trinn.",
+  "sections": [
+    {
+      "title": "Løsningen",
+      "paragraphs": [
+        "Klokkefrekvens, bitbredde og korteste puls er generiske, og klokkedelingen regnes ut fra dem. PWM-perioden er 480 ns, altså rundt 2,08 MHz. Hele designet går på én klokke og bruker 9 logikkelementer."
+      ]
+    },
+    {
+      "title": "Test",
+      "paragraphs": [
+        "Jeg skrev en testbenk som teller hvor lenge utgangen er høy for hver innstilling. Alle åtte ga riktig verdi, og lysstyrken fulgte bryterne på kortet."
+      ]
+    }
+  ],
+  "hero": {
+    "file": "img/duty3.webp",
+    "w": 1410,
+    "h": 922,
+    "bg": "#ffffff",
+    "fit": "contain",
+    "caption": "Simulering med duty = 3. Utgangen er høy i 180 av 480 ns."
+  },
+  "figures": [
+    {
+      "file": "img/sveip.webp",
+      "w": 1413,
+      "h": 553,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Testbenken går gjennom alle åtte innstillingene."
+    }
+  ],
+  "en": {
+    "title": "IELS3012 PWM in VHDL",
+    "label": "VHDL PWM",
+    "shortDescription": "Pulse-width modulator with eight levels and 60 ns resolution, with a self-checking test bench.",
+    "tags": [
+      "VHDL",
+      "FPGA",
+      "DE10-Lite",
+      "PWM"
+    ],
+    "lede": "A pulse-width modulator in VHDL that dims an LED on the DE10-Lite in eight steps.",
+    "sections": [
+      {
+        "title": "The solution",
+        "paragraphs": [
+          "Clock frequency, bit width and shortest pulse are generic, and the clock division is calculated from them. The PWM period is 480 ns, or about 2.08 MHz. The whole design runs on one clock and uses 9 logic elements."
+        ]
+      },
+      {
+        "title": "Test",
+        "paragraphs": [
+          "I wrote a test bench that counts how long the output is high for each setting. All eight gave the correct value, and the brightness followed the switches on the board."
+        ]
+      }
+    ],
+    "captions": {
+      "img/duty3.webp": "Simulation with duty = 3. The output is high for 180 of 480 ns.",
+      "img/sveip.webp": "The test bench steps through all eight settings."
+    }
+  }
+}

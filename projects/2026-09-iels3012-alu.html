@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<!-- generated:import_reports -->
+<!-- Denne siden er laget av tools/import_reports.py. Fjern merket over for å redigere den selv. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELS3012 ALU i VHDL · Temmam Nabil Altaie</title>
+<meta name="description" content="4-bits aritmetisk-logisk enhet med 15 operasjoner, simulert og testet på FPGA-kortet DE10-Lite.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=46713bbe">
+<!-- seo:start -->
+<link rel="canonical" href="https://temmamaltaie.no/projects/2026-09-iels3012-alu.html">
+<link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-09-iels3012-alu.html">
+<link rel="alternate" hreflang="en" href="https://temmamaltaie.no/en/projects/2026-09-iels3012-alu.html">
+<link rel="alternate" hreflang="x-default" href="https://temmamaltaie.no/projects/2026-09-iels3012-alu.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Temmam Nabil Altaie">
+<meta property="og:title" content="IELS3012 ALU i VHDL · Temmam Nabil Altaie">
+<meta property="og:description" content="4-bits aritmetisk-logisk enhet med 15 operasjoner, simulert og testet på FPGA-kortet DE10-Lite.">
+<meta property="og:url" content="https://temmamaltaie.no/projects/2026-09-iels3012-alu.html">
+<meta property="og:image" content="https://temmamaltaie.no/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- seo:end -->
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="../#top">Temmam Altaie</a>
+  <nav class="open-static">
+    <a href="../#arbeid">Arbeid</a>
+    <a href="../#tidslinje">Tidslinje</a>
+    <a href="../#om">Om meg</a>
+    <a href="../#kontakt">Kontakt</a>
+    <a class="lang-switch" href="../en/projects/2026-09-iels3012-alu.html" hreflang="en" lang="en" title="English version">EN</a>
+  </nav>
+</header>
+
+<main class="project-page">
+  <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>
+
+  <h1 class="project-title">IELS3012 ALU i VHDL</h1>
+  <div class="project-meta-row"><span class="cat-tag">skole</span> <span class="project-year">2026</span></div>
+  <p class="project-lede">En 4-bits aritmetisk-logisk enhet (ALU) i VHDL, første designøving i IELS3012 Innvevde systemer.</p>
+  <ul class="tags"><li>VHDL</li><li>FPGA</li><li>DE10-Lite</li><li>ALU</li></ul>
+  <figure class="fig fig-hero"><a class="tile" href="../reports/2026-09-iels3012-alu/img/kort.webp" data-caption="ALU-en på DE10-Lite, der koden 1000 kopierer a til utgangen." style="--bg:#ffffff;--fit:contain;--src:url(../reports/2026-09-iels3012-alu/img/kort.webp)"><img src="../reports/2026-09-iels3012-alu/img/kort.webp" alt="ALU-en på DE10-Lite, der koden 1000 kopierer a til utgangen." width="1500" height="1022"></a><figcaption>ALU-en på DE10-Lite, der koden 1000 kopierer a til utgangen.</figcaption></figure>
+
+  <section class="project-section">
+    <h2>Løsningen</h2>
+    <p>ALU-en har åtte logiske og sju aritmetiske operasjoner, valgt med en 4-bits kode. Alt er beskrevet med én with/select-setning, så kretsen er ren kombinatorikk uten klokke. Bitbredden er generisk.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Test</h2>
+    <p>Testbenken går gjennom alle kodene, og resultatene stemte. Designet ble også kjørt på DE10-Lite med bryterne som innganger og lysdiodene som resultat.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Figurer</h2>
+    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-09-iels3012-alu/img/blokk.webp" data-caption="Blokkdiagram for ALU-en." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-09-iels3012-alu/img/blokk.webp" alt="Blokkdiagram for ALU-en." width="785" height="420" loading="lazy"></a><figcaption>Blokkdiagram for ALU-en.</figcaption></figure><figure class="fig wide"><a class="tile" href="../reports/2026-09-iels3012-alu/img/simulering.webp" data-caption="Simulering der op_code går gjennom alle verdiene." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-09-iels3012-alu/img/simulering.webp" alt="Simulering der op_code går gjennom alle verdiene." width="810" height="130" loading="lazy"></a><figcaption>Simulering der op_code går gjennom alle verdiene.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Rapporten</h2>
+    <p class="project-links"><a class="btn primary" href="../reports/2026-09-iels3012-alu/main.pdf" target="_blank" rel="noopener">Åpne PDF ↗</a></p>
+    <object class="pdf-view" data="../reports/2026-09-iels3012-alu/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
+      <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2026-09-iels3012-alu/main.pdf">Last ned rapporten her</a>.</p>
+    </object>
+  </section>
+
+  <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../lightbox.js?v=da3308d5"></script>
+</body>
+</html>

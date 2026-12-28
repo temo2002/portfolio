@@ -110,10 +110,13 @@ function renderTimeline(entries) {
       e.x = x(e.startVal);
       e.w = e.isRange ? Math.max(x(e.endVal) - e.x, 14) : DOT;
       e.inside = e.isRange && e.w >= tw + BAR_PAD * 2;
-      const right = e.inside ? e.x + e.w : e.x + e.w + 7 + tw;
-      let r = rows.findIndex((end) => end + GAP <= e.x);
-      if (r < 0) r = rows.push(0) - 1;
-      rows[r] = right; e.row = r;
+      // Navnet står til venstre for feltet når det ikke er plass på høyre side
+      e.flip = !e.inside && e.x + e.w + 7 + tw > width;
+      const from = e.flip ? e.x - 7 - tw : e.x;
+      const to = e.x + e.w + (e.inside || e.flip ? 0 : 7 + tw);
+      let r = rows.findIndex((taken) => taken.every(([a, b]) => b + GAP <= from || to + GAP <= a));
+      if (r < 0) r = rows.push([]) - 1;
+      rows[r].push([from, to]); e.row = r; e.left = from;
     });
     const sec = document.createElement("section");
     sec.className = "tl-group";
@@ -127,8 +130,8 @@ function renderTimeline(entries) {
 function entryEl(e) {
   const el = document.createElement(e.projectPage ? "a" : "button");
   if (e.projectPage) el.href = pageUrl(e); else el.type = "button";
-  el.className = `entry cat-${e.category}` + (e.projectPage ? " has-page" : "") + (e.inside ? " inside" : "") + (e.isRange ? "" : " point");
-  el.style.cssText = `left:${e.x}px;top:${e.row * ROW_H}px`;
+  el.className = `entry cat-${e.category}` + (e.projectPage ? " has-page" : "") + (e.inside ? " inside" : "") + (e.isRange ? "" : " point") + (e.flip ? " flip" : "");
+  el.style.cssText = `left:${e.left}px;top:${e.row * ROW_H}px`;
   el.innerHTML = `<span class="mark" style="width:${e.w}px">${e.inside ? `<span class="name">${esc(e.name)}</span>` : ""}</span>${e.inside ? "" : `<span class="name">${esc(e.name)}</span>`}`;
   el.setAttribute("aria-label", `${e.name}, ${fmtDate(e)}`);
   el.addEventListener("click", (ev) => { if (TOUCH_UI()) { ev.preventDefault(); ev.stopPropagation(); showTip(e, el, true); } });

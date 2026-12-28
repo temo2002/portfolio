@@ -1,0 +1,114 @@
+{
+  "title": "IELS3011 Fargesensor",
+  "label": "IELS3011 Fargesensor",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-12",
+  "importance": 48,
+  "shortDescription": "Fargemåler med TCS3200, NI myDAQ og LabVIEW, testet på tolv skjermfarger og fem gjenstander. Gruppeprosjekt på to.",
+  "tags": [
+    "LabVIEW",
+    "NI myDAQ",
+    "TCS3200",
+    "kalibrering"
+  ],
+  "lede": "Et system som måler farger og viser dem på skjermen, kalibrert mot hvitt og svart. Gruppeprosjekt på to i IELS3011 Avanserte sensorsystemer.",
+  "sections": [
+    {
+      "title": "Systemet",
+      "paragraphs": [
+        "Sensoren SEN0101 (TCS3200) gjør lys om til frekvens. Et LabVIEW-program bytter mellom rødt, grønt og blått filter, måler frekvensen og regner om til RGB. Programmet er bygget som en tilstandsmaskin.",
+        "Sensoren er montert i en melkekartong, så avstanden og lyset holder seg mest mulig likt."
+      ]
+    },
+    {
+      "title": "Resultatet",
+      "bullets": [
+        "Rød, grønn, cyan, magenta og rosa traff innenfor 3° i fargetone",
+        "Oransje og lilla bommet mest, med 24° og 27°",
+        "De fem gjenstandene kunne skilles tydelig fra hverandre",
+        "Systemet skiller farger godt, men er ikke et nøyaktig måleinstrument"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "file": "img/rod.webp",
+      "w": 1500,
+      "h": 1440,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Sensoren måler en rød skjerm, og programmet viser fargen den ser."
+    },
+    {
+      "file": "img/sensor.webp",
+      "w": 875,
+      "h": 1500,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Sensoren montert i kartongen, med lysdiodene på."
+    },
+    {
+      "file": "img/botte.webp",
+      "w": 1500,
+      "h": 1356,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Måling av en blå bøtte."
+    },
+    {
+      "file": "img/rosa.webp",
+      "w": 1500,
+      "h": 1263,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Programmet under måling av rosa."
+    },
+    {
+      "file": "img/tilstander.webp",
+      "w": 1377,
+      "h": 624,
+      "bg": "#ffffff",
+      "fit": "contain",
+      "caption": "Tilstandsmaskinen i LabVIEW-programmet."
+    }
+  ],
+  "noPdf": true,
+  "en": {
+    "title": "IELS3011 Colour sensor",
+    "label": "IELS3011 Colour sensor",
+    "shortDescription": "Colour meter with the TCS3200, NI myDAQ and LabVIEW, tested on twelve screen colours and five objects. Group project of two.",
+    "tags": [
+      "LabVIEW",
+      "NI myDAQ",
+      "TCS3200",
+      "calibration"
+    ],
+    "lede": "A system that measures colours and shows them on the screen, calibrated against white and black. Group project of two in IELS3011 Advanced Sensor Systems.",
+    "sections": [
+      {
+        "title": "The system",
+        "paragraphs": [
+          "The SEN0101 sensor (TCS3200) turns light into frequency. A LabVIEW program switches between red, green and blue filters, measures the frequency and converts it to RGB. The program is built as a state machine.",
+          "The sensor is mounted in a milk carton to keep the distance and light as constant as possible."
+        ]
+      },
+      {
+        "title": "The result",
+        "bullets": [
+          "Red, green, cyan, magenta and pink were within 3° in hue",
+          "Orange and purple were furthest off, at 24° and 27°",
+          "The five objects could be clearly told apart",
+          "The system separates colours well, but is not a precise measuring instrument"
+        ]
+      }
+    ],
+    "captions": {
+      "img/rod.webp": "The sensor measures a red screen, and the program shows the colour it sees.",
+      "img/sensor.webp": "The sensor mounted in the carton, with the LEDs on.",
+      "img/botte.webp": "Measuring a blue bucket.",
+      "img/rosa.webp": "The program while measuring pink.",
+      "img/tilstander.webp": "The state machine in the LabVIEW program."
+    }
+  }
+}

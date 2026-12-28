@@ -1,0 +1,29 @@
+{
+  "id": "2026-09-iels3012-alu",
+  "title": "IELS3012 ALU i VHDL",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-09",
+  "shortDescription": "4-bits aritmetisk-logisk enhet med 15 operasjoner, simulert og testet på FPGA-kortet DE10-Lite.",
+  "tags": [
+    "VHDL",
+    "FPGA",
+    "DE10-Lite",
+    "ALU"
+  ],
+  "importance": 35,
+  "projectPage": "projects/2026-09-iels3012-alu",
+  "generated": true,
+  "label": "VHDL ALU",
+  "en": {
+    "title": "IELS3012 ALU in VHDL",
+    "label": "VHDL ALU",
+    "shortDescription": "4-bit arithmetic logic unit with 15 operations, simulated and tested on the DE10-Lite FPGA board.",
+    "tags": [
+      "VHDL",
+      "FPGA",
+      "DE10-Lite",
+      "ALU"
+    ]
+  }
+}

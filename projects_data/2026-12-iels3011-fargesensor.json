@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-iels3011-fargesensor",
+  "title": "IELS3011 Fargesensor",
+  "category": "school",
+  "isProject": true,
+  "start": "2026-12",
+  "shortDescription": "Fargemåler med TCS3200, NI myDAQ og LabVIEW, testet på tolv skjermfarger og fem gjenstander. Gruppeprosjekt på to.",
+  "tags": [
+    "LabVIEW",
+    "NI myDAQ",
+    "TCS3200",
+    "kalibrering"
+  ],
+  "importance": 48,
+  "projectPage": "projects/2026-12-iels3011-fargesensor",
+  "generated": true,
+  "label": "IELS3011 Fargesensor",
+  "en": {
+    "title": "IELS3011 Colour sensor",
+    "label": "IELS3011 Colour sensor",
+    "shortDescription": "Colour meter with the TCS3200, NI myDAQ and LabVIEW, tested on twelve screen colours and five objects. Group project of two.",
+    "tags": [
+      "LabVIEW",
+      "NI myDAQ",
+      "TCS3200",
+      "calibration"
+    ]
+  }
+}

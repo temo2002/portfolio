@@ -1,0 +1,29 @@
+{
+  "id": "2026-02-forste-kretskort-mspm0",
+  "title": "Mitt første kretskort, MSPM0",
+  "category": "hobby",
+  "isProject": true,
+  "start": "2026-02",
+  "shortDescription": "Tolags kort i KiCad med mikrokontrolleren MSPM0G3507, USB-C og akselerometer. Laget med et kurs fra Phil’s Lab for å lære PCB-design.",
+  "tags": [
+    "KiCad",
+    "PCB",
+    "MSPM0",
+    "USB-C"
+  ],
+  "importance": 45,
+  "projectPage": "projects/2026-02-forste-kretskort-mspm0",
+  "generated": true,
+  "label": "Første kretskort",
+  "en": {
+    "title": "My first circuit board, MSPM0",
+    "label": "First PCB",
+    "shortDescription": "Two-layer board in KiCad with the MSPM0G3507 microcontroller, USB-C and an accelerometer. Made with a tutorial from Phil’s Lab to learn PCB design.",
+    "tags": [
+      "KiCad",
+      "PCB",
+      "MSPM0",
+      "USB-C"
+    ]
+  }
+}
