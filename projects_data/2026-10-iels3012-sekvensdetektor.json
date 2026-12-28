@@ -19,7 +19,6 @@
     "fpga"
   ],
   "series": "vhdl",
-  "thumb": "reports/2026-10-iels3012-sekvensdetektor/img/tilstander.webp",
   "en": {
     "title": "IELS3012 Sequence detector in VHDL",
     "label": "VHDL sequence detector",

@@ -19,7 +19,6 @@
     "signal"
   ],
   "series": "dp",
-  "thumb": "reports/2025-05-dp2-stoyfilter/img/oppkobling.webp",
   "en": {
     "title": "DP2 Noise filter",
     "label": "DP2 Noise filter",

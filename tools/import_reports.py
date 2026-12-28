@@ -32,6 +32,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from build_pages import lang_switch
+
 ROOT = Path(__file__).resolve().parent.parent
 MARK = "<!-- generated:import_reports -->"
 MACROS = ["dokumenttype", "dokumentnr", "fagkode", "dokumenttittel", "forfatter", "versjon"]
@@ -185,10 +187,9 @@ def build_entry(folder):
     hero = meta.pop("hero", None)
     figures = meta.pop("figures", [])
     facts = meta.pop("facts", [])
-    # Bildet som vises i boksen på tidslinjen
-    pics = ([hero] if hero else []) + figures + [f for s in sections for f in s.get("figures", [])]
-    if pics and "thumb" not in meta:
-        meta["thumb"] = f"reports/{folder.name}/{pics[0]['file']}"
+    # Bildet i boksen på tidslinjen: bare de større prosjektene, med et eget utsnitt i 2:1
+    if "thumb" not in meta and (folder / "img" / "tidslinje.webp").exists():
+        meta["thumb"] = f"reports/{folder.name}/img/tidslinje.webp"
     # Portrett og nesten kvadratiske bilder fungerer dårlig som bredt toppbilde: legg dem først i galleriet
     if hero and hero.get("w") and hero.get("h") and hero["w"] / hero["h"] < 1.2:
         if facts and sections and not figures:  # dypdykk: bildet hører til i første avsnitt
@@ -375,7 +376,7 @@ def render_page(e0, lang="no", near=()):
     <a href="../#{ids["tools"]}">{ui["nav"]["tools"]}</a>
     <a href="../#{ids["contact"]}">{ui["nav"]["contact"]}</a>
     <a class="nav-cv" href="{up}cv/Temmam_Altaie_CV.pdf" target="_blank" rel="noopener">CV</a>
-    <a class="lang-switch" href="{alt_href}" hreflang="{alt_lang}" lang="{alt_lang}" title="{ui["alt_title"]}">{ui["alt_label"]}</a>
+    {lang_switch(lang, alt_href, ui["alt_title"])}
   </nav>
 </header>
 

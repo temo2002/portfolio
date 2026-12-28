@@ -35,6 +35,10 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -.01em; }
 .logo { font-weight: 600; }
 .nav nav { display: flex; align-items: center; gap: 26px; color: var(--body); }
 .nav nav a:hover { color: var(--brass); }
+/* Språkvalg: det man leser nå er fylt */
+.lang { display: inline-flex; padding: 2px; border: 1px solid #aeb4bc; border-radius: 6px; font-size: 14px; line-height: 24px; font-weight: 500; }
+.lang > * { padding: 0 9px; border-radius: 4px; font-weight: inherit; }
+.lang b { background: var(--text); color: #fff; }
 /* Delen man er i, og hvor langt man har rullet */
 .nav nav a[aria-current] { color: var(--brass); box-shadow: 0 2px 0 var(--brass); }
 .nav-now { display: none; }
@@ -163,17 +167,21 @@ footer { width: min(1080px, calc(100% - 48px)); margin: 96px auto 0; padding: 24
 .tl-rows { position: relative; }
 
 /* Navnet står alltid inni boksen, og følger med sammen med fargekanten når man drar */
-.entry { position: absolute; display: block; height: 32px; margin: 0; padding: 0; overflow: clip; background: color-mix(in srgb, var(--c) 9%, #fff); border: 1px solid color-mix(in srgb, var(--c) 45%, #fff); border-radius: 4px; color: var(--text); font: 500 14px/30px var(--sans); text-align: left; white-space: nowrap; cursor: pointer; -webkit-user-drag: none; }
+.entry { position: absolute; display: block; height: 32px; margin: 0; padding: 0; overflow: clip; background: color-mix(in srgb, var(--c) 9%, #fff); border: 1px solid color-mix(in srgb, var(--c) 45%, #fff); border-radius: 4px; color: var(--text); font: 500 14px/30px var(--sans); text-align: left; white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s, box-shadow .15s; -webkit-user-drag: none; }
 .entry .name { position: sticky; left: 0; display: block; width: fit-content; padding: 0 12px 0 14px; }
 .entry .name::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--c); }
-.entry:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+.entry:hover, .entry.hot { background: color-mix(in srgb, var(--c) 22%, #fff); border-color: var(--c); box-shadow: 0 2px 8px color-mix(in srgb, var(--c) 28%, transparent); }
 .entry.on { outline: 2px solid var(--text); outline-offset: 2px; }
 .entry:focus-visible { outline-offset: 1px; }
 
 .tip { position: fixed; z-index: 120; width: 350px; max-height: calc(100vh - 84px); overflow-y: auto; background: var(--soft); border: 1px solid #c3c8ce; border-radius: 10px; font-size: 14px; line-height: 1.5; box-shadow: 0 10px 32px rgba(21,24,29,.16); }
 .tip:focus { outline: none; }
 .tip[hidden] { display: none; }
-.tip img { display: block; width: 100%; height: 150px; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--soft); }
+.tip.in { animation: tip-in .2s cubic-bezier(.2,.7,.3,1); }
+.tip.out { opacity: 0; transition: opacity .13s; pointer-events: none; }
+.tip.follow { pointer-events: none; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+.tip img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--soft); }
 .tip-in { padding: 16px 20px 18px; }
 .tip-kind { display: flex; align-items: center; gap: 8px; color: var(--body); }
 .tip-kind i { width: 9px; height: 9px; border-radius: 2px; background: var(--c); }
@@ -266,6 +274,9 @@ body.lb-open { overflow: hidden; }
   .nav nav:not(.open-static) { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 24px 16px; }
   .nav nav:not(.open-static).open { display: flex; }
   .nav nav:not(.open-static) a { padding: 11px 0; }
+  .nav .lang { align-self: flex-start; margin-top: 8px; }
+  .nav nav:not(.open-static) .lang > * { padding: 6px 16px; }
+  .nav nav.open-static .lang { margin-top: 0; align-self: center; }
   .nav nav:not(.open-static) a[aria-current] { box-shadow: none; font-weight: 600; }
   .tl { display: block; }
   .tl-labels { display: none; }
@@ -299,4 +310,4 @@ body.lb-open { overflow: hidden; }
   .lb img { max-height: calc(100vh - 220px); }
 }
 @media (max-width: 560px) { .skills { grid-template-columns: 1fr; gap: 40px; } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }

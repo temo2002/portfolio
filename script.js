@@ -94,7 +94,6 @@ async function loadEntries() {
 }
 const byDate = (list) => list.sort((a, b) => a.startVal - b.startVal || b.endVal - a.endVal);
 
-const SERIES_PIC = { dp: "2026-06-dp10-fsk-demodulator", vhdl: "2026-09-iels3012-alu" }; // bildet i samleboksene
 // Små øvinger i samme serie samles i ett felt, så de ikke drukner resten
 function foldSeries(entries) {
   const out = entries.filter((e) => !TL.series[e.series]);
@@ -102,7 +101,7 @@ function foldSeries(entries) {
     const members = entries.filter((e) => e.series === id);
     if (!members.length) return;
     const last = members.reduce((a, b) => (b.startVal > a.startVal ? b : a));
-    out.push({ ...normalize({ start: byDate(members)[0].start, end: last.start, category: "school", isProject: true, label, title, shortDescription: text, thumb: (members.find((m) => m.id === SERIES_PIC[id]) || last).thumb }), endVal: last.startVal + 1 / 12, members: id === "dp" ? members.sort((a, b) => a.title.localeCompare(b.title, "nb", { numeric: true })) : members });
+    out.push({ ...normalize({ start: byDate(members)[0].start, end: last.start, category: "school", isProject: true, label, title, shortDescription: text }), endVal: last.startVal + 1 / 12, members: id === "dp" ? members.sort((a, b) => a.title.localeCompare(b.title, "nb", { numeric: true })) : members });
   });
   return byDate(out);
 }
@@ -210,34 +209,38 @@ function entryEl(e) {
   // Mus over viser boksen. Trykk holder den åpen.
   el.addEventListener("pointerenter", (ev) => {
     if (ev.pointerType !== "mouse" || drag || (tipFrom && !tipHover)) return;
-    hoverX = ev.clientX;
+    mouse = [ev.clientX, ev.clientY];
     clearTimeout(tipWait);
+    if (tipFrom === el) follow(true);
     if (tipFrom !== el) tipWait = setTimeout(() => showTip(e, el, true), 120);
   });
-  el.addEventListener("pointermove", (ev) => { hoverX = ev.clientX; });
+  el.addEventListener("pointermove", (ev) => { mouse = [ev.clientX, ev.clientY]; if (tipFrom === el) follow(); });
   el.addEventListener("pointerleave", leaveTip);
   return el;
 }
 
 // Detaljboksen: ved siden av feltet på PC, som et ark nederst på små skjermer
 const tip = $("tip");
-let tipFrom = null, tipAt = [0, 0], tipHover = false, tipWait = 0, hoverX = 0;
+let tipFrom = null, tipAt = [0, 0], tipHover = false, tipWait = 0, tipGone = 0, mouse = [0, 0];
 const movedAway = () => Math.abs(scrollY - tipAt[0]) + Math.abs(scroller.scrollLeft - tipAt[1]) > 60;
 function showTip(e, el, hover = false) {
   if (tipFrom === el && tipHover) { // fra mus over til fast åpen
     tipHover = false;
+    follow(false);
     clearTimeout(tipWait);
     el.classList.add("on");
     tip.focus({ preventScroll: true });
     return;
   }
   if (tipFrom === el) { hideTip(); return; }
+  const glide = hover && tipFrom; // fra ett felt rett til et annet: gli videre i stedet for å tone inn på nytt
   hideTip();
+  clearTimeout(tipGone);
   const tags = loc(e, "tags") || [];
   tipHover = hover;
-  tip.className = `tip cat-${e.category}`;
+  tip.className = `tip cat-${e.category}${glide ? "" : " in"}`;
   tip.setAttribute("aria-label", loc(e, "title"));
-  tip.innerHTML = `${e.thumb ? `<img src="${ROOT}${esc(e.thumb)}" alt=""${e.thumbTop ? ' style="object-position:top"' : ""}>` : ""}<div class="tip-in">
+  tip.innerHTML = `${e.thumb ? `<img src="${ROOT}${esc(e.thumb)}" alt="">` : ""}<div class="tip-in">
     <span class="tip-kind"><i></i>${TL.kind[e.category]}${e.isProject ? " · " + TL.one : ""}</span>
     <strong class="tt-title">${esc(loc(e, "title"))}</strong>
     <span class="tt-date">${fmtDate(e, "→")}</span>
@@ -249,9 +252,16 @@ function showTip(e, el, hover = false) {
     <button type="button" class="tip-close" aria-label="${STR.close}">×</button>`;
   tip.hidden = false;
   tip.querySelector(".tip-close").addEventListener("click", () => { hideTip(); el.focus({ preventScroll: true }); });
-  if (!hover) el.classList.add("on");
+  el.classList.add(hover ? "hot" : "on");
   tipFrom = el;
   tipAt = [scrollY, scroller.scrollLeft];
+  if (hover) {
+    if (!glide) tipPos = null;
+    follow(true);
+    cancelAnimationFrame(followFrame);
+    glideTip();
+    return;
+  }
   tip.style.left = tip.style.top = "";
   if (innerWidth >= 700) {
     const r = el.getBoundingClientRect(), s = scroller.getBoundingClientRect(), t = tip.getBoundingClientRect();
@@ -259,25 +269,52 @@ function showTip(e, el, hover = false) {
     let left = seenR + 12;
     if (left + t.width > W - 12) left = seenL - t.width - 12;
     let top = r.top - 40;
-    if (left < 12 && hover) left = hoverX + 24 + t.width > W - 12 ? hoverX - t.width - 24 : hoverX + 24; // lange felt: ved siden av musa
-    else if (left < 12) { left = Math.min(Math.max(12, seenL), W - t.width - 12); top = r.top > t.height + 76 ? r.top - t.height - 8 : r.bottom + 8; }
+    if (left < 12) { left = Math.min(Math.max(12, seenL), W - t.width - 12); top = r.top > t.height + 76 ? r.top - t.height - 8 : r.bottom + 8; }
     tip.style.left = left + "px";
     tip.style.top = Math.max(68, Math.min(top, innerHeight - t.height - 12)) + "px";
   }
-  if (!hover) tip.focus({ preventScroll: true });
+  tip.focus({ preventScroll: true });
+}
+
+// Boksen glir etter musa, ved siden av den, og bytter side når det ikke er plass
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+let tipPos = null, tipLeft = false, following = false, followFrame = 0;
+function follow(on) {
+  if (on !== undefined) { following = on; tip.classList.toggle("follow", on); }
+  if (following && !followFrame) followFrame = requestAnimationFrame(glideTip);
+}
+function glideTip() {
+  followFrame = 0;
+  if (!following || !tipFrom) return;
+  const W = document.documentElement.clientWidth, w = tip.offsetWidth, h = tip.offsetHeight, [mx, my] = mouse;
+  const fitsR = mx + 22 + w <= W - 12, fitsL = mx - 22 - w >= 12;
+  if (!tipPos) tipLeft = !fitsR;
+  else if (tipLeft ? !fitsL : !fitsR) tipLeft = !tipLeft;
+  const to = [Math.max(12, tipLeft ? mx - 22 - w : mx + 22), Math.max(68, Math.min(my - 44, innerHeight - h - 12))];
+  const k = !tipPos || calm.matches ? 1 : 0.2;
+  tipPos = tipPos ? tipPos.map((v, i) => v + (to[i] - v) * k) : to;
+  if (Math.hypot(to[0] - tipPos[0], to[1] - tipPos[1]) < 0.5) tipPos = to; else followFrame = requestAnimationFrame(glideTip);
+  tip.style.left = tipPos[0] + "px";
+  tip.style.top = tipPos[1] + "px";
 }
 function hideTip() {
   clearTimeout(tipWait);
   tipHover = false;
-  tip.hidden = true;
-  if (tipFrom) tipFrom.classList.remove("on");
+  follow(false);
+  if (tipFrom) {
+    tipFrom.classList.remove("on", "hot");
+    tip.classList.remove("in");
+    tip.classList.add("out");
+    clearTimeout(tipGone);
+    tipGone = setTimeout(() => { tip.hidden = true; }, 140);
+  }
   tipFrom = null;
 }
 // Litt tid til å flytte musa fra feltet og inn i boksen
-const leaveTip = () => { clearTimeout(tipWait); if (tipHover) tipWait = setTimeout(hideTip, 220); };
+const leaveTip = () => { follow(false); clearTimeout(tipWait); if (tipHover) tipWait = setTimeout(hideTip, 220); };
 tip.addEventListener("pointerenter", () => { if (tipHover) clearTimeout(tipWait); });
 tip.addEventListener("pointerleave", leaveTip);
-document.addEventListener("click", (ev) => { if (!tip.hidden && !tip.contains(ev.target)) hideTip(); });
+document.addEventListener("click", (ev) => { if (tipFrom && !tip.contains(ev.target)) hideTip(); });
 document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && tipFrom) { const el = tipFrom; hideTip(); el.focus({ preventScroll: true }); } });
 addEventListener("scroll", () => { if (innerWidth >= 700 && movedAway()) hideTip(); }, { passive: true });
 

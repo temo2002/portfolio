@@ -21,6 +21,16 @@ def asset_v(name):
     return hashlib.md5((ROOT / name).read_bytes()).hexdigest()[:8]
 
 
+def lang_switch(lang, href, title):
+    """NO | EN i menyen, der språket man leser nå er markert."""
+    now = lambda label: f'<b aria-current="true">{label}</b>'
+    if lang == "no":
+        parts = now("NO") + f'<a class="lang-switch" href="{href}" hreflang="en" lang="en" title="{title}">EN</a>'
+    else:
+        parts = f'<a class="lang-switch" href="{href}" hreflang="nb" lang="nb" title="{title}">NO</a>' + now("EN")
+    return f'<span class="lang" role="group" aria-label="{"Språk" if lang == "no" else "Language"}">{parts}</span>'
+
+
 DEMO = re.compile(r"[ \t]*<!-- demo:start -->.*?<!-- demo:end -->\n?", re.S)
 
 
@@ -41,7 +51,7 @@ def main():
     stale = []
     for lang, out in (("no", "index.html"), ("en", "en/index.html")):
         strings = json.loads((ROOT / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
-        strings.update({"v_css": asset_v("style.css"), "v_js": asset_v("script.js")})
+        strings.update({"v_css": asset_v("style.css"), "v_js": asset_v("script.js"), "lang_switch": lang_switch(lang, strings["alt_href"], strings["alt_title"])})
         html = render(template, strings, lang)
         path = ROOT / out
         if path.exists():  # behold SEO-blokken som build.py har fylt ut

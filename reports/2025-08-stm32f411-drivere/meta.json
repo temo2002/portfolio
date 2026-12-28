@@ -15,8 +15,6 @@
     "SPI",
     "USART"
   ],
-  "thumb": "reports/2025-08-stm32f411-drivere/img/i2c-signal.webp",
-  "thumbTop": true,
   "noPdf": true,
   "lede": "Egenskrevne periferidrivere for mikrokontrolleren STM32F411RE, uten HAL og CMSIS. Prosjektet fulgte Udemy-kurset «Mastering Microcontroller with Embedded Driver Development».",
   "sections": [

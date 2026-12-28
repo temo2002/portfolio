@@ -18,11 +18,10 @@
   "generated": true,
   "label": "STM32-drivere",
   "end": "2025-10",
-  "thumb": "reports/2025-08-stm32f411-drivere/img/i2c-signal.webp",
-  "thumbTop": true,
   "types": [
     "kode"
   ],
+  "thumb": "reports/2025-08-stm32f411-drivere/img/tidslinje.webp",
   "en": {
     "title": "Bare-metal drivers for the STM32F411RE in C",
     "label": "STM32 drivers",

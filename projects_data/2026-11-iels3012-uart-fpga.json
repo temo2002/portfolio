@@ -21,7 +21,7 @@
     "fpga",
     "kode"
   ],
-  "thumb": "reports/2026-11-iels3012-uart-fpga/img/oppsett.webp",
+  "thumb": "reports/2026-11-iels3012-uart-fpga/img/tidslinje.webp",
   "en": {
     "title": "IELS3012 UART on an FPGA",
     "label": "UART on FPGA",

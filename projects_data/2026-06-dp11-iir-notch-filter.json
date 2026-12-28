@@ -20,7 +20,6 @@
     "signal"
   ],
   "series": "dp",
-  "thumb": "reports/2026-06-dp11-iir-notch-filter/img/spektrum.webp",
   "en": {
     "title": "DP11 IIR notch filter",
     "label": "DP11 IIR notch",
