@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2025-03-dp3-elektrisk-terning.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-03-dp3-elektrisk-terning.html">
@@ -50,13 +50,23 @@
   <figure class="fig fig-hero"><a class="tile" href="../reports/2025-03-dp3-elektrisk-terning/img/brodbrett.webp" data-caption="Terningen realisert på brødbrett med lysdioder og sjusegmentvisning." style="--bg:#040203;--fit:contain;--src:url(../reports/2025-03-dp3-elektrisk-terning/img/brodbrett.webp)"><img src="../reports/2025-03-dp3-elektrisk-terning/img/brodbrett.webp" alt="Terningen realisert på brødbrett med lysdioder og sjusegmentvisning." width="1220" height="614"></a><figcaption>Terningen realisert på brødbrett med lysdioder og sjusegmentvisning.</figcaption></figure>
 
   <section class="project-section">
-    <h2>Slik fungerer den</h2>
-    <ul><li>Teller, to multiplexere, register og dekoder styrer hvilket tall som vises.</li><li>Resultatet vises på syv lysdioder (fire gule, to grønne og en rød), hver med 120 Ω i serie fra 3,3 V.</li><li>Rapporten inkluderer effektberegning for lysdiodene.</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Realisert i</dt><dd>FPGA med IceStudio</dd></div><div><dt>Utgang</dt><dd>7 lysdioder, 120 Ω på hver</dd></div><div><dt>Maks effekt</dt><dd>244,7 mW</dd></div><div><dt>Snitt</dt><dd>122,4 mW</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-03-dp3-elektrisk-terning/img/icestudio.webp" data-caption="Kretsen tegnet i IceStudio." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-03-dp3-elektrisk-terning/img/icestudio.webp" alt="Kretsen tegnet i IceStudio." width="1140" height="916" loading="lazy"></a><figcaption>Kretsen tegnet i IceStudio.</figcaption></figure></div>
+    <h2>Oppgaven</h2>
+    <p>Lage en terning uten bevegelige deler. Den skal vise et tall fra 1 til 6 med lysdioder i samme mønster som på en vanlig terning, og stoppe når brukeren vil.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Slik fungerer den</h2>
+    <p>En teller går så fort gjennom de seks verdiene at det er umulig å se hvor den er. Når brukeren stopper den, blir tallet i praksis tilfeldig.</p><ul><li>En prescaler deler ned klokka</li><li>Adderer og register danner en 3-bits teller fra 000 til 101</li><li>To multipleksere velger om telleren skal gå videre, stå stille eller starte på nytt</li><li>En dekoder gjør tallet om til mønsteret på de sju lysdiodene</li></ul><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-03-dp3-elektrisk-terning/img/icestudio.webp" data-caption="Kretsen tegnet i IceStudio." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-03-dp3-elektrisk-terning/img/icestudio.webp" alt="Kretsen tegnet i IceStudio." width="1140" height="916" loading="lazy"></a><figcaption>Kretsen tegnet i IceStudio.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Effekt</h2>
+    <p>Jeg regnet ut effekten for hvert terningkast. Ett øye bruker 41 mW og seks øyne 203 mW. Snittet over mange kast er 122 mW.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +75,11 @@
     <object class="pdf-view" data="../reports/2025-03-dp3-elektrisk-terning/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2025-03-dp3-elektrisk-terning/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2025-05-dp2-stoyfilter.html"><strong>DP2 Støyfilter</strong><span>To LC-båndstoppfiltre i kaskade med buffer fjerner en pipetone på 1,68 kHz fra et lydsignal.</span></a><a href="2025-04-iels2001-stemmestyrt-assistent.html"><strong>IELS2001 Stemmestyrt assistent</strong><span>Lokal stemmeassistent for smarthus: ESP32 med I2S-mikrofon strømmer lyd til Node-RED og Whisper, som styrer lys via Home…</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

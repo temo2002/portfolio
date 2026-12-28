@@ -6,11 +6,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DP7 Testbenk for kabelkommunikasjon · Temmam Nabil Altaie</title>
-<meta name="description" content="Testbenk som modellerer en kabel mellom to bygninger og måler bitfeilrate og pakketap i UART-kommunikasjon.">
+<meta name="description" content="Testbenk som etterligner en kabel mellom to bygninger, for å se hvordan baudrate og støy påvirker bitfeil i UART. Bygget fysisk, resultatene er simulert.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2025-10-dp7-testbenk-kabelkommunikasjon.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-10-dp7-testbenk-kabelkommunikasjon.html">
@@ -21,7 +21,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Temmam Nabil Altaie">
 <meta property="og:title" content="DP7 Testbenk for kabelkommunikasjon · Temmam Nabil Altaie">
-<meta property="og:description" content="Testbenk som modellerer en kabel mellom to bygninger og måler bitfeilrate og pakketap i UART-kommunikasjon.">
+<meta property="og:description" content="Testbenk som etterligner en kabel mellom to bygninger, for å se hvordan baudrate og støy påvirker bitfeil i UART. Bygget fysisk, resultatene er simulert.">
 <meta property="og:url" content="https://temmamaltaie.no/projects/2025-10-dp7-testbenk-kabelkommunikasjon.html">
 <meta property="og:image" content="https://temmamaltaie.no/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -45,23 +45,33 @@
 
   <h1 class="project-title">DP7 Testbenk for kabelkommunikasjon</h1>
   <div class="project-meta-row"><span class="cat-tag">skole</span> <span class="project-year">2025</span></div>
-  <p class="project-lede">Testbenk som modellerer en kabel mellom to bygninger og måler bitfeilrate og pakketap i UART-kommunikasjon.</p>
+  <p class="project-lede">Testbenk som etterligner en kabel mellom to bygninger, for å se hvordan baudrate og støy påvirker bitfeil i UART. Bygget fysisk, resultatene er simulert.</p>
   <ul class="tags"><li>UART</li><li>bitfeilrate</li><li>SNR</li><li>AVR</li></ul>
   
 
   <section class="project-section">
-    <h2>Problemstilling</h2>
-    <p>Hvordan påvirkes bitfeilraten i kabelbasert UART-kommunikasjon av baudrate og signal-til-støy-forhold? Siden kabelen ikke fantes ennå, ble det bygget en testbenk som modellerer demping og støy.</p>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Baudrater</dt><dd>9600 til 115 200</dd></div><div><dt>Kanalmodell</dt><dd>RC-ledd, buffer og støysummering</dd></div><div><dt>Nær feilfritt</dt><dd>Over 15 dB SNR (simulert)</dd></div><div><dt>Status</dt><dd>Fysisk test virket bare delvis</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Omfang</h2>
-    <ul><li>Kanalmodell for demping og støy, med bitfeilrate og pakketap som mål.</li><li>Egen driver og testprogram i C for mikrokontrolleren.</li></ul>
+    <h2>Problemet</h2>
+    <p>To bygninger skal kobles sammen med kabel, men kabelen finnes ikke ennå. Hvor fort kan vi sende før det blir feil, og hvor mye støy tåler forbindelsen? Jeg bygde en testbenk som oppfører seg som kabelen.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/oppkobling.webp" data-caption="Testbenken på brødbrett." style="--bg:#7c6f64;--fit:cover"><img src="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/oppkobling.webp" alt="Testbenken på brødbrett." width="624" height="579" loading="lazy"></a><figcaption>Testbenken på brødbrett.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/blokkskjema.webp" data-caption="Blokkskjema for testbenken med kanalmodell og støykilde." style="--bg:#111111;--fit:contain"><img src="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/blokkskjema.webp" alt="Blokkskjema for testbenken med kanalmodell og støykilde." width="1040" height="647" loading="lazy"></a><figcaption>Blokkskjema for testbenken med kanalmodell og støykilde.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/oppkobling.webp" data-caption="Testbenken på brødbrett." style="--bg:#7c6f64;--fit:cover"><img src="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/oppkobling.webp" alt="Testbenken på brødbrett." width="624" height="579" loading="lazy"></a><figcaption>Testbenken på brødbrett.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/blokkskjema.webp" data-caption="Blokkskjema for testbenken med kanalmodell og støykilde." style="--bg:#111111;--fit:contain"><img src="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/blokkskjema.webp" alt="Blokkskjema for testbenken med kanalmodell og støykilde." width="1040" height="647" loading="lazy"></a><figcaption>Blokkskjema for testbenken med kanalmodell og støykilde.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/kretsskjema.webp" data-caption="Kretsskjema for kanalmodell og støyforsterker." style="--bg:#f5f3ef;--fit:contain"><img src="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/kretsskjema.webp" alt="Kretsskjema for kanalmodell og støyforsterker." width="1500" height="707" loading="lazy"></a><figcaption>Kretsskjema for kanalmodell og støyforsterker.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-baudrate.webp" data-caption="Bitfeilrate som funksjon av baudrate." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-baudrate.webp" alt="Bitfeilrate som funksjon av baudrate." width="689" height="490" loading="lazy"></a><figcaption>Bitfeilrate som funksjon av baudrate.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-snr.webp" data-caption="Bitfeilrate som funksjon av signal-til-støy-forhold." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-snr.webp" alt="Bitfeilrate som funksjon av signal-til-støy-forhold." width="690" height="490" loading="lazy"></a><figcaption>Bitfeilrate som funksjon av signal-til-støy-forhold.</figcaption></figure></div>
+    <h2>Testbenken</h2>
+    <p>Et RC-ledd etterligner kabelen. Etter det kommer en buffer, og så legges hvit støy fra Analog Discovery 2 til signalet. Mikrokontrolleren sender tilfeldige rammer ut på én UART, tar dem imot på en annen og teller hvor mange bit som er feil. Kommer ikke rammen fram i tide, telles den som tapt.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/kretsskjema.webp" data-caption="Kretsskjema for kanalmodell og støyforsterker." style="--bg:#f5f3ef;--fit:contain"><img src="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/kretsskjema.webp" alt="Kretsskjema for kanalmodell og støyforsterker." width="1500" height="707" loading="lazy"></a><figcaption>Kretsskjema for kanalmodell og støyforsterker.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Resultatene er simulert</h2>
+    <p>Den fysiske testen fungerte ikke som den skulle, så kurvene under kommer fra simulering. De viser at feilene øker med baudrate og støy. Uten støy er sambandet nesten feilfritt. Med like mye støy som signal går opptil halvparten av pakkene tapt, og over 15 dB er tapet under 1 prosent.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-baudrate.webp" data-caption="Bitfeilrate ved ulike baudrater, simulert." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-baudrate.webp" alt="Bitfeilrate ved ulike baudrater, simulert." width="689" height="490" loading="lazy"></a><figcaption>Bitfeilrate ved ulike baudrater, simulert.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-snr.webp" data-caption="Bitfeilrate ved ulikt signal-til-støy-forhold, simulert." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-snr.webp" alt="Bitfeilrate ved ulikt signal-til-støy-forhold, simulert." width="690" height="490" loading="lazy"></a><figcaption>Bitfeilrate ved ulikt signal-til-støy-forhold, simulert.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Videre</h2>
+    <p>Koblingen må bli renere, med mindre støy fra ledningene. Mikrokontrolleren bør også måle signal og støy selv, så forholdet mellom dem ikke må leses av for hånd.</p>
   </section>
 
   <section class="project-section">
@@ -70,6 +80,11 @@
     <object class="pdf-view" data="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2025-10-dp7-testbenk-kabelkommunikasjon/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2025-11-dp8-aliasfilter.html"><strong>DP8 Aliasfilter</strong><span>Fjerde ordens Butterworth anti-alias-filter med to kaskadekoblede Sallen-Key-trinn, for en ADC med 7,1 kHz samplingsfrekvens.</span></a><a href="2025-09-dp6-reaksjonstrener.html"><strong>DP6 Reaksjonstrener</strong><span>Reaksjonsspill med knapper og lysdioder, bygget som sanntidssystem med FreeRTOS og stigende vanskelighetsgrad.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

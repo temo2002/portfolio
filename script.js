@@ -4,8 +4,8 @@ const $ = (id) => document.getElementById(id);
 const LANG = document.documentElement.lang === "en" ? "en" : "no";
 const ROOT = document.documentElement.dataset.root || "";
 const STR = {
-  no: { today: "i dag", now: "nå", to: "til", before: "før", go: "Les mer om dette", close: "Lukk", groups: { work: "Jobb", school: "Skole", hobby: "Hobby og verv", project: "Prosjekter" } },
-  en: { today: "present", now: "now", to: "to", before: "before", go: "Read more about this", close: "Close", groups: { work: "Work", school: "School", hobby: "Hobby and roles", project: "Projects" } },
+  no: { today: "i dag", now: "nå", to: "til", before: "før", go: "Les mer om dette", close: "Lukk", groups: { work: "Jobb", school: "Skole", hobby: "Hobby og verv", life: "Skole og fritid", project: "Prosjekter" } },
+  en: { today: "present", now: "now", to: "to", before: "before", go: "Read more about this", close: "Close", groups: { work: "Work", school: "School", hobby: "Hobby and roles", life: "School and free time", project: "Projects" } },
 }[LANG];
 
 // ---------- Små automatikker ----------
@@ -19,15 +19,27 @@ burger.addEventListener("click", () => {
 menu.addEventListener("click", (e) => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
 
 // ---------- Tidslinje ----------
-// Faste grupper nedover, tid bortover. Bredden per år følger hvor mye som skjedde, så alt får plass uten å scrolle på PC.
-const EARLY = 2018;                       // årene før dette deler én smal kolonne
-const YEAR_WEIGHT = { early: 3.2, quiet: 1, 2024: 1.7, busy: 5.2 }, TAIL = 1.3;
-const ROW_H = 30, BAR_PAD = 9, DOT = 11, GAP = 14, MIN_W = 960;
+// Oversikt øverst, et utsnitt man kan dra under, og en boks med detaljer når man trykker på noe.
+const EARLY = 2018; // årene før dette deler én kolonne
+const ROW_H = 36, BAR_PAD = 10, GAP = 16, GROUP_PAD = 14;
+const TL = {
+  no: { all: "Alle", project: "Prosjekter", krets: "Elektronikk", kode: "Innebygd kode", fpga: "FPGA", signal: "Signalbehandling", count: (n) => `${n} innslag`, open: "Åpne prosjektdypdykk", read: "Les mer", kind: { work: "Jobb", school: "Skole", hobby: "Hobby og verv" }, one: "Prosjekt",
+    series: { dp: ["12 designprosjekter", "DP1 til DP12", "Individuelle prosjekter i IELS2021, IELS2022 og IELS2023, fra analoge filtre til digital signalbehandling på mikrokontroller."], vhdl: ["5 VHDL-øvinger", "VHDL-øvinger", "Individuelle øvinger i IELS3012, simulert og kjørt på FPGA-kortet DE10-Lite."] } },
+  en: { all: "All", project: "Projects", krets: "Electronics", kode: "Embedded code", fpga: "FPGA", signal: "Signal processing", count: (n) => `${n} entries`, open: "Open the full project", read: "Read more", kind: { work: "Work", school: "School", hobby: "Hobby and roles" }, one: "Project",
+    series: { dp: ["12 design projects", "DP1 to DP12", "Individual projects in IELS2021, IELS2022 and IELS2023, from analogue filters to digital signal processing on a microcontroller."], vhdl: ["5 VHDL exercises", "VHDL exercises", "Individual exercises in IELS3012, simulated and run on the DE10-Lite FPGA board."] } },
+}[LANG];
 const GROUPS = [
   { id: "work", test: (e) => e.category === "work" },
-  { id: "school", test: (e) => e.category === "school" && !e.isProject },
-  { id: "hobby", test: (e) => !e.isProject },
+  { id: "life", test: (e) => !e.isProject },
   { id: "project", test: () => true },
+];
+const FILTERS = [
+  { id: "all", name: TL.all, test: () => true, fold: true },
+  { id: "work", name: STR.groups.work, test: (e) => e.category === "work" },
+  { id: "school", name: STR.groups.school, test: (e) => e.category === "school", fold: true },
+  { id: "hobby", name: STR.groups.hobby, test: (e) => e.category === "hobby" },
+  { id: "project", name: TL.project, test: (e) => e.isProject && e.category !== "work" },
+  ...["krets", "kode", "fpga", "signal"].map((id) => ({ id, name: TL[id], topic: true, test: (e) => (e.types || []).includes(id) })),
 ];
 const nowYear = () => { const d = new Date(); return d.getFullYear() + d.getMonth() / 12 + d.getDate() / 365; };
 const toYear = (s) => {
@@ -44,7 +56,6 @@ const fmtPart = (s) => {
 const fmtDate = (e) => (!e.end || e.end === e.start ? fmtPart(e.start) : `${fmtPart(e.start)} ${STR.to} ${fmtPart(e.end)}`);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pageUrl = (e) => e.projectPage + ".html";
-const TOUCH_UI = () => matchMedia("(hover: none)").matches || innerWidth < 700;
 
 function normalize(raw) {
   const start = toYear(raw.start), end = Math.max(start, raw.end ? toYear(raw.end) : start);
@@ -57,46 +68,56 @@ async function loadEntries() {
     try { return normalize(await (await fetch(ROOT + "projects_data/" + f, { cache: "no-cache" })).json()); }
     catch (err) { console.warn("Hoppet over", f, err); return null; }
   }));
-  return loaded.filter(Boolean).sort((a, b) => a.startVal - b.startVal || b.endVal - a.endVal);
+  return byDate(loaded.filter(Boolean));
+}
+const byDate = (list) => list.sort((a, b) => a.startVal - b.startVal || b.endVal - a.endVal);
+
+// Små øvinger i samme serie samles i ett felt, så de ikke drukner resten
+function foldSeries(entries) {
+  const out = entries.filter((e) => !TL.series[e.series]);
+  Object.entries(TL.series).forEach(([id, [label, title, text]]) => {
+    const members = entries.filter((e) => e.series === id);
+    if (!members.length) return;
+    const last = members.reduce((a, b) => (b.startVal > a.startVal ? b : a));
+    out.push({ ...normalize({ start: byDate(members)[0].start, end: last.start, category: "school", isProject: true, label, title, shortDescription: text }), endVal: last.startVal + 1 / 12, members: id === "dp" ? members.sort((a, b) => a.title.localeCompare(b.title, "nb", { numeric: true })) : members });
+  });
+  return byDate(out);
 }
 
-// Lager funksjonen fra årstall til piksler
-function makeScale(minYear, lastYear, width) {
+// Fra årstall til piksler og tilbake. Årene med mest innhold får mest plass.
+function makeScale(minYear, lastYear, view, wide) {
+  const busy = Math.max(view * 0.36, 280) * (wide ? 1.45 : 1);
   const cols = [];
-  if (minYear < EARLY) cols.push({ from: minYear, to: EARLY, w: YEAR_WEIGHT.early, label: STR.before + " " + EARLY });
-  for (let y = Math.max(EARLY, minYear); y <= lastYear; y++) {
-    cols.push({ from: y, to: y + 1, w: YEAR_WEIGHT[y] || (y >= 2025 ? YEAR_WEIGHT.busy : YEAR_WEIGHT.quiet), label: String(y) });
-  }
-  const unit = width / (cols.reduce((n, c) => n + c.w, 0) + TAIL);
-  let x = 0;
-  cols.forEach((c) => { c.x = x; c.px = c.w * unit; x += c.px; });
-  const end = x;
-  return { cols, x: (v) => {
-    const c = cols.find((k) => v < k.to);
-    return c ? c.x + ((v - c.from) / (c.to - c.from)) * c.px : end;
-  } };
+  if (minYear < EARLY) cols.push({ from: minYear, to: EARLY, px: 420, label: STR.before + " " + EARLY });
+  for (let y = Math.max(EARLY, minYear); y <= lastYear; y++) cols.push({ from: y, to: y + 1, px: y >= 2025 ? busy : y === 2024 ? Math.max(view * 0.19, 170) : 140, label: String(y) });
+  // Det siste året tegnes bare fram til i dag, med litt luft etter
+  let at = 0;
+  cols.forEach((c) => { c.x = at; at += c.px; });
+  const conv = (v) => { const c = cols.find((k) => v < k.to) || cols[cols.length - 1]; return c.x + ((v - c.from) / (c.to - c.from)) * c.px; };
+  const width = Math.max(conv(nowYear()) + 70, view);
+  const inv = (px) => { const c = cols.find((k) => px < k.x + k.px) || cols[cols.length - 1]; return c.from + ((px - c.x) / c.px) * (c.to - c.from); };
+  return { cols, x: conv, year: inv, width };
 }
 
 const measure = document.createElement("canvas").getContext("2d");
 const textWidth = (t) => Math.ceil(measure.measureText(t).width) + 2;
+const scroller = $("tlScroll"), map = $("tlMap");
+let allEntries = [], filter = FILTERS[0], scale = null;
 
-function renderTimeline(entries) {
-  const wrap = $("tl"), inner = $("tlInner"), narrow = innerWidth <= 900;
-  const gutter = narrow ? 0 : 116, width = Math.max(wrap.clientWidth - gutter, MIN_W - gutter);
-  const minYear = Math.floor(entries[0].startVal), now = nowYear();
-  const { cols, x } = makeScale(minYear, Math.floor(now), width);
+function renderTimeline(keep) {
+  const inner = $("tlInner"), view = scroller.clientWidth, now = nowYear();
+  const centre = keep && scale ? scale.year(scroller.scrollLeft + view / 2) : null;
+  const shown = allEntries.filter(filter.test);
+  const entries = filter.fold ? foldSeries(shown) : shown;
+  const minYear = Math.floor(allEntries[0].startVal);
+  scale = makeScale(minYear, Math.floor(now), view, !filter.fold && filter.id !== "work" && filter.id !== "hobby");
+  const { cols, x, width } = scale;
   measure.font = '500 14px "Schibsted Grotesk", sans-serif';
-  inner.style.width = gutter + width + "px";
-  inner.innerHTML = "";
-
-  const axis = document.createElement("div");
-  axis.className = "tl-axis";
-  axis.innerHTML = cols.map((c) => `<span style="left:${gutter + c.x}px">${c.label}</span>`).join("") + `<span class="now" style="left:${gutter + x(now)}px">${STR.now}</span>`;
-  inner.appendChild(axis);
-  const guides = document.createElement("div");
-  guides.className = "tl-guides";
-  guides.innerHTML = cols.slice(1).map((c) => `<i style="left:${gutter + c.x}px"></i>`).join("") + `<i class="now" style="left:${gutter + x(now)}px"></i>`;
-  inner.appendChild(guides);
+  inner.style.width = width + "px";
+  inner.innerHTML = `<div class="tl-axis">${cols.map((c) => `<span style="left:${c.x}px">${c.label}</span>`).join("")}<span class="now" style="left:${x(now)}px">${STR.now}</span></div>
+    <div class="tl-guides">${cols.slice(1).map((c) => `<i style="left:${c.x}px"></i>`).join("")}<i class="now" style="left:${x(now)}px"></i></div>`;
+  const labels = $("tlLabels");
+  labels.innerHTML = "";
 
   const rest = new Set(entries);
   GROUPS.forEach((g) => {
@@ -107,74 +128,161 @@ function renderTimeline(entries) {
     items.forEach((e) => {
       e.name = loc(e, "label") || loc(e, "title");
       const tw = textWidth(e.name);
+      e.dot = (e.importance || 40) >= 60 ? 17 : 12;
+      e.w = e.isRange ? Math.max(x(e.endVal) - x(e.startVal), 16) : e.dot;
       e.x = x(e.startVal);
-      e.w = e.isRange ? Math.max(x(e.endVal) - e.x, 14) : DOT;
       e.inside = e.isRange && e.w >= tw + BAR_PAD * 2;
       // Navnet står til venstre for feltet når det ikke er plass på høyre side
-      e.flip = !e.inside && e.x + e.w + 7 + tw > width;
-      const from = e.flip ? e.x - 7 - tw : e.x;
-      const to = e.x + e.w + (e.inside || e.flip ? 0 : 7 + tw);
-      let r = rows.findIndex((taken) => taken.every(([a, b]) => b + GAP <= from || to + GAP <= a));
+      e.flip = !e.inside && e.x + e.w + 8 + tw > width;
+      const from = e.flip ? e.x - 8 - tw : e.x;
+      const to = e.x + e.w + (e.inside || e.flip ? 0 : 8 + tw);
+      let r = rows.findIndex((taken) => taken.every(([a, b, bar]) => { const gap = bar && e.inside ? 3 : GAP; return b + gap <= from || to + gap <= a; }));
       if (r < 0) r = rows.push([]) - 1;
-      rows[r].push([from, to]); e.row = r; e.left = from;
+      rows[r].push([from, to, e.inside]); e.row = r; e.left = from;
     });
+    const h = rows.length * ROW_H;
     const sec = document.createElement("section");
     sec.className = "tl-group";
-    sec.innerHTML = `<h3>${STR.groups[g.id]}</h3><div class="tl-rows" style="margin-left:${gutter}px;height:${rows.length * ROW_H}px"></div>`;
+    sec.innerHTML = `<h3>${STR.groups[g.id]}</h3><div class="tl-rows" style="height:${h}px"></div>`;
     items.forEach((e) => sec.lastChild.appendChild(entryEl(e)));
     inner.appendChild(sec);
+    const lab = document.createElement("div");
+    lab.style.height = h + GROUP_PAD * 2 + "px";
+    lab.textContent = STR.groups[g.id];
+    labels.appendChild(lab);
   });
-  if (narrow) wrap.scrollLeft = wrap.scrollWidth;
+  $("tlCount").textContent = TL.count(shown.length);
+
+  const lane = { work: 0, school: 1, hobby: 2 };
+  map.innerHTML = shown.map((e) => {
+    const a = (x(e.startVal) / width) * 100, b = (x(e.endVal) / width) * 100;
+    return `<i class="cat-${e.category}" style="left:${a}%;width:${b - a}%;top:${8 + lane[e.category] * 9}px"></i>`;
+  }).join("") + `<b id="tlWin"></b>`;
+  scroller.scrollLeft = centre === null ? width : x(centre) - view / 2;
+  syncMap();
+}
+
+function syncMap() {
+  const view = scroller.clientWidth, left = scroller.scrollLeft, w = scale.width, win = $("tlWin");
+  win.style.left = (left / w) * 100 + "%";
+  win.style.width = (view / w) * 100 + "%";
+  const from = Math.floor(scale.year(left)), to = Math.min(Math.floor(scale.year(left + view)), new Date().getFullYear());
+  $("tlRange").textContent = from === to ? from : `${from} – ${to}`;
+  map.setAttribute("aria-valuenow", Math.round((left / Math.max(1, w - view)) * 100));
+  map.setAttribute("aria-valuetext", $("tlRange").textContent);
 }
 
 function entryEl(e) {
   const el = document.createElement(e.projectPage ? "a" : "button");
   if (e.projectPage) el.href = pageUrl(e); else el.type = "button";
-  el.className = `entry cat-${e.category}` + (e.projectPage ? " has-page" : "") + (e.inside ? " inside" : "") + (e.isRange ? "" : " point") + (e.flip ? " flip" : "");
-  el.style.cssText = `left:${e.left}px;top:${e.row * ROW_H}px`;
+  el.draggable = false;
+  el.className = `entry cat-${e.category}` + (e.projectPage || e.members ? " has-page" : "") + (e.members ? " series" : "") + (e.inside ? " inside" : "") + (e.isRange ? "" : " point") + (e.flip ? " flip" : "");
+  el.style.cssText = `left:${e.left}px;top:${e.row * ROW_H}px;--d:${e.dot}px`;
   el.innerHTML = `<span class="mark" style="width:${e.w}px">${e.inside ? `<span class="name">${esc(e.name)}</span>` : ""}</span>${e.inside ? "" : `<span class="name">${esc(e.name)}</span>`}`;
   el.setAttribute("aria-label", `${e.name}, ${fmtDate(e)}`);
-  el.addEventListener("click", (ev) => { if (TOUCH_UI()) { ev.preventDefault(); ev.stopPropagation(); showTip(e, el, true); } });
-  el.addEventListener("mouseenter", () => { if (!TOUCH_UI()) showTip(e, el); });
-  el.addEventListener("mouseleave", () => { if (!tip.classList.contains("sheet")) hideTip(); });
-  el.addEventListener("focus", () => { if (!TOUCH_UI() && el.matches(":focus-visible")) showTip(e, el); });
-  el.addEventListener("blur", () => { if (!tip.classList.contains("sheet")) hideTip(); });
+  el.setAttribute("aria-haspopup", "dialog");
+  el.addEventListener("click", (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; // la nettleseren åpne ny fane
+    ev.preventDefault(); ev.stopPropagation();
+    showTip(e, el);
+  });
   return el;
 }
 
-// Detaljboks: ved siden av feltet på PC, som et ark nederst på berøringsskjerm
+// Detaljboksen: ved siden av feltet på PC, som et ark nederst på små skjermer
 const tip = $("tip");
-function showTip(e, el, pinned = false) {
+let tipFrom = null, tipAt = [0, 0];
+const movedAway = () => Math.abs(scrollY - tipAt[0]) + Math.abs(scroller.scrollLeft - tipAt[1]) > 60;
+function showTip(e, el) {
+  if (tipFrom === el) { hideTip(); return; }
+  hideTip();
   const tags = loc(e, "tags") || [];
-  tip.innerHTML = `<strong class="tt-title">${esc(loc(e, "title"))}</strong>
-    <span class="tt-cat">${fmtDate(e)}</span>
+  tip.className = `tip cat-${e.category}`;
+  tip.setAttribute("aria-label", loc(e, "title"));
+  tip.innerHTML = `${e.thumb ? `<img src="${ROOT}${esc(e.thumb)}" alt="">` : ""}<div class="tip-in">
+    <span class="tip-kind"><i></i>${TL.kind[e.category]}${e.isProject ? " · " + TL.one : ""}</span>
+    <strong class="tt-title">${esc(loc(e, "title"))}</strong>
+    <span class="tt-date">${fmtDate(e)}</span>
     <p>${esc(loc(e, "shortDescription"))}</p>
     ${tags.length ? `<span class="tip-tags">${tags.map((t) => `<i>${esc(t)}</i>`).join("")}</span>` : ""}
-    ${pinned && e.projectPage ? `<a class="tip-go" href="${pageUrl(e)}">${STR.go}</a>` : ""}${pinned ? `<button type="button" class="tip-close" aria-label="${STR.close}">×</button>` : ""}`;
-  tip.classList.toggle("sheet", pinned);
+    ${e.members ? `<ul class="tip-list">${e.members.map((m) => `<li><a href="${pageUrl(m)}">${esc(loc(m, "title").replace(/^IELS3012 /, ""))}</a></li>`).join("")}</ul>` : ""}
+    ${e.projectPage ? `<a class="tip-go" href="${pageUrl(e)}">${e.isProject ? TL.open : TL.read} <span aria-hidden="true">→</span></a>` : ""}</div>
+    <button type="button" class="tip-close" aria-label="${STR.close}">×</button>`;
   tip.hidden = false;
+  tip.querySelector(".tip-close").addEventListener("click", () => { hideTip(); el.focus({ preventScroll: true }); });
+  el.classList.add("on");
+  tipFrom = el;
+  tipAt = [scrollY, scroller.scrollLeft];
   tip.style.left = tip.style.top = "";
-  if (pinned) { tip.querySelector(".tip-close").addEventListener("click", hideTip); return; }
-  const r = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
-  const above = r.top - t.height - 8;
-  tip.style.left = Math.min(Math.max(12, r.left), document.documentElement.clientWidth - t.width - 12) + "px";
-  tip.style.top = (above > 68 ? above : r.bottom + 8) + "px";
+  if (innerWidth >= 700) {
+    const r = el.getBoundingClientRect(), s = scroller.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    const seenL = Math.max(r.left, s.left), seenR = Math.min(r.right, s.right), W = document.documentElement.clientWidth;
+    let left = seenR + 12;
+    if (left + t.width > W - 12) left = seenL - t.width - 12;
+    let top = r.top - 40;
+    if (left < 12) { left = Math.min(Math.max(12, seenL), W - t.width - 12); top = r.top > t.height + 76 ? r.top - t.height - 8 : r.bottom + 8; }
+    tip.style.left = left + "px";
+    tip.style.top = Math.max(68, Math.min(top, innerHeight - t.height - 12)) + "px";
+  }
+  tip.focus({ preventScroll: true });
 }
-const hideTip = () => { tip.hidden = true; tip.classList.remove("sheet"); };
+function hideTip() {
+  tip.hidden = true;
+  if (tipFrom) tipFrom.classList.remove("on");
+  tipFrom = null;
+}
 document.addEventListener("click", (ev) => { if (!tip.hidden && !tip.contains(ev.target)) hideTip(); });
-document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") hideTip(); });
-addEventListener("scroll", () => { if (!tip.classList.contains("sheet")) hideTip(); }, { passive: true });
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && tipFrom) { const el = tipFrom; hideTip(); el.focus({ preventScroll: true }); } });
+addEventListener("scroll", () => { if (innerWidth >= 700 && movedAway()) hideTip(); }, { passive: true });
+
+scroller.addEventListener("scroll", () => { if (scale) { syncMap(); if (innerWidth >= 700 && movedAway()) hideTip(); } }, { passive: true });
+
+// Dra i tidslinjen med mus. Berøring bruker vanlig sveip.
+let drag = null, dragged = false;
+scroller.addEventListener("pointerdown", (ev) => { dragged = false; if (ev.pointerType === "mouse" && ev.button === 0) drag = { x: ev.clientX, left: scroller.scrollLeft }; });
+addEventListener("pointermove", (ev) => {
+  if (!drag) return;
+  if (Math.abs(ev.clientX - drag.x) > 4) { dragged = true; scroller.classList.add("dragging"); }
+  if (dragged) scroller.scrollLeft = drag.left - (ev.clientX - drag.x);
+});
+addEventListener("pointerup", () => { drag = null; scroller.classList.remove("dragging"); });
+scroller.addEventListener("click", (ev) => { if (dragged) { ev.preventDefault(); ev.stopPropagation(); dragged = false; } }, true);
+
+// Oversikten: trykk eller dra for å flytte utsnittet
+const moveTo = (ev) => { const r = map.getBoundingClientRect(); scroller.scrollLeft = ((ev.clientX - r.left - mapGrip) / r.width) * scale.width; };
+let mapGrip = null;
+map.addEventListener("pointerdown", (ev) => {
+  const w = $("tlWin").getBoundingClientRect();
+  mapGrip = ev.clientX >= w.left && ev.clientX <= w.right ? ev.clientX - w.left : w.width / 2;
+  map.setPointerCapture(ev.pointerId);
+  moveTo(ev);
+});
+map.addEventListener("pointermove", (ev) => { if (mapGrip !== null) moveTo(ev); });
+["pointerup", "pointercancel"].forEach((t) => map.addEventListener(t, () => { mapGrip = null; }));
+map.addEventListener("keydown", (ev) => {
+  const step = { ArrowLeft: -120, ArrowRight: 120, PageUp: -500, PageDown: 500, Home: -1e6, End: 1e6 }[ev.key];
+  if (step) { ev.preventDefault(); scroller.scrollLeft += step; }
+});
+
+$("tlFilters").innerHTML = FILTERS.map((f) => `<button type="button" data-id="${f.id}" aria-pressed="${f === filter}"${f.topic ? ' class="topic"' : ""}>${["work", "school", "hobby"].includes(f.id) ? `<i class="cat-${f.id}"></i>` : ""}${f.name}</button>`).join("");
+$("tlFilters").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  filter = FILTERS.find((f) => f.id === b.dataset.id);
+  $("tlFilters").querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", o === b));
+  hideTip();
+  renderTimeline();
+});
 
 Promise.all([loadEntries(), document.fonts.load('500 14px "Schibsted Grotesk"').catch(() => {})]).then(([entries]) => {
   if (!entries.length) throw new Error("ingen oppføringer");
-  const intro = $("tlIntro");
-  if (TOUCH_UI()) intro.textContent = intro.dataset.touch;
-  renderTimeline(entries);
-  let last = $("tl").clientWidth;
+  allEntries = entries;
+  renderTimeline();
+  let last = scroller.clientWidth;
   new ResizeObserver(() => {
-    const w = $("tl").clientWidth;
-    if (w !== last) { last = w; hideTip(); renderTimeline(entries); }
-  }).observe($("tl"));
+    const w = scroller.clientWidth;
+    if (w !== last) { last = w; hideTip(); renderTimeline(true); }
+  }).observe(scroller);
 }).catch((err) => { console.error(err); $("tlError").hidden = false; });
 
 // ---------- RC-lavpassfilter (Bode) ----------

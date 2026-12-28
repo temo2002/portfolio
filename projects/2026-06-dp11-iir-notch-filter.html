@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2026-06-dp11-iir-notch-filter.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-06-dp11-iir-notch-filter.html">
@@ -50,13 +50,40 @@
   <figure class="fig fig-hero"><a class="tile" href="../reports/2026-06-dp11-iir-notch-filter/img/spektrum.webp" data-caption="FFT-spekteret med pipetonen tydelig ved 1680 Hz." style="--bg:#ababab;--fit:contain;--src:url(../reports/2026-06-dp11-iir-notch-filter/img/spektrum.webp)"><img src="../reports/2026-06-dp11-iir-notch-filter/img/spektrum.webp" alt="FFT-spekteret med pipetonen tydelig ved 1680 Hz." width="904" height="506"></a><figcaption>FFT-spekteret med pipetonen tydelig ved 1680 Hz.</figcaption></figure>
 
   <section class="project-section">
-    <h2>Resultat</h2>
-    <ul><li>Rundt 45 dB demping ved pipetonen med minimal påvirkning på resten av lyden.</li><li>Filteret trenger bare fire tilstandsvariabler og fem koeffisienter, mot 165 tapper i FIR-løsningen fra DP9.</li><li>Verifisert i MATLAB før implementasjon i C.</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Demping</dt><dd>ca. 45 dB ved 1680 Hz</dd></div><div><dt>Koeffisienter</dt><dd>5, mot 165 i DP9</dd></div><div><dt>Polradius</dt><dd>0,99</dd></div><div><dt>Regning</dt><dd>Q15 fastpunkt</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-06-dp11-iir-notch-filter/img/pol-null.webp" data-caption="Pol-nullplott for notch-filteret." style="--bg:#121113;--fit:contain"><img src="../reports/2026-06-dp11-iir-notch-filter/img/pol-null.webp" alt="Pol-nullplott for notch-filteret." width="1076" height="864" loading="lazy"></a><figcaption>Pol-nullplott for notch-filteret.</figcaption></figure></div>
+    <h2>Oppgaven</h2>
+    <p>Et lydopptak hadde en pipetone. En FFT i MATLAB viste den tydelig på 1680 Hz, den samme tonen som jeg dempet med spoler og kondensatorer i DP2. Nå skulle den fjernes digitalt.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Filteret</h2>
+    <p>Et notch-filter har nullpunkter nøyaktig på frekvensen som skal bort, og poler rett innenfor. Nullpunktene fjerner tonen, og polene sørger for at nabofrekvensene slipper gjennom. Jo nærmere polene ligger enhetssirkelen, desto smalere blir hakket.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-06-dp11-iir-notch-filter/img/pol-null.webp" data-caption="Pol-nullplott for notch-filteret." style="--bg:#121113;--fit:contain"><img src="../reports/2026-06-dp11-iir-notch-filter/img/pol-null.webp" alt="Pol-nullplott for notch-filteret." width="1076" height="864" loading="lazy"></a><figcaption>Pol-nullplott for notch-filteret.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>I C</h2>
+    <p>Mikrokontrolleren har ikke flyttall i maskinvare. To av koeffisientene er større enn 1 og får ikke plass i Q15, så jeg halverte alle og ganget med to til slutt.</p><pre class="code"><code>static int16_t compute_iir(int16_t x) {
+  int32_t acc = 0;
+  acc += B0 * x;
+  acc += B1 * x1;
+  acc += B2 * x2;
+  acc -= A1 * y1;
+  acc -= A2 * y2;
+  acc = acc &gt;&gt; 15;   // fjern Q15-skalering
+  acc = acc &lt;&lt; 1;    // kompenser for halveringen
+  x2 = x1; x1 = x;
+  y2 = y1; y1 = (int16_t)acc;
+  return (int16_t)acc;
+}</code></pre>
+  </section>
+
+  <section class="project-section">
+    <h2>Resultatet</h2>
+    <p>Tonen er ikke hørbar etter filtrering i MATLAB, og dempingen er rundt 45 dB. Filteret husker bare fire tall mellom hver prøve.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +92,11 @@
     <object class="pdf-view" data="../reports/2026-06-dp11-iir-notch-filter/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2026-06-dp11-iir-notch-filter/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2026-04-dp12-artikulasjonstrener.html"><strong>DP12 Artikulasjonstrener</strong><span>Spektrumanalysator på AVR128DB48: 256-punkts FFT med kissFFT, visning av spekteret på OLED og måling av kjøretid.</span></a><a href="2026-02-iels2031-buck-converter.html"><strong>IELS2031 Nedstigningsomformer 5 V til 1 V</strong><span>Synkron buck converter med LTC3807 som regulerer 5 V ned til 1 V innenfor ±30 mV ved laster fra 0,5 til 100 ohm.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

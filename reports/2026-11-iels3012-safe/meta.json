@@ -15,15 +15,49 @@
   "lede": "En kodelås på DE10-Lite. Fire siffer stilles inn med en knapp og to brytere, og safen åpnes bare når tallet er riktig.",
   "sections": [
     {
-      "title": "Løsningen",
+      "title": "Slik brukes den",
       "paragraphs": [
-        "Knappen synkroniseres og gjøres om til én puls per trykk. Et register holder sifrene og om safen er åpen, og en dekoder styrer displayene. Designet bruker 69 logikkelementer og 20 registre."
+        "To brytere velger siffer, og en knapp øker det med én. En tredje bryter låser safen. Den åpnes igjen bare hvis tallet på displayet er lik koden. En egen bryter viser koden, siden dette er en øving og ikke en ekte safe."
+      ]
+    },
+    {
+      "title": "Tre blokker",
+      "bullets": [
+        "Knappen går gjennom to flipflopper for å bli synkron, og en tredje finner øyeblikket den trykkes. Ellers ville ett trykk telt millioner av ganger.",
+        "Et register holder de fire sifrene og om safen er åpen eller låst",
+        "En multiplekser velger hva som vises, og en dekoder tenner riktige segmenter"
+      ],
+      "figures": [
+        {
+          "file": "img/blokk.webp",
+          "w": 1185,
+          "h": 647,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Blokkdiagram for safen."
+        }
       ]
     },
     {
       "title": "Test",
       "paragraphs": [
-        "Testbenken stilte inn koden, prøvde feil kode og låste opp uten feilmeldinger. Safen ble også kjørt på kortet. Knappen har ikke debouncing, så det er det første jeg ville lagt til."
+        "Testbenken teller et siffer rundt fra 0 til 9 og tilbake, låser safen, prøver å åpne med feil kode og stiller inn riktig kode siffer for siffer. Alt gikk uten feil."
+      ],
+      "figures": [
+        {
+          "file": "img/simulering.webp",
+          "w": 1500,
+          "h": 982,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Hele forløpet i testbenken."
+        }
+      ]
+    },
+    {
+      "title": "Svakheter",
+      "paragraphs": [
+        "Knappen har ikke debouncing, så ett trykk kan av og til telle flere ganger. Et lite filter på noen millisekunder løser det."
       ]
     }
   ],
@@ -35,24 +69,7 @@
     "fit": "contain",
     "caption": "Safen på DE10-Lite med koden 4321. Den røde lysdioden viser at den er åpen."
   },
-  "figures": [
-    {
-      "file": "img/blokk.webp",
-      "w": 1185,
-      "h": 647,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Blokkdiagram for safen."
-    },
-    {
-      "file": "img/simulering.webp",
-      "w": 1500,
-      "h": 982,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Hele forløpet i testbenken."
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "IELS3012 Safe on an FPGA",
     "label": "VHDL safe",
@@ -66,15 +83,29 @@
     "lede": "A code lock on the DE10-Lite. Four digits are set with a button and two switches, and the safe only opens when the number is right.",
     "sections": [
       {
-        "title": "The solution",
+        "title": "How to use it",
         "paragraphs": [
-          "The button is synchronised and turned into one pulse per press. A register holds the digits and whether the safe is open, and a decoder drives the displays. The design uses 69 logic elements and 20 registers."
+          "Two switches select a digit, and a button increases it by one. A third switch locks the safe. It opens again only if the number on the display equals the code. A separate switch shows the code, since this is an exercise and not a real safe."
+        ]
+      },
+      {
+        "title": "Three blocks",
+        "bullets": [
+          "The button goes through two flip-flops to become synchronous, and a third finds the moment it is pressed. Otherwise one press would count millions of times.",
+          "A register holds the four digits and whether the safe is open or locked",
+          "A multiplexer chooses what to show, and a decoder lights the right segments"
         ]
       },
       {
         "title": "Test",
         "paragraphs": [
-          "The test bench set the code, tried a wrong code and unlocked without error messages. The safe was also run on the board. The button has no debouncing, so that is the first thing I would add."
+          "The test bench counts one digit around from 0 to 9 and back, locks the safe, tries to open it with the wrong code and sets the right code digit by digit. Everything ran without errors."
+        ]
+      },
+      {
+        "title": "Weaknesses",
+        "paragraphs": [
+          "The button has no debouncing, so one press can sometimes count several times. A small filter of a few milliseconds solves that."
         ]
       }
     ],
@@ -82,6 +113,46 @@
       "img/kort.webp": "The safe on the DE10-Lite with the code 4321. The red LED shows that it is open.",
       "img/blokk.webp": "Block diagram of the safe.",
       "img/simulering.webp": "The full run of the test bench."
-    }
-  }
+    },
+    "facts": [
+      [
+        "Code",
+        "4 digits, set in VHDL"
+      ],
+      [
+        "Board",
+        "DE10-Lite, MAX 10"
+      ],
+      [
+        "Resources",
+        "69 logic elements, 20 registers"
+      ],
+      [
+        "Status",
+        "Run on the board"
+      ]
+    ]
+  },
+  "types": [
+    "fpga"
+  ],
+  "series": "vhdl",
+  "facts": [
+    [
+      "Kode",
+      "4 siffer, satt i VHDL"
+    ],
+    [
+      "Kort",
+      "DE10-Lite, MAX 10"
+    ],
+    [
+      "Ressurser",
+      "69 logikkelementer, 20 registre"
+    ],
+    [
+      "Status",
+      "Kjørt på kortet"
+    ]
+  ]
 }

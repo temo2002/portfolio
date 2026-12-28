@@ -37,7 +37,6 @@
   "demo_text": "Justér motstand og kondensator og se hvordan knekkfrekvensen flytter seg. Dette er den typen intuisjon jeg prøver å gi videre som læringsassistent.",
   "bode_aria": "Bodediagram for RC-filter",
   "sec_timeline": "Tidslinje",
-  "tl_intro": "Klikk på de mørke feltene for å lese mer. De lyse har ikke egen side.",
   "tl_error": "Klarte ikke å laste tidslinjen akkurat nå. Prøv å laste siden på nytt.",
   "sec_about": "Om meg",
   "about_photo_alt": "Temmam Altaie på fjelltur i Lofoten",
@@ -104,12 +103,14 @@
   "repo2_name": "stm32f411-bare-metal-drivers",
   "repo2_text": "Registerdrivere for STM32F411RE og eksempler fra LED-blink til I2C og SPI mot Arduino.",
   "sec_alongside": "Ved siden av studiene",
-  "tl_intro_touch": "Sveip sideveis, og trykk på et felt for detaljer.",
   "github_link": "GitHub ↗",
   "hero_facts": "Bachelor i elektronisk systemdesign ved NTNU i Trondheim, ferdig 2027. Ser etter sommerjobb 2027.",
   "btn_cv": "CV (PDF)",
   "p1_alt": "Innsiden av vibrasjonsbeltet med motorer og ledninger",
   "p2_alt": "Kretskortet til EKG-målesystemet med ESP32, ADC og batteri",
-  "p3_alt": "PCB-layout for andre revisjon av omformeren",
-  "trumpet_photo_alt": "Temmam Altaie med trompet foran snødekte fjell"
+  "p3_alt": "Ferdig loddet buck converter, andre revisjon",
+  "trumpet_photo_alt": "Temmam Altaie med trompet foran snødekte fjell",
+  "tl_filter_label": "Filtrer tidslinjen",
+  "tl_map_label": "Oversikt, dra for å flytte utsnittet",
+  "tl_hint": "Trykk på et prosjekt for detaljer. Dra tidslinjen eller oversikten sideveis for å se tidligere år."
 }

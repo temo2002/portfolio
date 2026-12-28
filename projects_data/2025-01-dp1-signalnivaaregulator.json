@@ -14,6 +14,11 @@
   "projectPage": "projects/2025-01-dp1-signalnivaaregulator",
   "generated": true,
   "label": "DP1 Signalnivå",
+  "types": [
+    "krets"
+  ],
+  "series": "dp",
+  "thumb": "reports/2025-01-dp1-signalnivaaregulator/img/kretsskisse.webp",
   "en": {
     "title": "DP1 Signal level controller",
     "label": "DP1 Signal level",

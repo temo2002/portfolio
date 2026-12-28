@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2025-01-dp1-signalnivaaregulator.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-01-dp1-signalnivaaregulator.html">
@@ -50,13 +50,28 @@
   <figure class="fig fig-hero"><a class="tile" href="../reports/2025-01-dp1-signalnivaaregulator/img/kretsskisse.webp" data-caption="Kretsskisse med to inverterende operasjonsforsterkere." style="--bg:#f9f6e9;--fit:contain;--src:url(../reports/2025-01-dp1-signalnivaaregulator/img/kretsskisse.webp)"><img src="../reports/2025-01-dp1-signalnivaaregulator/img/kretsskisse.webp" alt="Kretsskisse med to inverterende operasjonsforsterkere." width="1500" height="537"></a><figcaption>Kretsskisse med to inverterende operasjonsforsterkere.</figcaption></figure>
 
   <section class="project-section">
-    <h2>Resultat</h2>
-    <ul><li>Maksimal forsterkning 20,5 dB (A omtrent 10,5) og maksimal demping på minus 16,1 dB.</li><li>Signal-til-støy-forhold på 28,45 dB.</li><li>Bygget med LF353P og et potensiometer på 10 kΩ, målt med Analog Discovery 2.</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Forsterkning</dt><dd>−16,1 til +20,5 dB</dd></div><div><dt>Signal-til-støy</dt><dd>28,45 dB</dd></div><div><dt>Testsignal</dt><dd>237 Hz, 90 mV</dd></div><div><dt>Krets</dt><dd>LF353P, to inverterende trinn</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-01-dp1-signalnivaaregulator/img/maks-forsterkning.webp" data-caption="Måling av maksimal forsterkning, inngang og utgang." style="--bg:#fdfcfd;--fit:contain"><img src="../reports/2025-01-dp1-signalnivaaregulator/img/maks-forsterkning.webp" alt="Måling av maksimal forsterkning, inngang og utgang." width="1500" height="728" loading="lazy"></a><figcaption>Måling av maksimal forsterkning, inngang og utgang.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-01-dp1-signalnivaaregulator/img/maks-demping.webp" data-caption="Måling av maksimal demping, inngang og utgang." style="--bg:#f4f4f5;--fit:contain"><img src="../reports/2025-01-dp1-signalnivaaregulator/img/maks-demping.webp" alt="Måling av maksimal demping, inngang og utgang." width="1500" height="730" loading="lazy"></a><figcaption>Måling av maksimal demping, inngang og utgang.</figcaption></figure></div>
+    <h2>Oppgaven</h2>
+    <p>Lage en krets som kan både forsterke og dempe et signal, styrt med én knott. Mitt testsignal var en sinus på 237 Hz med amplitude på 90 mV.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Valg av løsning</h2>
+    <p>Jeg vurderte spenningsdeler, differensiell forsterker og inverterende forsterkere. Valget falt på to inverterende operasjonsforsterkere etter hverandre. Den første styrer forsterkningen med et potensiometer på 10 kΩ, og den andre snur fortegnet tilbake. Det var enklest å bygge på brødbrett.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Målinger</h2>
+    <p>Med potensiometeret i hver sin ende ble 90 mV til 944 mV på det meste og rundt 14 mV på det minste. Støyen ble målt med inngangen koblet til jord. Alt er målt med Analog Discovery 2.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-01-dp1-signalnivaaregulator/img/maks-forsterkning.webp" data-caption="Måling av maksimal forsterkning, inngang og utgang." style="--bg:#fdfcfd;--fit:contain"><img src="../reports/2025-01-dp1-signalnivaaregulator/img/maks-forsterkning.webp" alt="Måling av maksimal forsterkning, inngang og utgang." width="1500" height="728" loading="lazy"></a><figcaption>Måling av maksimal forsterkning, inngang og utgang.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-01-dp1-signalnivaaregulator/img/maks-demping.webp" data-caption="Måling av maksimal demping, inngang og utgang." style="--bg:#f4f4f5;--fit:contain"><img src="../reports/2025-01-dp1-signalnivaaregulator/img/maks-demping.webp" alt="Måling av maksimal demping, inngang og utgang." width="1500" height="730" loading="lazy"></a><figcaption>Måling av maksimal demping, inngang og utgang.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Hva jeg ville endret</h2>
+    <p>Støyen kan trolig reduseres med andre motstandsverdier rundt potensiometeret og den andre forsterkeren.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +80,11 @@
     <object class="pdf-view" data="../reports/2025-01-dp1-signalnivaaregulator/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2025-01-dp1-signalnivaaregulator/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2025-04-iels2001-stemmestyrt-assistent.html"><strong>IELS2001 Stemmestyrt assistent</strong><span>Lokal stemmeassistent for smarthus: ESP32 med I2S-mikrofon strømmer lyd til Node-RED og Whisper, som styrer lys via Home…</span></a><a href="2024-10-iels1001-zumo-smart-city.html"><strong>IELS1001 Selvkjørende Zumo i smart by</strong><span>Zumo-robot som følger en linje med PID-regulering, kjenner igjen kryss og holder styr på et simulert batteri med betalt lading.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

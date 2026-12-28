@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2026-06-dp11-iir-notch-filter.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-06-dp11-iir-notch-filter.html">
@@ -50,13 +50,40 @@
   <figure class="fig fig-hero"><a class="tile" href="../../reports/2026-06-dp11-iir-notch-filter/img/spektrum.webp" data-caption="FFT spectrum with the beep clearly visible at 1680 Hz." style="--bg:#ababab;--fit:contain;--src:url(../../reports/2026-06-dp11-iir-notch-filter/img/spektrum.webp)"><img src="../../reports/2026-06-dp11-iir-notch-filter/img/spektrum.webp" alt="FFT spectrum with the beep clearly visible at 1680 Hz." width="904" height="506"></a><figcaption>FFT spectrum with the beep clearly visible at 1680 Hz.</figcaption></figure>
 
   <section class="project-section">
-    <h2>Result</h2>
-    <ul><li>Around 45 dB attenuation at the beep with minimal effect on the rest of the audio.</li><li>The filter needs only four state variables and five coefficients, against 165 taps in the FIR solution from DP9.</li><li>Verified in MATLAB before implementation in C.</li></ul>
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Attenuation</dt><dd>about 45 dB at 1680 Hz</dd></div><div><dt>Coefficients</dt><dd>5, versus 165 in DP9</dd></div><div><dt>Pole radius</dt><dd>0.99</dd></div><div><dt>Arithmetic</dt><dd>Q15 fixed point</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figures</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-06-dp11-iir-notch-filter/img/pol-null.webp" data-caption="Pole-zero plot for the notch filter." style="--bg:#121113;--fit:contain"><img src="../../reports/2026-06-dp11-iir-notch-filter/img/pol-null.webp" alt="Pole-zero plot for the notch filter." width="1076" height="864" loading="lazy"></a><figcaption>Pole-zero plot for the notch filter.</figcaption></figure></div>
+    <h2>The task</h2>
+    <p>An audio recording had a tone in it. An FFT in MATLAB showed it clearly at 1680 Hz, the same tone I attenuated with inductors and capacitors in DP2. This time it was to be removed digitally.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>The filter</h2>
+    <p>A notch filter has zeros exactly at the frequency to remove, and poles just inside. The zeros remove the tone, and the poles make sure neighbouring frequencies get through. The closer the poles are to the unit circle, the narrower the notch.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-06-dp11-iir-notch-filter/img/pol-null.webp" data-caption="Pole-zero plot for the notch filter." style="--bg:#121113;--fit:contain"><img src="../../reports/2026-06-dp11-iir-notch-filter/img/pol-null.webp" alt="Pole-zero plot for the notch filter." width="1076" height="864" loading="lazy"></a><figcaption>Pole-zero plot for the notch filter.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>In C</h2>
+    <p>The microcontroller has no floating point hardware. Some of the coefficients are 1 or larger and do not fit in Q15, so I halved all of them and multiplied by two at the end.</p><pre class="code"><code>static int16_t compute_iir(int16_t x) {
+  int32_t acc = 0;
+  acc += B0 * x;
+  acc += B1 * x1;
+  acc += B2 * x2;
+  acc -= A1 * y1;
+  acc -= A2 * y2;
+  acc = acc &gt;&gt; 15;   // fjern Q15-skalering
+  acc = acc &lt;&lt; 1;    // kompenser for halveringen
+  x2 = x1; x1 = x;
+  y2 = y1; y1 = (int16_t)acc;
+  return (int16_t)acc;
+}</code></pre>
+  </section>
+
+  <section class="project-section">
+    <h2>The result</h2>
+    <p>The tone cannot be heard after filtering in MATLAB, and the attenuation is around 45 dB. The filter only remembers four numbers between samples.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +92,11 @@
     <object class="pdf-view" data="../../reports/2026-06-dp11-iir-notch-filter/main.pdf#view=FitH" type="application/pdf" aria-label="Report as PDF">
       <p class="muted">Your browser cannot display PDFs directly. <a href="../../reports/2026-06-dp11-iir-notch-filter/main.pdf">Download the report here</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2026-04-dp12-artikulasjonstrener.html"><strong>DP12 Articulation trainer</strong><span>Spectrum analyzer on the AVR128DB48: 256-point FFT with kissFFT, display of the spectrum on an OLED and measurement of run time.</span></a><a href="2026-02-iels2031-buck-converter.html"><strong>IELS2031 Buck converter, 5 V to 1 V</strong><span>Synchronous buck converter with the LTC3807 regulating 5 V down to 1 V within ±30 mV for loads from 0.5 to 100 ohm.</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

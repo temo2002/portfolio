@@ -17,6 +17,10 @@
   "generated": true,
   "label": "IELS2031 Buck converter",
   "end": "2026-05",
+  "types": [
+    "krets"
+  ],
+  "thumb": "reports/2026-02-iels2031-buck-converter/img/kort-rev2.webp",
   "en": {
     "title": "IELS2031 Buck converter, 5 V to 1 V",
     "label": "IELS2031 Buck converter",

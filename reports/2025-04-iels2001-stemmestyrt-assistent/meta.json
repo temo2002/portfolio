@@ -131,7 +131,47 @@
       "img/dft-for.webp": "DFT before filtering: very high amplitude around 0 Hz (DC offset).",
       "img/dft-etter.webp": "DFT after the digital high-pass filter."
     },
-    "label": "IELS2001 Voice assistant"
+    "label": "IELS2001 Voice assistant",
+    "facts": [
+      [
+        "Response time",
+        "3.2 to 5.1 s"
+      ],
+      [
+        "Accuracy",
+        "90 % in a quiet room"
+      ],
+      [
+        "Speech recognition",
+        "Whisper, run locally"
+      ],
+      [
+        "Cloud services",
+        "None"
+      ]
+    ]
   },
-  "label": "IELS2001 Stemmeassistent"
+  "label": "IELS2001 Stemmeassistent",
+  "types": [
+    "kode"
+  ],
+  "facts": [
+    [
+      "Responstid",
+      "3,2 til 5,1 s"
+    ],
+    [
+      "Treffrate",
+      "90 % i stille rom"
+    ],
+    [
+      "Talegjenkjenning",
+      "Whisper, kjørt lokalt"
+    ],
+    [
+      "Skytjenester",
+      "Ingen"
+    ]
+  ],
+  "figures": []
 }

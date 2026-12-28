@@ -15,36 +15,52 @@
   "lede": "En 10-bits teller i VHDL med to moduser: vanlig binær telling, eller en pseudotilfeldig rekke fra et tilbakekoblet skiftregister (LFSR).",
   "sections": [
     {
+      "title": "To måter å telle på",
+      "paragraphs": [
+        "Den ene modusen teller vanlig oppover. Den andre bruker et skiftregister der to av bitene kobles tilbake med XOR. Da kommer tallene i en rekkefølge som ser tilfeldig ut, men som er helt fast. Slike registre brukes blant annet til testmønstre og enkel kryptering."
+      ],
+      "figures": [
+        {
+          "file": "img/blokk.webp",
+          "w": 1500,
+          "h": 502,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Blokkdiagram for telleren."
+        }
+      ]
+    },
+    {
       "title": "Løsningen",
       "paragraphs": [
-        "En intern teller deler ned klokka på 50 MHz, så utgangen oppdateres hvert 0,1 sekund. LFSR-en bruker polynomet x¹⁰ + x⁷ + 1, som gir 1023 verdier før rekka gjentar seg."
+        "En intern teller måler ut 0,1 sekund ved å telle fem millioner klokkepulser. Da oppdateres enten den binære telleren eller skiftregisteret. Polynomet x¹⁰ + x⁷ + 1 gir den lengste rekka som er mulig med ti bit.",
+        "Selve telleren ligger i en egen modul, og en toppmodul kobler den til kortet. I simuleringen settes grensen til fem pulser, ellers ville det tatt evigheter."
       ]
     },
     {
       "title": "Test",
       "paragraphs": [
-        "Simulert i Questa og testet på DE10-Lite. Alle kravene ble oppfylt. Designet bruker 29 logikkelementer og 23 registre."
+        "Begge modusene ble simulert med over tusen oppdateringer hver, og rekka kom tilbake til start som den skulle. På kortet så jeg forskjellen på lysdiodene: den ene teller pent, den andre ser kaotisk ut."
+      ],
+      "figures": [
+        {
+          "file": "img/simulering.webp",
+          "w": 820,
+          "h": 256,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Slutten av simuleringen i LFSR-modus. Telleren fryser når ena går lav."
+        }
+      ]
+    },
+    {
+      "title": "Videre",
+      "paragraphs": [
+        "Bryterne burde vært synkronisert til klokka, slik jeg gjorde med knappen i safen."
       ]
     }
   ],
-  "figures": [
-    {
-      "file": "img/blokk.webp",
-      "w": 1500,
-      "h": 502,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Blokkdiagram for telleren."
-    },
-    {
-      "file": "img/simulering.webp",
-      "w": 820,
-      "h": 256,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Slutten av simuleringen i LFSR-modus. Telleren fryser når ena går lav."
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "IELS3012 Counter with LFSR in VHDL",
     "label": "VHDL counter",
@@ -58,21 +74,74 @@
     "lede": "A 10-bit counter in VHDL with two modes: ordinary binary counting, or a pseudo-random sequence from a linear feedback shift register (LFSR).",
     "sections": [
       {
+        "title": "Two ways to count",
+        "paragraphs": [
+          "One mode counts upwards as usual. The other uses a shift register where two of the bits are fed back with XOR. The numbers then come in an order that looks random but is completely fixed. Such registers are used for test patterns and simple encryption, among other things."
+        ]
+      },
+      {
         "title": "The solution",
         "paragraphs": [
-          "An internal counter divides the 50 MHz clock so the output updates every 0.1 seconds. The LFSR uses the polynomial x¹⁰ + x⁷ + 1, which gives 1023 values before the sequence repeats."
+          "An internal counter measures 0.1 seconds by counting five million clock pulses. Then either the binary counter or the shift register is updated. The polynomial x¹⁰ + x⁷ + 1 gives the longest sequence possible with ten bits.",
+          "The counter itself is a separate module, and a top module connects it to the board. In simulation the limit is set to five pulses, otherwise it would take forever."
         ]
       },
       {
         "title": "Test",
         "paragraphs": [
-          "Simulated in Questa and tested on the DE10-Lite. All requirements were met. The design uses 29 logic elements and 23 registers."
+          "Both modes were simulated with over a thousand updates each, and the sequence returned to the start as it should. On the board I could see the difference on the LEDs: one counts neatly, the other looks chaotic."
+        ]
+      },
+      {
+        "title": "Next",
+        "paragraphs": [
+          "The switches should have been synchronised to the clock, as I did with the button in the safe."
         ]
       }
     ],
     "captions": {
       "img/blokk.webp": "Block diagram of the counter.",
       "img/simulering.webp": "The end of the simulation in LFSR mode. The counter freezes when ena goes low."
-    }
-  }
+    },
+    "facts": [
+      [
+        "Modes",
+        "Binary and LFSR"
+      ],
+      [
+        "Period",
+        "1023 values in LFSR"
+      ],
+      [
+        "Update",
+        "Every 0.1 s from 50 MHz"
+      ],
+      [
+        "Resources",
+        "29 logic elements, 23 registers"
+      ]
+    ]
+  },
+  "types": [
+    "fpga"
+  ],
+  "series": "vhdl",
+  "facts": [
+    [
+      "Moduser",
+      "Binær og LFSR"
+    ],
+    [
+      "Periode",
+      "1023 verdier i LFSR"
+    ],
+    [
+      "Oppdatering",
+      "Hvert 0,1 s fra 50 MHz"
+    ],
+    [
+      "Ressurser",
+      "29 logikkelementer, 23 registre"
+    ]
+  ]
 }

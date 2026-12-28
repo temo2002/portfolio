@@ -17,6 +17,10 @@
   "generated": true,
   "end": "2025-06",
   "label": "IELS2001 Stemmeassistent",
+  "types": [
+    "kode"
+  ],
+  "thumb": "reports/2025-04-iels2001-stemmestyrt-assistent/img/systemarkitektur.webp",
   "en": {
     "title": "IELS2001 Voice-controlled assistant",
     "label": "IELS2001 Voice assistant",

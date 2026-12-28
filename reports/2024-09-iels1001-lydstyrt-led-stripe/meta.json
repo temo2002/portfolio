@@ -14,21 +14,33 @@
   "lede": "Første prosjekt på studiet, i emnet IELS1001. En LED-stripe som skifter farge etter lydnivået i rommet.",
   "sections": [
     {
-      "title": "Hva den gjør",
+      "title": "Ideen",
       "paragraphs": [
-        "En Arduino styrer 33 adresserbare WS2812B-lysdioder med biblioteket FastLED."
-      ],
-      "bullets": [
-        "Mikrofonen måler lydnivået og bestemmer fargen",
-        "Den ene knappen bytter mellom fem mønstre, og et langt trykk slår mikrofonen av eller på",
-        "Den andre knappen slår stripen av og på",
-        "Et potensiometer justerer lysstyrken"
+        "Jeg ville lage en LED-stripe som reagerer på lyden i rommet. Grunnlaget mitt var tynt da jeg startet, så jeg brukte den første tiden på å lære meg FastLED med videoer og eksempelkode. Deretter delte jeg oppgaven i små deler og testet én om gangen."
       ]
     },
     {
-      "title": "Hva jeg lærte",
+      "title": "Slik fungerer den",
       "paragraphs": [
-        "Mikrofonen reagerte på bakgrunnsstøy, så jeg la inn en støyterskel og kalibrerte nivåene. Hver del ble testet for seg før alt ble satt sammen."
+        "Mikrofonen leses på en analog inngang. I lydmodusen fylles stripen som en søyle, og fargen glir fra grønn via blå til rød når lyden blir høyere."
+      ],
+      "bullets": [
+        "Kort trykk på knapp 1 bytter mønster: prikker, regnbue, to flaggmoduser og lydsøyle",
+        "Langt trykk slår mikrofonen av og på, og stripen blinker rødt eller grønt som bekreftelse",
+        "Knapp 2 slår stripen av og på",
+        "Potensiometeret justerer lysstyrken"
+      ]
+    },
+    {
+      "title": "Problemet med støy",
+      "paragraphs": [
+        "Mikrofonen slo ut på bakgrunnsstøy. Jeg målte nivåene i Serial Monitor, la inn en terskel som lyden må over, og kalibrerte de tre fargenivåene mot en kjent lyd."
+      ]
+    },
+    {
+      "title": "Hva jeg ville gjort annerledes",
+      "paragraphs": [
+        "Kommentert og ryddet koden underveis, ikke til slutt. Jeg måtte flere ganger gå tilbake for å forstå min egen kode."
       ]
     }
   ],
@@ -46,24 +58,76 @@
     "lede": "First project in the degree, in the course IELS1001. An LED strip that changes colour with the sound level in the room.",
     "sections": [
       {
-        "title": "What it does",
+        "title": "The idea",
         "paragraphs": [
-          "An Arduino drives 33 addressable WS2812B LEDs with the FastLED library."
-        ],
-        "bullets": [
-          "The microphone measures the sound level and decides the colour",
-          "One button switches between five patterns, and a long press turns the microphone on or off",
-          "The other button turns the strip on and off",
-          "A potentiometer sets the brightness"
+          "I wanted to make an LED strip that reacts to the sound in the room. I knew little when I started, so I spent the first part learning FastLED from videos and example code. Then I split the task into small parts and tested one at a time."
         ]
       },
       {
-        "title": "What I learned",
+        "title": "How it works",
         "paragraphs": [
-          "The microphone picked up background noise, so I added a noise threshold and calibrated the levels. Each part was tested alone before everything was put together."
+          "The microphone is read on an analogue input. In the sound mode the strip fills like a column, and the colour goes from green through blue to red as the sound gets louder."
+        ],
+        "bullets": [
+          "A short press on button 1 changes the pattern: dots, rainbow, two flag modes and sound column",
+          "A long press turns the microphone on or off, and the strip flashes red or green to confirm",
+          "Button 2 turns the strip on and off",
+          "The potentiometer sets the brightness"
+        ]
+      },
+      {
+        "title": "The noise problem",
+        "paragraphs": [
+          "The microphone reacted to background noise. I measured the levels in the Serial Monitor, added a threshold the sound has to pass, and calibrated the three colour levels against a known sound."
+        ]
+      },
+      {
+        "title": "What I would do differently",
+        "paragraphs": [
+          "Commented and cleaned up the code along the way, not at the end. Several times I had to go back to understand my own code."
         ]
       }
     ],
-    "captions": {}
-  }
+    "captions": {},
+    "facts": [
+      [
+        "LEDs",
+        "33 x WS2812B"
+      ],
+      [
+        "Control",
+        "Arduino, two buttons and a potentiometer"
+      ],
+      [
+        "Modes",
+        "5 light patterns"
+      ],
+      [
+        "Libraries",
+        "FastLED and OneButton"
+      ]
+    ]
+  },
+  "types": [
+    "krets",
+    "kode"
+  ],
+  "facts": [
+    [
+      "Lysdioder",
+      "33 stk. WS2812B"
+    ],
+    [
+      "Styring",
+      "Arduino, to knapper og potensiometer"
+    ],
+    [
+      "Moduser",
+      "5 lysmønstre"
+    ],
+    [
+      "Bibliotek",
+      "FastLED og OneButton"
+    ]
+  ]
 }

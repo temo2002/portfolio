@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2025-05-dp2-stoyfilter.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-05-dp2-stoyfilter.html">
@@ -50,13 +50,28 @@
   <figure class="fig fig-hero"><a class="tile" href="../../reports/2025-05-dp2-stoyfilter/img/oppkobling.webp" data-caption="Physical setup with Analog Discovery 2." style="--bg:#413630;--fit:contain;--src:url(../../reports/2025-05-dp2-stoyfilter/img/oppkobling.webp)"><img src="../../reports/2025-05-dp2-stoyfilter/img/oppkobling.webp" alt="Physical setup with Analog Discovery 2." width="1217" height="686"></a><figcaption>Physical setup with Analog Discovery 2.</figcaption></figure>
 
   <section class="project-section">
-    <h2>Result</h2>
-    <ul><li>The beep was attenuated by 29.9 dB in the spectrum analysis.</li><li>Measured resonance frequency 1664 Hz versus calculated 1680 Hz, a deviation of about 1 percent.</li><li>Quality factor of about 1.1. The design was verified with both LTspice and Analog Discovery 2.</li></ul>
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Attenuation</dt><dd>29.9 dB at the tone</dd></div><div><dt>Resonance</dt><dd>1664 Hz measured, 1680 Hz calculated</dd></div><div><dt>Filter</dt><dd>Two LC band-stop filters with buffer</dd></div><div><dt>Q factor</dt><dd>1.10</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figures</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-05-dp2-stoyfilter/img/ltspice.webp" data-caption="LTspice simulation of the band-stop filter." style="--bg:#bcc4cd;--fit:contain"><img src="../../reports/2025-05-dp2-stoyfilter/img/ltspice.webp" alt="LTspice simulation of the band-stop filter." width="601" height="702" loading="lazy"></a><figcaption>LTspice simulation of the band-stop filter.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-05-dp2-stoyfilter/img/spektrum.webp" data-caption="Spectrum analysis before and after filtering." style="--bg:#8d8c89;--fit:contain"><img src="../../reports/2025-05-dp2-stoyfilter/img/spektrum.webp" alt="Spectrum analysis before and after filtering." width="1500" height="663" loading="lazy"></a><figcaption>Spectrum analysis before and after filtering.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-05-dp2-stoyfilter/img/bode.webp" data-caption="Measured frequency response with attenuation around 1.66 kHz." style="--bg:#56595a;--fit:contain"><img src="../../reports/2025-05-dp2-stoyfilter/img/bode.webp" alt="Measured frequency response with attenuation around 1.66 kHz." width="1500" height="767" loading="lazy"></a><figcaption>Measured frequency response with attenuation around 1.66 kHz.</figcaption></figure></div>
+    <h2>The task</h2>
+    <p>An audio signal was ruined by a sharp tone. The filter was to remove the tone and leave the rest of the sound alone. A spectrum analysis showed that the tone was at 1.68 kHz.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>The solution</h2>
+    <p>A low-pass filter would have removed too much of the sound, so I chose a band-stop. Two equal LC filters follow each other with an op amp in between so they do not load each other. With 100 mH inductors the capacitors came out at 89.7 nF, and the circuit was first tried in LTspice.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-05-dp2-stoyfilter/img/ltspice.webp" data-caption="LTspice simulation of the band-stop filter." style="--bg:#bcc4cd;--fit:contain"><img src="../../reports/2025-05-dp2-stoyfilter/img/ltspice.webp" alt="LTspice simulation of the band-stop filter." width="601" height="702" loading="lazy"></a><figcaption>LTspice simulation of the band-stop filter.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Measurements</h2>
+    <p>The tone dropped from −22.5 to −52.4 dBV. The simulation said −32 dB and the measurement gave −29.9 dB. The resonance was within 1 per cent, which can be explained by the tolerances of the inductors and capacitors.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-05-dp2-stoyfilter/img/spektrum.webp" data-caption="Spectrum analysis before and after filtering." style="--bg:#8d8c89;--fit:contain"><img src="../../reports/2025-05-dp2-stoyfilter/img/spektrum.webp" alt="Spectrum analysis before and after filtering." width="1500" height="663" loading="lazy"></a><figcaption>Spectrum analysis before and after filtering.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-05-dp2-stoyfilter/img/bode.webp" data-caption="Measured frequency response with attenuation around 1.66 kHz." style="--bg:#56595a;--fit:contain"><img src="../../reports/2025-05-dp2-stoyfilter/img/bode.webp" alt="Measured frequency response with attenuation around 1.66 kHz." width="1500" height="767" loading="lazy"></a><figcaption>Measured frequency response with attenuation around 1.66 kHz.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>The weakness</h2>
+    <p>The Q factor is low, so the filter attenuates a wide band around the tone, from around 1 to 2.5 kHz. An active filter could have made the notch narrower. I solved the same tone digitally the year after in DP11, with a much sharper filter.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +80,11 @@
     <object class="pdf-view" data="../../reports/2025-05-dp2-stoyfilter/main.pdf#view=FitH" type="application/pdf" aria-label="Report as PDF">
       <p class="muted">Your browser cannot display PDFs directly. <a href="../../reports/2025-05-dp2-stoyfilter/main.pdf">Download the report here</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2025-05-dp4-kunstig-romklang.html"><strong>DP4 Artificial reverb</strong><span>Real-time digital reverb on the AVR128DB48: one difference equation with a ring buffer, fixed-point arithmetic and a 30 µs…</span></a><a href="2025-03-dp3-elektrisk-terning.html"><strong>DP3 Electronic die</strong><span>Digital die showing numbers from 1 to 6, built as digital logic in an FPGA with IceStudio.</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

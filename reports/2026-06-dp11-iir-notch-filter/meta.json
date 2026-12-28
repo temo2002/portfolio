@@ -12,11 +12,38 @@
   "isProject": true,
   "sections": [
     {
-      "title": "Resultat",
-      "bullets": [
-        "Rundt 45 dB demping ved pipetonen med minimal påvirkning på resten av lyden.",
-        "Filteret trenger bare fire tilstandsvariabler og fem koeffisienter, mot 165 tapper i FIR-løsningen fra DP9.",
-        "Verifisert i MATLAB før implementasjon i C."
+      "title": "Oppgaven",
+      "paragraphs": [
+        "Et lydopptak hadde en pipetone. En FFT i MATLAB viste den tydelig på 1680 Hz, den samme tonen som jeg dempet med spoler og kondensatorer i DP2. Nå skulle den fjernes digitalt."
+      ]
+    },
+    {
+      "title": "Filteret",
+      "paragraphs": [
+        "Et notch-filter har nullpunkter nøyaktig på frekvensen som skal bort, og poler rett innenfor. Nullpunktene fjerner tonen, og polene sørger for at nabofrekvensene slipper gjennom. Jo nærmere polene ligger enhetssirkelen, desto smalere blir hakket."
+      ],
+      "figures": [
+        {
+          "file": "img/pol-null.webp",
+          "w": 1076,
+          "h": 864,
+          "caption": "Pol-nullplott for notch-filteret.",
+          "bg": "#121113",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "title": "I C",
+      "paragraphs": [
+        "Mikrokontrolleren har ikke flyttall i maskinvare. To av koeffisientene er større enn 1 og får ikke plass i Q15, så jeg halverte alle og ganget med to til slutt."
+      ],
+      "code": "static int16_t compute_iir(int16_t x) {\n  int32_t acc = 0;\n  acc += B0 * x;\n  acc += B1 * x1;\n  acc += B2 * x2;\n  acc -= A1 * y1;\n  acc -= A2 * y2;\n  acc = acc >> 15;   // fjern Q15-skalering\n  acc = acc << 1;    // kompenser for halveringen\n  x2 = x1; x1 = x;\n  y2 = y1; y1 = (int16_t)acc;\n  return (int16_t)acc;\n}"
+    },
+    {
+      "title": "Resultatet",
+      "paragraphs": [
+        "Tonen er ikke hørbar etter filtrering i MATLAB, og dempingen er rundt 45 dB. Filteret husker bare fire tall mellom hver prøve."
       ]
     }
   ],
@@ -28,16 +55,7 @@
     "bg": "#ababab",
     "fit": "contain"
   },
-  "figures": [
-    {
-      "file": "img/pol-null.webp",
-      "w": 1076,
-      "h": 864,
-      "caption": "Pol-nullplott for notch-filteret.",
-      "bg": "#121113",
-      "fit": "contain"
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "DP11 IIR notch filter",
     "shortDescription": "Second-order IIR notch filter that removes a 1680 Hz beep from audio sampled at 44.1 kHz, implemented in Q15 on the AVR128DB48.",
@@ -49,11 +67,27 @@
     ],
     "sections": [
       {
-        "title": "Result",
-        "bullets": [
-          "Around 45 dB attenuation at the beep with minimal effect on the rest of the audio.",
-          "The filter needs only four state variables and five coefficients, against 165 taps in the FIR solution from DP9.",
-          "Verified in MATLAB before implementation in C."
+        "title": "The task",
+        "paragraphs": [
+          "An audio recording had a tone in it. An FFT in MATLAB showed it clearly at 1680 Hz, the same tone I attenuated with inductors and capacitors in DP2. This time it was to be removed digitally."
+        ]
+      },
+      {
+        "title": "The filter",
+        "paragraphs": [
+          "A notch filter has zeros exactly at the frequency to remove, and poles just inside. The zeros remove the tone, and the poles make sure neighbouring frequencies get through. The closer the poles are to the unit circle, the narrower the notch."
+        ]
+      },
+      {
+        "title": "In C",
+        "paragraphs": [
+          "The microcontroller has no floating point hardware. Some of the coefficients are 1 or larger and do not fit in Q15, so I halved all of them and multiplied by two at the end."
+        ]
+      },
+      {
+        "title": "The result",
+        "paragraphs": [
+          "The tone cannot be heard after filtering in MATLAB, and the attenuation is around 45 dB. The filter only remembers four numbers between samples."
         ]
       }
     ],
@@ -61,7 +95,48 @@
       "img/spektrum.webp": "FFT spectrum with the beep clearly visible at 1680 Hz.",
       "img/pol-null.webp": "Pole-zero plot for the notch filter."
     },
-    "label": "DP11 IIR notch"
+    "label": "DP11 IIR notch",
+    "facts": [
+      [
+        "Attenuation",
+        "about 45 dB at 1680 Hz"
+      ],
+      [
+        "Coefficients",
+        "5, versus 165 in DP9"
+      ],
+      [
+        "Pole radius",
+        "0.99"
+      ],
+      [
+        "Arithmetic",
+        "Q15 fixed point"
+      ]
+    ]
   },
-  "label": "DP11 IIR notch"
+  "label": "DP11 IIR notch",
+  "types": [
+    "kode",
+    "signal"
+  ],
+  "series": "dp",
+  "facts": [
+    [
+      "Demping",
+      "ca. 45 dB ved 1680 Hz"
+    ],
+    [
+      "Koeffisienter",
+      "5, mot 165 i DP9"
+    ],
+    [
+      "Polradius",
+      "0,99"
+    ],
+    [
+      "Regning",
+      "Q15 fastpunkt"
+    ]
+  ]
 }

@@ -12,11 +12,41 @@
   "isProject": true,
   "sections": [
     {
-      "title": "Resultat",
-      "bullets": [
-        "Beregnet knekkfrekvens 2,66 kHz, målt omtrent 2,6 kHz.",
-        "Rundt 10 dB demping ved Nyquist-frekvensen på 3,55 kHz, som oppfyller kravet.",
-        "Realiserte komponentverdier lå under 4 prosent fra de beregnede, og simulering og måling stemte godt overens."
+      "title": "Hvorfor",
+      "paragraphs": [
+        "En ADC som tar 7100 prøver i sekundet kan ikke se forskjell på alt over 3,55 kHz. Høyere frekvenser brettes ned og ser ut som noe annet. Det må stoppes før ADC-en, og det må gjøres analogt."
+      ]
+    },
+    {
+      "title": "Dimensjonering",
+      "paragraphs": [
+        "Kravene var minst 10 dB demping ved 3,55 kHz, og knekk ikke lavere enn 75 prosent av det. Regnestykket ga orden 3,8, altså et fjerde ordens filter. Butterworth ble valgt fordi det er flatt i området vi vil beholde. Filteret er delt i to Sallen-Key-trinn der alle motstandene er 1 kΩ."
+      ],
+      "figures": [
+        {
+          "file": "img/ltspice.webp",
+          "w": 1469,
+          "h": 536,
+          "caption": "LTspice-krets med to kaskadekoblede Sallen-Key-trinn.",
+          "bg": "#c0c0c0",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "title": "Bygging og måling",
+      "paragraphs": [
+        "Kondensatorene ble satt sammen til å treffe innenfor 4 prosent av de beregnede verdiene. Jeg målte fra 100 Hz til 10 kHz, og kurven fulgte simuleringen tett. Over knekken dempet den fysiske kretsen litt mindre, trolig på grunn av båndbredden til operasjonsforsterkeren og kapasitans i brødbrettet."
+      ],
+      "figures": [
+        {
+          "file": "img/brodbrett.webp",
+          "w": 556,
+          "h": 196,
+          "caption": "Filteret bygget på brødbrett.",
+          "bg": "#756553",
+          "fit": "contain"
+        }
       ]
     }
   ],
@@ -28,24 +58,7 @@
     "bg": "#ffffff",
     "fit": "contain"
   },
-  "figures": [
-    {
-      "file": "img/ltspice.webp",
-      "w": 1469,
-      "h": 536,
-      "caption": "LTspice-krets med to kaskadekoblede Sallen-Key-trinn.",
-      "bg": "#c0c0c0",
-      "fit": "contain"
-    },
-    {
-      "file": "img/brodbrett.webp",
-      "w": 556,
-      "h": 196,
-      "caption": "Filteret bygget på brødbrett.",
-      "bg": "#756553",
-      "fit": "contain"
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "DP8 Anti-aliasing filter",
     "shortDescription": "Fourth-order Butterworth anti-aliasing filter with two cascaded Sallen-Key stages, for an ADC with a 7.1 kHz sampling frequency.",
@@ -57,11 +70,21 @@
     ],
     "sections": [
       {
-        "title": "Result",
-        "bullets": [
-          "Calculated cutoff frequency 2.66 kHz, measured about 2.6 kHz.",
-          "Around 10 dB attenuation at the Nyquist frequency of 3.55 kHz, which meets the requirement.",
-          "Realized component values were within 4 percent of the calculated ones, and simulation and measurement agreed well."
+        "title": "Why",
+        "paragraphs": [
+          "An ADC that takes 7100 samples per second cannot tell apart anything above 3.55 kHz. Higher frequencies fold down and look like something else. That must be stopped before the ADC, and it must be done with analogue electronics."
+        ]
+      },
+      {
+        "title": "Design",
+        "paragraphs": [
+          "The requirements were at least 10 dB attenuation at 3.55 kHz, and a cut-off no lower than 75 per cent of that. The calculation gave order 3.8, so a fourth order filter. Butterworth was chosen because it is flat in the range we want to keep. The filter is split into two Sallen-Key stages where all resistors are 1 kΩ."
+        ]
+      },
+      {
+        "title": "Building and measuring",
+        "paragraphs": [
+          "The capacitors were picked to land within 4 per cent of the calculated values. I measured from 100 Hz to 10 kHz, and the curve followed the simulation closely. Above the cut-off the physical circuit attenuated a little less, probably because of the op amp bandwidth and capacitance in the breadboard."
         ]
       }
     ],
@@ -70,7 +93,48 @@
       "img/ltspice.webp": "LTspice circuit with two cascaded Sallen-Key stages.",
       "img/brodbrett.webp": "The filter built on a breadboard."
     },
-    "label": "DP8 Anti-aliasing"
+    "label": "DP8 Anti-aliasing",
+    "facts": [
+      [
+        "Filter",
+        "4th order Butterworth"
+      ],
+      [
+        "Cut-off",
+        "2.6 kHz measured, 2.66 kHz calculated"
+      ],
+      [
+        "Attenuation",
+        "about 10 dB at 3.55 kHz"
+      ],
+      [
+        "Built with",
+        "Two Sallen-Key stages, TL071"
+      ]
+    ]
   },
-  "label": "DP8 Aliasfilter"
+  "label": "DP8 Aliasfilter",
+  "types": [
+    "krets",
+    "signal"
+  ],
+  "series": "dp",
+  "facts": [
+    [
+      "Filter",
+      "4. ordens Butterworth"
+    ],
+    [
+      "Knekkfrekvens",
+      "2,6 kHz målt, 2,66 kHz beregnet"
+    ],
+    [
+      "Demping",
+      "ca. 10 dB ved 3,55 kHz"
+    ],
+    [
+      "Bygget med",
+      "To Sallen-Key-trinn, TL071"
+    ]
+  ]
 }

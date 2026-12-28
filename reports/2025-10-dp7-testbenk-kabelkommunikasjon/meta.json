@@ -1,7 +1,7 @@
 {
   "title": "DP7 Testbenk for kabelkommunikasjon",
   "start": "2025-10",
-  "shortDescription": "Testbenk som modellerer en kabel mellom to bygninger og måler bitfeilrate og pakketap i UART-kommunikasjon.",
+  "shortDescription": "Testbenk som etterligner en kabel mellom to bygninger, for å se hvordan baudrate og støy påvirker bitfeil i UART. Bygget fysisk, resultatene er simulert.",
   "tags": [
     "UART",
     "bitfeilrate",
@@ -12,16 +12,65 @@
   "isProject": true,
   "sections": [
     {
-      "title": "Problemstilling",
+      "title": "Problemet",
       "paragraphs": [
-        "Hvordan påvirkes bitfeilraten i kabelbasert UART-kommunikasjon av baudrate og signal-til-støy-forhold? Siden kabelen ikke fantes ennå, ble det bygget en testbenk som modellerer demping og støy."
+        "To bygninger skal kobles sammen med kabel, men kabelen finnes ikke ennå. Hvor fort kan vi sende før det blir feil, og hvor mye støy tåler forbindelsen? Jeg bygde en testbenk som oppfører seg som kabelen."
+      ],
+      "figures": [
+        {
+          "file": "img/blokkskjema.webp",
+          "w": 1040,
+          "h": 647,
+          "caption": "Blokkskjema for testbenken med kanalmodell og støykilde.",
+          "bg": "#111111",
+          "fit": "contain"
+        }
       ]
     },
     {
-      "title": "Omfang",
-      "bullets": [
-        "Kanalmodell for demping og støy, med bitfeilrate og pakketap som mål.",
-        "Egen driver og testprogram i C for mikrokontrolleren."
+      "title": "Testbenken",
+      "paragraphs": [
+        "Et RC-ledd etterligner kabelen. Etter det kommer en buffer, og så legges hvit støy fra Analog Discovery 2 til signalet. Mikrokontrolleren sender tilfeldige rammer ut på én UART, tar dem imot på en annen og teller hvor mange bit som er feil. Kommer ikke rammen fram i tide, telles den som tapt."
+      ],
+      "figures": [
+        {
+          "file": "img/kretsskjema.webp",
+          "w": 1500,
+          "h": 707,
+          "caption": "Kretsskjema for kanalmodell og støyforsterker.",
+          "bg": "#f5f3ef",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "title": "Resultatene er simulert",
+      "paragraphs": [
+        "Den fysiske testen fungerte ikke som den skulle, så kurvene under kommer fra simulering. De viser at feilene øker med baudrate og støy. Uten støy er sambandet nesten feilfritt. Med like mye støy som signal går opptil halvparten av pakkene tapt, og over 15 dB er tapet under 1 prosent."
+      ],
+      "figures": [
+        {
+          "file": "img/ber-baudrate.webp",
+          "w": 689,
+          "h": 490,
+          "caption": "Bitfeilrate ved ulike baudrater, simulert.",
+          "bg": "#ffffff",
+          "fit": "contain"
+        },
+        {
+          "file": "img/ber-snr.webp",
+          "w": 690,
+          "h": 490,
+          "caption": "Bitfeilrate ved ulikt signal-til-støy-forhold, simulert.",
+          "bg": "#ffffff",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "title": "Videre",
+      "paragraphs": [
+        "Koblingen må bli renere, med mindre støy fra ledningene. Mikrokontrolleren bør også måle signal og støy selv, så forholdet mellom dem ikke må leses av for hånd."
       ]
     }
   ],
@@ -33,43 +82,10 @@
     "bg": "#7c6f64",
     "fit": "cover"
   },
-  "figures": [
-    {
-      "file": "img/blokkskjema.webp",
-      "w": 1040,
-      "h": 647,
-      "caption": "Blokkskjema for testbenken med kanalmodell og støykilde.",
-      "bg": "#111111",
-      "fit": "contain"
-    },
-    {
-      "file": "img/kretsskjema.webp",
-      "w": 1500,
-      "h": 707,
-      "caption": "Kretsskjema for kanalmodell og støyforsterker.",
-      "bg": "#f5f3ef",
-      "fit": "contain"
-    },
-    {
-      "file": "img/ber-baudrate.webp",
-      "w": 689,
-      "h": 490,
-      "caption": "Bitfeilrate som funksjon av baudrate.",
-      "bg": "#ffffff",
-      "fit": "contain"
-    },
-    {
-      "file": "img/ber-snr.webp",
-      "w": 690,
-      "h": 490,
-      "caption": "Bitfeilrate som funksjon av signal-til-støy-forhold.",
-      "bg": "#ffffff",
-      "fit": "contain"
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "DP7 Test bench for cable communication",
-    "shortDescription": "Test bench that models a cable between two buildings and measures bit error rate and packet loss in UART communication.",
+    "shortDescription": "Test bench that imitates a cable between two buildings, to see how baud rate and noise affect bit errors in UART. Physically built, results are simulated.",
     "tags": [
       "UART",
       "bit error rate",
@@ -78,16 +94,27 @@
     ],
     "sections": [
       {
-        "title": "Problem statement",
+        "title": "The problem",
         "paragraphs": [
-          "How is the bit error rate in cable-based UART communication affected by baud rate and signal-to-noise ratio? Since the cable did not exist yet, a test bench was built that models attenuation and noise."
+          "Two buildings are to be connected by cable, but the cable does not exist yet. How fast can we send before errors appear, and how much noise can the link take? I built a test bench that behaves like the cable."
         ]
       },
       {
-        "title": "Scope",
-        "bullets": [
-          "Channel model for attenuation and noise, with bit error rate and packet loss as targets.",
-          "Own driver and test program in C for the microcontroller."
+        "title": "The test bench",
+        "paragraphs": [
+          "An RC stage imitates the cable. It is followed by a buffer, and then white noise from the Analog Discovery 2 is added to the signal. The microcontroller sends random frames on one UART, receives them on another and counts how many bits are wrong. If a frame does not arrive in time, it counts as lost."
+        ]
+      },
+      {
+        "title": "The results are simulated",
+        "paragraphs": [
+          "The physical test did not work as it should, so the curves below come from simulation. They show errors increasing with baud rate and noise. Without noise the link is almost error-free. With as much noise as signal, up to half the packets are lost, and above 15 dB the loss is under 1 per cent."
+        ]
+      },
+      {
+        "title": "Next",
+        "paragraphs": [
+          "The wiring needs to be cleaner, with less noise from the leads. The microcontroller should also measure signal and noise itself, so the ratio does not have to be read by hand."
         ]
       }
     ],
@@ -95,10 +122,51 @@
       "img/oppkobling.webp": "The test bench on a breadboard.",
       "img/blokkskjema.webp": "Block diagram of the test bench with channel model and noise source.",
       "img/kretsskjema.webp": "Circuit diagram for the channel model and noise amplifier.",
-      "img/ber-baudrate.webp": "Bit error rate as a function of baud rate.",
-      "img/ber-snr.webp": "Bit error rate as a function of signal-to-noise ratio."
+      "img/ber-baudrate.webp": "Bit error rate at different baud rates, simulated.",
+      "img/ber-snr.webp": "Bit error rate at different signal-to-noise ratios, simulated."
     },
-    "label": "DP7 Test bench"
+    "label": "DP7 Test bench",
+    "facts": [
+      [
+        "Baud rates",
+        "9600 to 115,200"
+      ],
+      [
+        "Channel model",
+        "RC stage, buffer and noise summing"
+      ],
+      [
+        "Near error-free",
+        "Above 15 dB SNR (simulated)"
+      ],
+      [
+        "Status",
+        "Physical test only partly worked"
+      ]
+    ]
   },
-  "label": "DP7 Testbenk"
+  "label": "DP7 Testbenk",
+  "types": [
+    "krets",
+    "kode"
+  ],
+  "series": "dp",
+  "facts": [
+    [
+      "Baudrater",
+      "9600 til 115 200"
+    ],
+    [
+      "Kanalmodell",
+      "RC-ledd, buffer og støysummering"
+    ],
+    [
+      "Nær feilfritt",
+      "Over 15 dB SNR (simulert)"
+    ],
+    [
+      "Status",
+      "Fysisk test virket bare delvis"
+    ]
+  ]
 }

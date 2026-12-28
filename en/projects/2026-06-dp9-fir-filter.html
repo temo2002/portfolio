@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2026-06-dp9-fir-filter.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-06-dp9-fir-filter.html">
@@ -50,13 +50,28 @@
   <figure class="fig fig-hero"><a class="tile" href="../../reports/2026-06-dp9-fir-filter/img/oppkobling.webp" data-caption="Setup with AVR128DB48 and Analog Discovery 2." style="--bg:#13343c;--fit:contain;--src:url(../../reports/2026-06-dp9-fir-filter/img/oppkobling.webp)"><img src="../../reports/2026-06-dp9-fir-filter/img/oppkobling.webp" alt="Setup with AVR128DB48 and Analog Discovery 2." width="1006" height="720"></a><figcaption>Setup with AVR128DB48 and Analog Discovery 2.</figcaption></figure>
 
   <section class="project-section">
-    <h2>Contents</h2>
-    <ul><li>Theory on LTI systems, convolution, frequency response and linear phase.</li><li>The filter was verified in MATLAB, both as frequency response and as power spectrum before and after filtering.</li><li>Implemented on a microcontroller, with an assessment of filter order against processing time.</li></ul>
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Filter</dt><dd>FIR low-pass, 165 coefficients</dd></div><div><dt>Cut-off</dt><dd>800 Hz</dd></div><div><dt>Sampling rate</dt><dd>44.1 kHz</dd></div><div><dt>Hardware</dt><dd>AVR128DB48</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figures</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-06-dp9-fir-filter/img/frekvensrespons.webp" data-caption="Magnitude and phase response of the FIR low-pass filter." style="--bg:#f6f6f6;--fit:contain"><img src="../../reports/2026-06-dp9-fir-filter/img/frekvensrespons.webp" alt="Magnitude and phase response of the FIR low-pass filter." width="903" height="587" loading="lazy"></a><figcaption>Magnitude and phase response of the FIR low-pass filter.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-06-dp9-fir-filter/img/psd.webp" data-caption="Power spectral density before and after filtering." style="--bg:#f6f6f6;--fit:contain"><img src="../../reports/2026-06-dp9-fir-filter/img/psd.webp" alt="Power spectral density before and after filtering." width="887" height="589" loading="lazy"></a><figcaption>Power spectral density before and after filtering.</figcaption></figure></div>
+    <h2>The task</h2>
+    <p>A recording of radio audio had a lot of noise at high frequencies. The noise was to be removed digitally, on a cheap microcontroller.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>MATLAB first</h2>
+    <p>I analysed the spectrum and tried the filter in MATLAB before writing any C. A FIR filter is always stable and delays all frequencies equally, so the sound keeps its shape. After filtering, the energy at high frequencies was much lower, and the result was easier to listen to.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-06-dp9-fir-filter/img/frekvensrespons.webp" data-caption="Magnitude and phase response of the FIR low-pass filter." style="--bg:#f6f6f6;--fit:contain"><img src="../../reports/2026-06-dp9-fir-filter/img/frekvensrespons.webp" alt="Magnitude and phase response of the FIR low-pass filter." width="903" height="587" loading="lazy"></a><figcaption>Magnitude and phase response of the FIR low-pass filter.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-06-dp9-fir-filter/img/psd.webp" data-caption="Power spectral density before and after filtering." style="--bg:#f6f6f6;--fit:contain"><img src="../../reports/2026-06-dp9-fir-filter/img/psd.webp" alt="Power spectral density before and after filtering." width="887" height="589" loading="lazy"></a><figcaption>Power spectral density before and after filtering.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Then on the microcontroller</h2>
+    <p>The coefficients were converted to fixed point, and the filter runs between the ADC and the DAC with a listening board on the output.</p><p>Time is the hard part. At 44.1 kHz there are 22.7 microseconds between samples, and every coefficient costs a multiplication. Half as many coefficients would probably sound almost the same. The filter is also symmetric, so the number of multiplications can be halved.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>The sequel</h2>
+    <p>In DP11 I solved a similar task with an IIR filter that needs only five coefficients.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +80,11 @@
     <object class="pdf-view" data="../../reports/2026-06-dp9-fir-filter/main.pdf#view=FitH" type="application/pdf" aria-label="Report as PDF">
       <p class="muted">Your browser cannot display PDFs directly. <a href="../../reports/2026-06-dp9-fir-filter/main.pdf">Download the report here</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2026-09-iels3012-alu.html"><strong>IELS3012 ALU in VHDL</strong><span>4-bit arithmetic logic unit with 15 operations, simulated and tested on the DE10-Lite FPGA board.</span></a><a href="2026-06-dp10-fsk-demodulator.html"><strong>DP10 FSK demodulator</strong><span>Digital demodulator for UART over FSK (200 and 300 Hz, 20 bit/s), with two parallel FIR filters and energy comparison on the…</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

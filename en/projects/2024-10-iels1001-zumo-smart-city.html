@@ -6,11 +6,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IELS1001 Self-driving Zumo in a smart city · Temmam Nabil Altaie</title>
-<meta name="description" content="Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery. Group project of three.">
+<meta name="description" content="Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery with paid charging. Group project of three.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2024-10-iels1001-zumo-smart-city.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2024-10-iels1001-zumo-smart-city.html">
@@ -21,7 +21,7 @@
 <meta property="og:locale:alternate" content="nb_NO">
 <meta property="og:site_name" content="Temmam Nabil Altaie">
 <meta property="og:title" content="IELS1001 Self-driving Zumo in a smart city · Temmam Nabil Altaie">
-<meta property="og:description" content="Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery. Group project of three.">
+<meta property="og:description" content="Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery with paid charging. Group project of three.">
 <meta property="og:url" content="https://temmamaltaie.no/en/projects/2024-10-iels1001-zumo-smart-city.html">
 <meta property="og:image" content="https://temmamaltaie.no/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,13 +50,34 @@
   
 
   <section class="project-section">
-    <h2>The car</h2>
-    <p>The platform is a Zumo 32U4, programmed in C++ with PlatformIO.</p><ul><li>Follows the line and turns at intersections</li><li>Simulated battery that drains with driving and has to be charged</li><li>Reads infrared signals along the course</li><li>Shows status on the display</li></ul>
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Platform</dt><dd>Pololu Zumo 32U4</dd></div><div><dt>Language</dt><dd>C++ with PlatformIO</dd></div><div><dt>Control</dt><dd>PID on five line sensors</dd></div><div><dt>Group</dt><dd>Three students</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>My part</h2>
-    <p>I worked mostly on the line following. A PID controller uses the five line sensors to set the speed of each track. The integral term is limited so it does not build up in turns. I also wrote the functions that detect intersections and turns.</p>
+    <h2>The task</h2>
+    <p>The car was to drive itself in a small city, keep track of its battery and pay for charging. We split the code into separate libraries for line following, battery, display, remote control and driving data, so we could work in parallel on GitHub.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>My part: line following</h2>
+    <p>The sensors give a position between 0 and 4000, where 2000 means the car is in the middle of the line. The error goes into a PID controller that adjusts the speed of each track. The integral term is limited and reset near the middle, so it does not build up in turns.</p><p>When all five sensors see tape at once, the car switches between full and reduced speed. If only the two outermost are dark, it has found an intersection.</p><pre class="code"><code>integral += error;
+integral = constrain(integral, -1000, 1000);
+if (abs(error) &lt; 50) integral = 0;
+
+int derivative = error - lastError;
+int adjustment = Kp * error + Ki * integral + Kd * derivative;
+motors.setSpeeds(maxSpeed + adjustment, maxSpeed - adjustment);</code></pre>
+  </section>
+
+  <section class="project-section">
+    <h2>Battery and charging</h2>
+    <p>The car has a simulated battery that drains while it drives, with warnings below 10 and 5 per cent. A state machine handles driving, normal charging, emergency charging and cancelling. Emergency charging is five times as fast and costs three times as much. We made the choices with an infrared remote.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2025-01-dp1-signalnivaaregulator.html"><strong>DP1 Signal level controller</strong><span>Controller that amplifies or attenuates a 237 Hz signal, built with two inverting operational amplifiers and a potentiometer.</span></a><a href="2024-09-iels1001-lydstyrt-led-stripe.html"><strong>IELS1001 Sound-reactive LED strip</strong><span>RGB strip driven by an Arduino, with a microphone, five light patterns, two buttons and a potentiometer for brightness.</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

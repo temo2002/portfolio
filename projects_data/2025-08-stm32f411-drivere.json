@@ -18,6 +18,9 @@
   "generated": true,
   "label": "STM32-drivere",
   "end": "2025-10",
+  "types": [
+    "kode"
+  ],
   "en": {
     "title": "Bare-metal drivers for the STM32F411RE in C",
     "label": "STM32 drivers",

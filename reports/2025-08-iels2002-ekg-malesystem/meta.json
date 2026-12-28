@@ -14,7 +14,8 @@
     {
       "title": "Hva vi bygde",
       "paragraphs": [
-        "Et gruppeprosjekt på to i Ingeniørprosjekt II. Systemet forsterker og filtrerer svake biopotensialer og viser EKG og puls i sanntid i nettleseren.", "Jeg hadde den analoge interfacekretsen, pulsberegningen på ESP32 og visningen i nettleseren. Medstudenten min designet kretskortet."
+        "Et gruppeprosjekt på to i Ingeniørprosjekt II. Systemet forsterker og filtrerer svake biopotensialer og viser EKG og puls i sanntid i nettleseren.",
+        "Jeg hadde den analoge interfacekretsen, pulsberegningen på ESP32 og visningen i nettleseren. Medstudenten min designet kretskortet."
       ],
       "figures": [
         {
@@ -151,7 +152,8 @@
       {
         "title": "What we built",
         "paragraphs": [
-          "A group project of two in Engineering Project II. The system amplifies and filters weak biopotentials and shows the ECG and heart rate live in the browser.", "I did the analog interface circuit, the heart rate calculation on the ESP32 and the browser view. My project partner designed the circuit board."
+          "A group project of two in Engineering Project II. The system amplifies and filters weak biopotentials and shows the ECG and heart rate live in the browser.",
+          "I did the analog interface circuit, the heart rate calculation on the ESP32 and the browser view. My project partner designed the circuit board."
         ]
       },
       {
@@ -190,7 +192,49 @@
       "img/pcb.webp": "Four-layer PCB with ESP32, ADC and battery.",
       "img/pcb-layout.webp": "PCB layout in KiCad, designed by my project partner."
     },
-    "label": "IELS2002 ECG"
+    "label": "IELS2002 ECG",
+    "facts": [
+      [
+        "Heart rate",
+        "1 to 3 beats from a sports watch"
+      ],
+      [
+        "Gain",
+        "about 1000 V/V"
+      ],
+      [
+        "CMRR",
+        "almost 100 dB"
+      ],
+      [
+        "Sampling",
+        "16 bits, 860 per second"
+      ]
+    ]
   },
-  "label": "IELS2002 EKG"
+  "label": "IELS2002 EKG",
+  "types": [
+    "krets",
+    "kode",
+    "signal"
+  ],
+  "facts": [
+    [
+      "Puls",
+      "1 til 3 slag fra pulsklokke"
+    ],
+    [
+      "Forsterkning",
+      "ca. 1000 V/V"
+    ],
+    [
+      "CMRR",
+      "nesten 100 dB"
+    ],
+    [
+      "Punktprøving",
+      "16 bit, 860 per sekund"
+    ]
+  ],
+  "figures": []
 }

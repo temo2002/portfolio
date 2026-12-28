@@ -15,15 +15,38 @@
   "lede": "En pulsbreddemodulator i VHDL som dimmer en lysdiode på DE10-Lite i åtte trinn.",
   "sections": [
     {
+      "title": "Oppgaven",
+      "paragraphs": [
+        "En digital utgang er enten av eller på. Slår man den fort av og på, og styrer hvor stor del av tiden den er på, ser det ut som noe midt imellom. Slik dimmes lysdioder og styres motorer."
+      ]
+    },
+    {
       "title": "Løsningen",
       "paragraphs": [
-        "Klokkefrekvens, bitbredde og korteste puls er generiske, og klokkedelingen regnes ut fra dem. PWM-perioden er 480 ns, altså rundt 2,08 MHz. Hele designet går på én klokke og bruker 9 logikkelementer."
-      ]
+        "En klokkedeler gir et tikk hvert 60. nanosekund, og en teller går fra 0 til 7 på tikkene. Utgangen er høy så lenge telleren er under den innstilte verdien. Tikket brukes som aktivering, ikke som en ny klokke, så hele designet går på samme klokke. Utgangen kommer fra et register for å unngå korte feilpulser."
+      ],
+      "code": "if tick = '1' then\n    pwm_cnt <= pwm_cnt + 1;\nend if;\n\nif pwm_cnt < unsigned(duty) then\n    pwm_out <= '1';\nelse\n    pwm_out <= '0';\nend if;"
     },
     {
       "title": "Test",
       "paragraphs": [
-        "Jeg skrev en testbenk som teller hvor lenge utgangen er høy for hver innstilling. Alle åtte ga riktig verdi, og lysstyrken fulgte bryterne på kortet."
+        "Jeg skrev testbenken selv. Den går gjennom alle åtte innstillingene, teller hvor mange klokkepulser utgangen er høy, og stopper med feilmelding hvis tallet ikke stemmer. Alle stemte, og på kortet gikk lysdioden fra helt av til sterkest i jevne trinn."
+      ],
+      "figures": [
+        {
+          "file": "img/sveip.webp",
+          "w": 1413,
+          "h": 553,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Testbenken går gjennom alle åtte innstillingene."
+        }
+      ]
+    },
+    {
+      "title": "Videre",
+      "paragraphs": [
+        "Endres verdien midt i en periode, blir den pulsen feil. Det løses ved å bare lese inn ny verdi når perioden starter."
       ]
     }
   ],
@@ -35,16 +58,7 @@
     "fit": "contain",
     "caption": "Simulering med duty = 3. Utgangen er høy i 180 av 480 ns."
   },
-  "figures": [
-    {
-      "file": "img/sveip.webp",
-      "w": 1413,
-      "h": 553,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Testbenken går gjennom alle åtte innstillingene."
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "IELS3012 PWM in VHDL",
     "label": "VHDL PWM",
@@ -58,21 +72,73 @@
     "lede": "A pulse-width modulator in VHDL that dims an LED on the DE10-Lite in eight steps.",
     "sections": [
       {
+        "title": "The task",
+        "paragraphs": [
+          "A digital output is either off or on. If you switch it quickly and control how much of the time it is on, it looks like something in between. This is how LEDs are dimmed and motors controlled."
+        ]
+      },
+      {
         "title": "The solution",
         "paragraphs": [
-          "Clock frequency, bit width and shortest pulse are generic, and the clock division is calculated from them. The PWM period is 480 ns, or about 2.08 MHz. The whole design runs on one clock and uses 9 logic elements."
+          "A clock divider gives a tick every 60 nanoseconds, and a counter goes from 0 to 7 on the ticks. The output is high as long as the counter is below the set value. The tick is used as an enable, not as a new clock, so the whole design runs on the same clock. The output comes from a register to avoid short glitches."
         ]
       },
       {
         "title": "Test",
         "paragraphs": [
-          "I wrote a test bench that counts how long the output is high for each setting. All eight gave the correct value, and the brightness followed the switches on the board."
+          "I wrote the test bench myself. It goes through all eight settings, counts how many clock pulses the output is high, and stops with an error if the number is wrong. All were correct, and on the board the LED went from fully off to brightest in even steps."
+        ]
+      },
+      {
+        "title": "Next",
+        "paragraphs": [
+          "If the value changes in the middle of a period, that pulse comes out wrong. The fix is to only read a new value when the period starts."
         ]
       }
     ],
     "captions": {
       "img/duty3.webp": "Simulation with duty = 3. The output is high for 180 of 480 ns.",
       "img/sveip.webp": "The test bench steps through all eight settings."
-    }
-  }
+    },
+    "facts": [
+      [
+        "Levels",
+        "8, from 0 to 87.5 %"
+      ],
+      [
+        "Frequency",
+        "2.08 MHz"
+      ],
+      [
+        "Resolution",
+        "60 ns"
+      ],
+      [
+        "Resources",
+        "9 logic elements, 6 registers"
+      ]
+    ]
+  },
+  "types": [
+    "fpga"
+  ],
+  "series": "vhdl",
+  "facts": [
+    [
+      "Nivåer",
+      "8, fra 0 til 87,5 %"
+    ],
+    [
+      "Frekvens",
+      "2,08 MHz"
+    ],
+    [
+      "Oppløsning",
+      "60 ns"
+    ],
+    [
+      "Ressurser",
+      "9 logikkelementer, 6 registre"
+    ]
+  ]
 }

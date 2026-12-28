@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2026-09-iels3012-alu.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-09-iels3012-alu.html">
@@ -50,18 +50,23 @@
   <figure class="fig fig-hero"><a class="tile" href="../reports/2026-09-iels3012-alu/img/kort.webp" data-caption="ALU-en på DE10-Lite, der koden 1000 kopierer a til utgangen." style="--bg:#ffffff;--fit:contain;--src:url(../reports/2026-09-iels3012-alu/img/kort.webp)"><img src="../reports/2026-09-iels3012-alu/img/kort.webp" alt="ALU-en på DE10-Lite, der koden 1000 kopierer a til utgangen." width="1500" height="1022"></a><figcaption>ALU-en på DE10-Lite, der koden 1000 kopierer a til utgangen.</figcaption></figure>
 
   <section class="project-section">
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Operasjoner</dt><dd>15, valgt med 4 bit</dd></div><div><dt>Bredde</dt><dd>4 bit, generisk</dd></div><div><dt>Kort</dt><dd>DE10-Lite, MAX 10</dd></div><div><dt>Type logikk</dt><dd>Kombinatorisk, uten klokke</dd></div></dl>
+  </section>
+
+  <section class="project-section">
+    <h2>Oppgaven</h2>
+    <p>En ALU er delen av en prosessor som regner. Denne tar to tall på fire bit og en kode som sier hva den skal gjøre med dem.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-09-iels3012-alu/img/blokk.webp" data-caption="Blokkdiagram for ALU-en." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-09-iels3012-alu/img/blokk.webp" alt="Blokkdiagram for ALU-en." width="785" height="420" loading="lazy"></a><figcaption>Blokkdiagram for ALU-en.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
     <h2>Løsningen</h2>
-    <p>ALU-en har åtte logiske og sju aritmetiske operasjoner, valgt med en 4-bits kode. Alt er beskrevet med én with/select-setning, så kretsen er ren kombinatorikk uten klokke. Bitbredden er generisk.</p>
+    <p>Åtte av operasjonene er logiske, som AND og XOR. Sju er aritmetiske, som pluss og minus én. Alt er skrevet som én with/select-setning, så resultatet er klart med en gang inngangene endres. For å regne må bitene gjøres om til tall med fortegn og tilbake igjen. Den siste koden er ikke i bruk og gir null.</p>
   </section>
 
   <section class="project-section">
     <h2>Test</h2>
-    <p>Testbenken går gjennom alle kodene, og resultatene stemte. Designet ble også kjørt på DE10-Lite med bryterne som innganger og lysdiodene som resultat.</p>
-  </section>
-
-  <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-09-iels3012-alu/img/blokk.webp" data-caption="Blokkdiagram for ALU-en." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-09-iels3012-alu/img/blokk.webp" alt="Blokkdiagram for ALU-en." width="785" height="420" loading="lazy"></a><figcaption>Blokkdiagram for ALU-en.</figcaption></figure><figure class="fig wide"><a class="tile" href="../reports/2026-09-iels3012-alu/img/simulering.webp" data-caption="Simulering der op_code går gjennom alle verdiene." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-09-iels3012-alu/img/simulering.webp" alt="Simulering der op_code går gjennom alle verdiene." width="810" height="130" loading="lazy"></a><figcaption>Simulering der op_code går gjennom alle verdiene.</figcaption></figure></div>
+    <p>Testbenken holder a = 7 og b = 11 og går gjennom alle 16 kodene. Alle stemte. På kortet satte jeg tallene med bryterne og leste svaret på lysdiodene. Én av bitene måtte bruke trykknappen KEY0, som er aktivt lav, så den oppfører seg motsatt av de andre.</p><div class="gallery"><figure class="fig wide"><a class="tile" href="../reports/2026-09-iels3012-alu/img/simulering.webp" data-caption="Simulering der op_code går gjennom alle verdiene." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-09-iels3012-alu/img/simulering.webp" alt="Simulering der op_code går gjennom alle verdiene." width="810" height="130" loading="lazy"></a><figcaption>Simulering der op_code går gjennom alle verdiene.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
@@ -70,6 +75,11 @@
     <object class="pdf-view" data="../reports/2026-09-iels3012-alu/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2026-09-iels3012-alu/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2026-09-iels3012-teller-lfsr.html"><strong>IELS3012 Teller med LFSR i VHDL</strong><span>10-bits teller som teller binært eller pseudotilfeldig med en LFSR. Bruker 29 logikkelementer på en MAX 10.</span></a><a href="2026-06-dp9-fir-filter.html"><strong>DP9 FIR-filter</strong><span>FIR-lavpassfilter for støydemping i lyd: verifisert i MATLAB, med spektrumanalyse og implementasjon på mikrokontroller.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

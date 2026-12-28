@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2026-12-iels3011-fargesensor.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-12-iels3011-fargesensor.html">
@@ -50,18 +50,33 @@
   
 
   <section class="project-section">
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Sensor</dt><dd>TCS3200 (SEN0101)</dd></div><div><dt>Best</dt><dd>Five colours within 3°</dd></div><div><dt>Worst</dt><dd>Purple, 27° off</dd></div><div><dt>Tested on</dt><dd>12 screen colours, 5 objects</dd></div></dl>
+  </section>
+
+  <section class="project-section">
     <h2>The system</h2>
-    <p>The SEN0101 sensor (TCS3200) turns light into frequency. A LabVIEW program switches between red, green and blue filters, measures the frequency and converts it to RGB. The program is built as a state machine.</p><p>The sensor is mounted in a milk carton to keep the distance and light as constant as possible.</p>
+    <p>The sensor has photodiodes with red, green and blue filters, and turns the light into a frequency. The LabVIEW program is a state machine: select filter, wait 10 milliseconds, measure, move on to the next colour. When all three are measured they are converted to RGB.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/tilstander.webp" data-caption="The state machine in the LabVIEW program." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/tilstander.webp" alt="The state machine in the LabVIEW program." width="1377" height="624" loading="lazy"></a><figcaption>The state machine in the LabVIEW program.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/rosa.webp" data-caption="The program while measuring pink." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/rosa.webp" alt="The program while measuring pink." width="1500" height="1263" loading="lazy"></a><figcaption>The program while measuring pink.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>The carton</h2>
+    <p>The colour the sensor sees depends on the distance and the light in the room. We mounted it in a chocolate milk carton to keep both as constant as possible. The system is calibrated with one white and one black surface, which become 255 and 0.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/sensor.webp" data-caption="The sensor mounted in the carton, with the LEDs on." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/sensor.webp" alt="The sensor mounted in the carton, with the LEDs on." width="875" height="1500" loading="lazy"></a><figcaption>The sensor mounted in the carton, with the LEDs on.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
     <h2>The result</h2>
-    <ul><li>Red, green, cyan, magenta and pink were within 3° in hue</li><li>Orange and purple were furthest off, at 24° and 27°</li><li>The five objects could be clearly told apart</li><li>The system separates colours well, but is not a precise measuring instrument</li></ul>
+    <p>Red, green, cyan, magenta and pink were within 3 degrees on the colour wheel. Orange and purple were off by 24 and 27 degrees. The five objects, including a bucket, a pillow and a scarf, could be clearly told apart.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/rod.webp" data-caption="The sensor measures a red screen, and the program shows the colour it sees." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/rod.webp" alt="The sensor measures a red screen, and the program shows the colour it sees." width="1500" height="1440" loading="lazy"></a><figcaption>The sensor measures a red screen, and the program shows the colour it sees.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/botte.webp" data-caption="Measuring a blue bucket." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/botte.webp" alt="Measuring a blue bucket." width="1500" height="1356" loading="lazy"></a><figcaption>Measuring a blue bucket.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
-    <h2>Figures</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/rod.webp" data-caption="The sensor measures a red screen, and the program shows the colour it sees." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/rod.webp" alt="The sensor measures a red screen, and the program shows the colour it sees." width="1500" height="1440" loading="lazy"></a><figcaption>The sensor measures a red screen, and the program shows the colour it sees.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/sensor.webp" data-caption="The sensor mounted in the carton, with the LEDs on." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/sensor.webp" alt="The sensor mounted in the carton, with the LEDs on." width="875" height="1500" loading="lazy"></a><figcaption>The sensor mounted in the carton, with the LEDs on.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/botte.webp" data-caption="Measuring a blue bucket." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/botte.webp" alt="Measuring a blue bucket." width="1500" height="1356" loading="lazy"></a><figcaption>Measuring a blue bucket.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/rosa.webp" data-caption="The program while measuring pink." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/rosa.webp" alt="The program while measuring pink." width="1500" height="1263" loading="lazy"></a><figcaption>The program while measuring pink.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-12-iels3011-fargesensor/img/tilstander.webp" data-caption="The state machine in the LabVIEW program." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-12-iels3011-fargesensor/img/tilstander.webp" alt="The state machine in the LabVIEW program." width="1377" height="624" loading="lazy"></a><figcaption>The state machine in the LabVIEW program.</figcaption></figure></div>
+    <h2>Why mixed colours are off</h2>
+    <p>A screen does not store light directly, but a gamma-encoded value. The sensor measures the actual light. Intermediate values, as in orange, are therefore measured lower than the number in the colour code. The colours from the screen also overlap with more than one filter. We did not correct for this, but it explains much of the error.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2026-11-iels3012-uart-fpga.html"><strong>IELS3012 UART on an FPGA</strong><span>UART in VHDL on a MAX 10 FPGA, with 11 baud rates up to 1 Mbit/s. Tested against an ESP32 without errors. Group project of two.</span></a><a href="2026-11-iels3012-safe.html"><strong>IELS3012 Safe on an FPGA</strong><span>Code lock in VHDL on the DE10-Lite. The code is set with a button and switches, shown on 7-segment displays, and the safe only…</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

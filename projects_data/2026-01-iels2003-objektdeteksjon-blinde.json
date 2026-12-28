@@ -17,6 +17,10 @@
   "generated": true,
   "end": "2026-06",
   "label": "IELS2003 Objektdeteksjon",
+  "types": [
+    "kode"
+  ],
+  "thumb": "reports/2026-01-iels2003-objektdeteksjon-blinde/img/oversikt-moduler.webp",
   "en": {
     "title": "IELS2003 Object detection for the blind and visually impaired",
     "label": "IELS2003 Object detection",

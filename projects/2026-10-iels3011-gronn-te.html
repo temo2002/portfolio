@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2026-10-iels3011-gronn-te.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-10-iels3011-gronn-te.html">
@@ -50,18 +50,33 @@
   
 
   <section class="project-section">
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Nedkjøling</dt><dd>201,5 s fra 94 til 80 °C</dd></div><div><dt>Sensor</dt><dd>NTC-termistor i spenningsdeler</dd></div><div><dt>Usikkerhet</dt><dd>ca. ±4 °C</dd></div><div><dt>Gruppe</dt><dd>To studenter</dd></div></dl>
+  </section>
+
+  <section class="project-section">
     <h2>Systemet</h2>
-    <p>En NTC-termistor i en spenningsdeler leses av med en NI myDAQ. Et LabVIEW-program regner om til temperatur og styrer en tidtaker som starter på 94 °C og stopper på 80 °C.</p>
+    <p>En NTC-termistor i en spenningsdeler leses av med en NI myDAQ. Termistoren får lavere motstand når den blir varm, og LabVIEW-programmet regner motstanden om til temperatur med β-formelen. En tidtaker starter på 94 °C og stopper på 80 °C, som er når teposen kan settes i.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-10-iels3011-gronn-te/img/oppsett.webp" data-caption="Oppsettet med myDAQ, brødbrett og termistoren i koppen." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3011-gronn-te/img/oppsett.webp" alt="Oppsettet med myDAQ, brødbrett og termistoren i koppen." width="952" height="1269" loading="lazy"></a><figcaption>Oppsettet med myDAQ, brødbrett og termistoren i koppen.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-10-iels3011-gronn-te/img/krets.webp" data-caption="Koblingen mellom spenningsdeleren og myDAQ." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3011-gronn-te/img/krets.webp" alt="Koblingen mellom spenningsdeleren og myDAQ." width="1125" height="904" loading="lazy"></a><figcaption>Koblingen mellom spenningsdeleren og myDAQ.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-10-iels3011-gronn-te/img/labview.webp" data-caption="LabVIEW-programmet da tidtakeren stoppet." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3011-gronn-te/img/labview.webp" alt="LabVIEW-programmet da tidtakeren stoppet." width="1290" height="892" loading="lazy"></a><figcaption>LabVIEW-programmet da tidtakeren stoppet.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
-    <h2>Resultatet</h2>
-    <p>Med isolerte ben på termistoren tok nedkjølingen 201,5 sekunder. Uten isolasjon ble signalet så støyfylt at tidtakeren kunne stoppe opptil 15 sekunder for tidlig.</p><p>Toleransene til termistoren gir en usikkerhet på rundt ±4 °C, og vi gjorde bare ett forsøk per oppsett. Neste steg ville vært å kalibrere mot et referansetermometer.</p>
+    <h2>Startgrensen</h2>
+    <p>Vi hadde tenkt å starte på 100 °C. Men vannet mistet flere grader bare av å bli helt over i kruset, så den grensen ble aldri nådd. Den ble derfor flyttet til 94 °C.</p>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-10-iels3011-gronn-te/img/oppsett.webp" data-caption="Oppsettet med myDAQ, brødbrett og termistoren i koppen." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3011-gronn-te/img/oppsett.webp" alt="Oppsettet med myDAQ, brødbrett og termistoren i koppen." width="952" height="1269" loading="lazy"></a><figcaption>Oppsettet med myDAQ, brødbrett og termistoren i koppen.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-10-iels3011-gronn-te/img/labview.webp" data-caption="LabVIEW-programmet da tidtakeren stoppet." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3011-gronn-te/img/labview.webp" alt="LabVIEW-programmet da tidtakeren stoppet." width="1290" height="892" loading="lazy"></a><figcaption>LabVIEW-programmet da tidtakeren stoppet.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-10-iels3011-gronn-te/img/isolert.webp" data-caption="Målt temperatur med isolert termistor." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3011-gronn-te/img/isolert.webp" alt="Målt temperatur med isolert termistor." width="1500" height="938" loading="lazy"></a><figcaption>Målt temperatur med isolert termistor.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-10-iels3011-gronn-te/img/uisolert.webp" data-caption="Uten isolasjon er signalet tydelig mer støyfylt." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3011-gronn-te/img/uisolert.webp" alt="Uten isolasjon er signalet tydelig mer støyfylt." width="1500" height="938" loading="lazy"></a><figcaption>Uten isolasjon er signalet tydelig mer støyfylt.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-10-iels3011-gronn-te/img/krets.webp" data-caption="Koblingen mellom spenningsdeleren og myDAQ." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3011-gronn-te/img/krets.webp" alt="Koblingen mellom spenningsdeleren og myDAQ." width="1125" height="904" loading="lazy"></a><figcaption>Koblingen mellom spenningsdeleren og myDAQ.</figcaption></figure></div>
+    <h2>Vann i målingen</h2>
+    <p>Først hang termistoren rett i vannet med uisolerte ben. Da ble signalet urolig, trolig fordi det gikk strøm gjennom vannet. Signalet krysset 80 °C allerede etter 188 sekunder, men lå ikke stabilt under før etter 203. Med isolerte ben ble kurven jevn, og tiden ble 201,5 sekunder.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-10-iels3011-gronn-te/img/isolert.webp" data-caption="Målt temperatur med isolert termistor." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3011-gronn-te/img/isolert.webp" alt="Målt temperatur med isolert termistor." width="1500" height="938" loading="lazy"></a><figcaption>Målt temperatur med isolert termistor.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-10-iels3011-gronn-te/img/uisolert.webp" data-caption="Uten isolasjon er signalet tydelig mer støyfylt." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3011-gronn-te/img/uisolert.webp" alt="Uten isolasjon er signalet tydelig mer støyfylt." width="1500" height="938" loading="lazy"></a><figcaption>Uten isolasjon er signalet tydelig mer støyfylt.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Hvor sikkert er det?</h2>
+    <p>Toleransene til termistoren gir rundt ±4 °C. Vannet synker bare 0,07 grader i sekundet, så én grad feil flytter tidspunktet med 14 sekunder. Vi gjorde ett forsøk per oppsett. Neste steg er å kalibrere mot et ordentlig termometer og gjenta målingene.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2026-10-iels3012-pwm.html"><strong>IELS3012 PWM i VHDL</strong><span>Pulsbreddemodulator med åtte nivåer og 60 ns oppløsning, med egen testbenk som sjekker seg selv.</span></a><a href="2026-09-iels3012-teller-lfsr.html"><strong>IELS3012 Teller med LFSR i VHDL</strong><span>10-bits teller som teller binært eller pseudotilfeldig med en LFSR. Bruker 29 logikkelementer på en MAX 10.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

@@ -15,6 +15,12 @@
   "projectPage": "projects/2025-09-dp5-digitalt-termometer",
   "generated": true,
   "label": "DP5 Termometer",
+  "types": [
+    "krets",
+    "kode"
+  ],
+  "series": "dp",
+  "thumb": "reports/2025-09-dp5-digitalt-termometer/img/brodbrett.webp",
   "en": {
     "title": "DP5 Digital thermometer",
     "label": "DP5 Thermometer",

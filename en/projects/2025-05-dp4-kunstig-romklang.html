@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2025-05-dp4-kunstig-romklang.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-05-dp4-kunstig-romklang.html">
@@ -50,13 +50,28 @@
   <figure class="fig fig-hero"><a class="tile" href="../../reports/2025-05-dp4-kunstig-romklang/img/oppkobling.webp" data-caption="Setup with AVR128DB48, Analog Discovery 2 and a listening card." style="--bg:#13343c;--fit:contain;--src:url(../../reports/2025-05-dp4-kunstig-romklang/img/oppkobling.webp)"><img src="../../reports/2025-05-dp4-kunstig-romklang/img/oppkobling.webp" alt="Setup with AVR128DB48, Analog Discovery 2 and a listening card." width="1006" height="720"></a><figcaption>Setup with AVR128DB48, Analog Discovery 2 and a listening card.</figcaption></figure>
 
   <section class="project-section">
-    <h2>Result</h2>
-    <ul><li>The requirement was a reverberation time of 0.8 s. Measured time was 0.78 s with a = 0.4 and 0.81 s with a = 0.7.</li><li>The signal processing runs in an interrupt routine with integer arithmetic to meet the real-time requirement.</li><li>The theoretical impulse response was calculated in Python and compared with oscilloscope measurements.</li></ul>
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Reverb time</dt><dd>0.78 and 0.81 s, target 0.8 s</dd></div><div><dt>Sampling period</dt><dd>30 µs</dd></div><div><dt>Delay</dt><dd>1377 to 3537 samples in a ring buffer</dd></div><div><dt>Hardware</dt><dd>AVR128DB48</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figures</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-05-dp4-kunstig-romklang/img/signalflyt.webp" data-caption="Signal flow of the reverb model." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2025-05-dp4-kunstig-romklang/img/signalflyt.webp" alt="Signal flow of the reverb model." width="404" height="220" loading="lazy"></a><figcaption>Signal flow of the reverb model.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-05-dp4-kunstig-romklang/img/testoppsett.webp" data-caption="Block diagram of the test setup." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2025-05-dp4-kunstig-romklang/img/testoppsett.webp" alt="Block diagram of the test setup." width="1123" height="505" loading="lazy"></a><figcaption>Block diagram of the test setup.</figcaption></figure><figure class="fig wide"><a class="tile" href="../../reports/2025-05-dp4-kunstig-romklang/img/teori.webp" data-caption="Theoretical impulse response for different values of a, calculated in Python." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2025-05-dp4-kunstig-romklang/img/teori.webp" alt="Theoretical impulse response for different values of a, calculated in Python." width="1489" height="396" loading="lazy"></a><figcaption>Theoretical impulse response for different values of a, calculated in Python.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-05-dp4-kunstig-romklang/img/maling.webp" data-caption="Measured impulse response on the oscilloscope for a = 0.4 and a = 0.7." style="--bg:#403f40;--fit:contain"><img src="../../reports/2025-05-dp4-kunstig-romklang/img/maling.webp" alt="Measured impulse response on the oscilloscope for a = 0.4 and a = 0.7." width="979" height="673" loading="lazy"></a><figcaption>Measured impulse response on the oscilloscope for a = 0.4 and a = 0.7.</figcaption></figure></div>
+    <h2>The idea</h2>
+    <p>When sound hits the walls of a room it comes back as weaker and weaker copies. That can be imitated with one line of maths: take the input signal, and add some of what came out a while ago.</p><pre class="code"><code>y[n] = (1 − a) · x[n] + a · y[n − N]</code></pre><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-05-dp4-kunstig-romklang/img/signalflyt.webp" data-caption="Signal flow of the reverb model." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2025-05-dp4-kunstig-romklang/img/signalflyt.webp" alt="Signal flow of the reverb model." width="404" height="220" loading="lazy"></a><figcaption>Signal flow of the reverb model.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>On the microcontroller</h2>
+    <p>A timer gives an interrupt every 30 microseconds. The interrupt reads the ADC, calculates the equation and sends the result to the DAC. Earlier values are kept in a ring buffer. Everything is calculated with integers, since floating point would take too long.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-05-dp4-kunstig-romklang/img/testoppsett.webp" data-caption="Block diagram of the test setup." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2025-05-dp4-kunstig-romklang/img/testoppsett.webp" alt="Block diagram of the test setup." width="1123" height="505" loading="lazy"></a><figcaption>Block diagram of the test setup.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Two ways to sound</h2>
+    <p>The same reverb time can be made in several ways. With a = 0.4 and a long delay you hear distinct echoes. With a = 0.7 and a short delay the sound is smoother and more like a room. I calculated the expected response in Python and compared it with the oscilloscope.</p><div class="gallery"><figure class="fig wide"><a class="tile" href="../../reports/2025-05-dp4-kunstig-romklang/img/teori.webp" data-caption="Theoretical impulse response for different values of a, calculated in Python." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2025-05-dp4-kunstig-romklang/img/teori.webp" alt="Theoretical impulse response for different values of a, calculated in Python." width="1489" height="396" loading="lazy"></a><figcaption>Theoretical impulse response for different values of a, calculated in Python.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-05-dp4-kunstig-romklang/img/maling.webp" data-caption="Measured impulse response on the oscilloscope for a = 0.4 and a = 0.7." style="--bg:#403f40;--fit:contain"><img src="../../reports/2025-05-dp4-kunstig-romklang/img/maling.webp" alt="Measured impulse response on the oscilloscope for a = 0.4 and a = 0.7." width="979" height="673" loading="lazy"></a><figcaption>Measured impulse response on the oscilloscope for a = 0.4 and a = 0.7.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Deviations</h2>
+    <p>The pulses on the oscilloscope are not perfectly even. Likely causes are noise, rounding in the integer arithmetic and the buffer not being cleared at start-up.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +80,11 @@
     <object class="pdf-view" data="../../reports/2025-05-dp4-kunstig-romklang/main.pdf#view=FitH" type="application/pdf" aria-label="Report as PDF">
       <p class="muted">Your browser cannot display PDFs directly. <a href="../../reports/2025-05-dp4-kunstig-romklang/main.pdf">Download the report here</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2025-08-iels2002-ekg-malesystem.html"><strong>IELS2002 ECG measurement system</strong><span>Complete ECG measurement system: analog interface circuit, ADC, ESP32 with heart rate calculation and web-based live display,…</span></a><a href="2025-05-dp2-stoyfilter.html"><strong>DP2 Noise filter</strong><span>Two cascaded LC band-stop filters with a buffer remove a 1.68 kHz beep from an audio signal.</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

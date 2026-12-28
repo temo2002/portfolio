@@ -12,11 +12,66 @@
   "isProject": true,
   "sections": [
     {
-      "title": "Resultat",
-      "bullets": [
-        "Kravet var en etterklangstid på 0,8 s. Målt tid var 0,78 s med a = 0,4 og 0,81 s med a = 0,7.",
-        "Signalbehandlingen kjører i en avbruddsrutine med heltallsaritmetikk for å holde sanntidskravet.",
-        "Teoretisk impulsrespons ble regnet ut i Python og sammenlignet med målinger fra oscilloskopet."
+      "title": "Ideen",
+      "paragraphs": [
+        "Når lyd treffer veggene i et rom, kommer den tilbake som svakere og svakere kopier. Det kan etterlignes med én linje matematikk: ta signalet inn, og legg til litt av det som kom ut for en stund siden."
+      ],
+      "code": "y[n] = (1 − a) · x[n] + a · y[n − N]",
+      "figures": [
+        {
+          "file": "img/signalflyt.webp",
+          "w": 404,
+          "h": 220,
+          "caption": "Signalflyt for romklangmodellen.",
+          "bg": "#ffffff",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "title": "På mikrokontrolleren",
+      "paragraphs": [
+        "En timer gir avbrudd hvert 30. mikrosekund. I avbruddet leses ADC-en, ligningen regnes ut og resultatet sendes til DAC-en. Tidligere verdier ligger i en ringbuffer. Alt er regnet med heltall, siden flyttall ville tatt for lang tid."
+      ],
+      "figures": [
+        {
+          "file": "img/testoppsett.webp",
+          "w": 1123,
+          "h": 505,
+          "caption": "Blokkskjema for testoppsettet.",
+          "bg": "#ffffff",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "title": "To måter å låte på",
+      "paragraphs": [
+        "Samme etterklangstid kan lages på flere måter. Med a = 0,4 og lang forsinkelse høres tydelige ekko. Med a = 0,7 og kort forsinkelse blir klangen jevnere og mer som et rom. Jeg regnet ut forventet respons i Python og sammenlignet med oscilloskopet."
+      ],
+      "figures": [
+        {
+          "file": "img/teori.webp",
+          "w": 1489,
+          "h": 396,
+          "caption": "Teoretisk impulsrespons for ulike verdier av a, regnet ut i Python.",
+          "bg": "#ffffff",
+          "fit": "contain"
+        },
+        {
+          "file": "img/maling.webp",
+          "w": 979,
+          "h": 673,
+          "caption": "Målt impulsrespons på oscilloskopet for a = 0,4 og a = 0,7.",
+          "bg": "#403f40",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "title": "Avvik",
+      "paragraphs": [
+        "Pulsene på oscilloskopet er ikke helt jevne. Sannsynlige årsaker er støy, avrunding i heltallsregningen og at bufferen ikke var nullstilt ved oppstart."
       ]
     }
   ],
@@ -28,40 +83,7 @@
     "bg": "#13343c",
     "fit": "cover"
   },
-  "figures": [
-    {
-      "file": "img/signalflyt.webp",
-      "w": 404,
-      "h": 220,
-      "caption": "Signalflyt for romklangmodellen.",
-      "bg": "#ffffff",
-      "fit": "contain"
-    },
-    {
-      "file": "img/testoppsett.webp",
-      "w": 1123,
-      "h": 505,
-      "caption": "Blokkskjema for testoppsettet.",
-      "bg": "#ffffff",
-      "fit": "contain"
-    },
-    {
-      "file": "img/teori.webp",
-      "w": 1489,
-      "h": 396,
-      "caption": "Teoretisk impulsrespons for ulike verdier av a, regnet ut i Python.",
-      "bg": "#ffffff",
-      "fit": "contain"
-    },
-    {
-      "file": "img/maling.webp",
-      "w": 979,
-      "h": 673,
-      "caption": "Målt impulsrespons på oscilloskopet for a = 0,4 og a = 0,7.",
-      "bg": "#403f40",
-      "fit": "contain"
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "DP4 Artificial reverb",
     "shortDescription": "Real-time digital reverb on the AVR128DB48: one difference equation with a ring buffer, fixed-point arithmetic and a 30 µs sampling time.",
@@ -73,11 +95,27 @@
     ],
     "sections": [
       {
-        "title": "Result",
-        "bullets": [
-          "The requirement was a reverberation time of 0.8 s. Measured time was 0.78 s with a = 0.4 and 0.81 s with a = 0.7.",
-          "The signal processing runs in an interrupt routine with integer arithmetic to meet the real-time requirement.",
-          "The theoretical impulse response was calculated in Python and compared with oscilloscope measurements."
+        "title": "The idea",
+        "paragraphs": [
+          "When sound hits the walls of a room it comes back as weaker and weaker copies. That can be imitated with one line of maths: take the input signal, and add some of what came out a while ago."
+        ]
+      },
+      {
+        "title": "On the microcontroller",
+        "paragraphs": [
+          "A timer gives an interrupt every 30 microseconds. The interrupt reads the ADC, calculates the equation and sends the result to the DAC. Earlier values are kept in a ring buffer. Everything is calculated with integers, since floating point would take too long."
+        ]
+      },
+      {
+        "title": "Two ways to sound",
+        "paragraphs": [
+          "The same reverb time can be made in several ways. With a = 0.4 and a long delay you hear distinct echoes. With a = 0.7 and a short delay the sound is smoother and more like a room. I calculated the expected response in Python and compared it with the oscilloscope."
+        ]
+      },
+      {
+        "title": "Deviations",
+        "paragraphs": [
+          "The pulses on the oscilloscope are not perfectly even. Likely causes are noise, rounding in the integer arithmetic and the buffer not being cleared at start-up."
         ]
       }
     ],
@@ -88,7 +126,48 @@
       "img/teori.webp": "Theoretical impulse response for different values of a, calculated in Python.",
       "img/maling.webp": "Measured impulse response on the oscilloscope for a = 0.4 and a = 0.7."
     },
-    "label": "DP4 Reverb"
+    "label": "DP4 Reverb",
+    "facts": [
+      [
+        "Reverb time",
+        "0.78 and 0.81 s, target 0.8 s"
+      ],
+      [
+        "Sampling period",
+        "30 µs"
+      ],
+      [
+        "Delay",
+        "1377 to 3537 samples in a ring buffer"
+      ],
+      [
+        "Hardware",
+        "AVR128DB48"
+      ]
+    ]
   },
-  "label": "DP4 Romklang"
+  "label": "DP4 Romklang",
+  "types": [
+    "kode",
+    "signal"
+  ],
+  "series": "dp",
+  "facts": [
+    [
+      "Etterklangstid",
+      "0,78 og 0,81 s, krav 0,8 s"
+    ],
+    [
+      "Samplingstid",
+      "30 µs"
+    ],
+    [
+      "Forsinkelse",
+      "1377 til 3537 prøver i ringbuffer"
+    ],
+    [
+      "Maskinvare",
+      "AVR128DB48"
+    ]
+  ]
 }

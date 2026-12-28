@@ -15,6 +15,10 @@
   "projectPage": "projects/2026-02-forste-kretskort-mspm0",
   "generated": true,
   "label": "Første kretskort",
+  "types": [
+    "krets"
+  ],
+  "thumb": "reports/2026-02-forste-kretskort-mspm0/img/overside.webp",
   "en": {
     "title": "My first circuit board, MSPM0",
     "label": "First PCB",

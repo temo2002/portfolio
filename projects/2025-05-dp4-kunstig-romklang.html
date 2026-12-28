@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2025-05-dp4-kunstig-romklang.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-05-dp4-kunstig-romklang.html">
@@ -50,13 +50,28 @@
   <figure class="fig fig-hero"><a class="tile" href="../reports/2025-05-dp4-kunstig-romklang/img/oppkobling.webp" data-caption="Oppkobling med AVR128DB48, Analog Discovery 2 og lyttekort." style="--bg:#13343c;--fit:contain;--src:url(../reports/2025-05-dp4-kunstig-romklang/img/oppkobling.webp)"><img src="../reports/2025-05-dp4-kunstig-romklang/img/oppkobling.webp" alt="Oppkobling med AVR128DB48, Analog Discovery 2 og lyttekort." width="1006" height="720"></a><figcaption>Oppkobling med AVR128DB48, Analog Discovery 2 og lyttekort.</figcaption></figure>
 
   <section class="project-section">
-    <h2>Resultat</h2>
-    <ul><li>Kravet var en etterklangstid på 0,8 s. Målt tid var 0,78 s med a = 0,4 og 0,81 s med a = 0,7.</li><li>Signalbehandlingen kjører i en avbruddsrutine med heltallsaritmetikk for å holde sanntidskravet.</li><li>Teoretisk impulsrespons ble regnet ut i Python og sammenlignet med målinger fra oscilloskopet.</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Etterklangstid</dt><dd>0,78 og 0,81 s, krav 0,8 s</dd></div><div><dt>Samplingstid</dt><dd>30 µs</dd></div><div><dt>Forsinkelse</dt><dd>1377 til 3537 prøver i ringbuffer</dd></div><div><dt>Maskinvare</dt><dd>AVR128DB48</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-05-dp4-kunstig-romklang/img/signalflyt.webp" data-caption="Signalflyt for romklangmodellen." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-05-dp4-kunstig-romklang/img/signalflyt.webp" alt="Signalflyt for romklangmodellen." width="404" height="220" loading="lazy"></a><figcaption>Signalflyt for romklangmodellen.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-05-dp4-kunstig-romklang/img/testoppsett.webp" data-caption="Blokkskjema for testoppsettet." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-05-dp4-kunstig-romklang/img/testoppsett.webp" alt="Blokkskjema for testoppsettet." width="1123" height="505" loading="lazy"></a><figcaption>Blokkskjema for testoppsettet.</figcaption></figure><figure class="fig wide"><a class="tile" href="../reports/2025-05-dp4-kunstig-romklang/img/teori.webp" data-caption="Teoretisk impulsrespons for ulike verdier av a, regnet ut i Python." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-05-dp4-kunstig-romklang/img/teori.webp" alt="Teoretisk impulsrespons for ulike verdier av a, regnet ut i Python." width="1489" height="396" loading="lazy"></a><figcaption>Teoretisk impulsrespons for ulike verdier av a, regnet ut i Python.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-05-dp4-kunstig-romklang/img/maling.webp" data-caption="Målt impulsrespons på oscilloskopet for a = 0,4 og a = 0,7." style="--bg:#403f40;--fit:contain"><img src="../reports/2025-05-dp4-kunstig-romklang/img/maling.webp" alt="Målt impulsrespons på oscilloskopet for a = 0,4 og a = 0,7." width="979" height="673" loading="lazy"></a><figcaption>Målt impulsrespons på oscilloskopet for a = 0,4 og a = 0,7.</figcaption></figure></div>
+    <h2>Ideen</h2>
+    <p>Når lyd treffer veggene i et rom, kommer den tilbake som svakere og svakere kopier. Det kan etterlignes med én linje matematikk: ta signalet inn, og legg til litt av det som kom ut for en stund siden.</p><pre class="code"><code>y[n] = (1 − a) · x[n] + a · y[n − N]</code></pre><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-05-dp4-kunstig-romklang/img/signalflyt.webp" data-caption="Signalflyt for romklangmodellen." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-05-dp4-kunstig-romklang/img/signalflyt.webp" alt="Signalflyt for romklangmodellen." width="404" height="220" loading="lazy"></a><figcaption>Signalflyt for romklangmodellen.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>På mikrokontrolleren</h2>
+    <p>En timer gir avbrudd hvert 30. mikrosekund. I avbruddet leses ADC-en, ligningen regnes ut og resultatet sendes til DAC-en. Tidligere verdier ligger i en ringbuffer. Alt er regnet med heltall, siden flyttall ville tatt for lang tid.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-05-dp4-kunstig-romklang/img/testoppsett.webp" data-caption="Blokkskjema for testoppsettet." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-05-dp4-kunstig-romklang/img/testoppsett.webp" alt="Blokkskjema for testoppsettet." width="1123" height="505" loading="lazy"></a><figcaption>Blokkskjema for testoppsettet.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>To måter å låte på</h2>
+    <p>Samme etterklangstid kan lages på flere måter. Med a = 0,4 og lang forsinkelse høres tydelige ekko. Med a = 0,7 og kort forsinkelse blir klangen jevnere og mer som et rom. Jeg regnet ut forventet respons i Python og sammenlignet med oscilloskopet.</p><div class="gallery"><figure class="fig wide"><a class="tile" href="../reports/2025-05-dp4-kunstig-romklang/img/teori.webp" data-caption="Teoretisk impulsrespons for ulike verdier av a, regnet ut i Python." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-05-dp4-kunstig-romklang/img/teori.webp" alt="Teoretisk impulsrespons for ulike verdier av a, regnet ut i Python." width="1489" height="396" loading="lazy"></a><figcaption>Teoretisk impulsrespons for ulike verdier av a, regnet ut i Python.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-05-dp4-kunstig-romklang/img/maling.webp" data-caption="Målt impulsrespons på oscilloskopet for a = 0,4 og a = 0,7." style="--bg:#403f40;--fit:contain"><img src="../reports/2025-05-dp4-kunstig-romklang/img/maling.webp" alt="Målt impulsrespons på oscilloskopet for a = 0,4 og a = 0,7." width="979" height="673" loading="lazy"></a><figcaption>Målt impulsrespons på oscilloskopet for a = 0,4 og a = 0,7.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Avvik</h2>
+    <p>Pulsene på oscilloskopet er ikke helt jevne. Sannsynlige årsaker er støy, avrunding i heltallsregningen og at bufferen ikke var nullstilt ved oppstart.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +80,11 @@
     <object class="pdf-view" data="../reports/2025-05-dp4-kunstig-romklang/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2025-05-dp4-kunstig-romklang/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2025-08-iels2002-ekg-malesystem.html"><strong>IELS2002 EKG-målesystem</strong><span>Komplett EKG-målesystem: analog interfacekrets, ADC, ESP32 med pulsberegning og nettbasert sanntidsvisning, fra brødbrett til…</span></a><a href="2025-05-dp2-stoyfilter.html"><strong>DP2 Støyfilter</strong><span>To LC-båndstoppfiltre i kaskade med buffer fjerner en pipetone på 1,68 kHz fra et lydsignal.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

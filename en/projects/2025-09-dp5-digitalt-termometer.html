@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2025-09-dp5-digitalt-termometer.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-09-dp5-digitalt-termometer.html">
@@ -50,13 +50,28 @@
   
 
   <section class="project-section">
-    <h2>Result</h2>
-    <ul><li>Gain of about 1027, an RC low-pass filter at 1.61 Hz and averaging over 100 samples.</li><li>Deviation from the expected temperature of 0.10, 0.61 and 0.09 °C at three test points, so under 1 °C in the range 0 to 40 °C.</li><li>Limitation: the ADC is used single-ended, so the system cannot measure below the reference temperature.</li></ul>
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Error</dt><dd>0.09 to 0.61 °C</dd></div><div><dt>Gain</dt><dd>1027 times</dd></div><div><dt>Filter</dt><dd>1.61 Hz low-pass, mean of 100 samples</dd></div><div><dt>Hardware</dt><dd>OP07, AVR128DB48, OLED</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figures</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-09-dp5-digitalt-termometer/img/brodbrett.webp" data-caption="The thermometer on a breadboard with an OLED display." style="--bg:#3b2f31;--fit:contain"><img src="../../reports/2025-09-dp5-digitalt-termometer/img/brodbrett.webp" alt="The thermometer on a breadboard with an OLED display." width="611" height="655" loading="lazy"></a><figcaption>The thermometer on a breadboard with an OLED display.</figcaption></figure><figure class="fig wide"><a class="tile" href="../../reports/2025-09-dp5-digitalt-termometer/img/blokkskjema.webp" data-caption="Block diagram from transducer to display." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2025-09-dp5-digitalt-termometer/img/blokkskjema.webp" alt="Block diagram from transducer to display." width="1500" height="230" loading="lazy"></a><figcaption>Block diagram from transducer to display.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-09-dp5-digitalt-termometer/img/maling.webp" data-caption="Measurement in a water bath." style="--bg:#9d8b7b;--fit:cover"><img src="../../reports/2025-09-dp5-digitalt-termometer/img/maling.webp" alt="Measurement in a water bath." width="1500" height="1125" loading="lazy"></a><figcaption>Measurement in a water bath.</figcaption></figure></div>
+    <h2>The challenge</h2>
+    <p>A thermocouple gives only a few millivolts. At 80 °C the signal is 3.3 mV, and it has to be read by an ADC that goes to 3.3 V. Almost all the work lies in amplifying the signal a thousand times without amplifying the noise just as much.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-09-dp5-digitalt-termometer/img/brodbrett.webp" data-caption="The thermometer on a breadboard with an OLED display." style="--bg:#3b2f31;--fit:contain"><img src="../../reports/2025-09-dp5-digitalt-termometer/img/brodbrett.webp" alt="The thermometer on a breadboard with an OLED display." width="611" height="655" loading="lazy"></a><figcaption>The thermometer on a breadboard with an OLED display.</figcaption></figure><figure class="fig wide"><a class="tile" href="../../reports/2025-09-dp5-digitalt-termometer/img/blokkskjema.webp" data-caption="Block diagram from transducer to display." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2025-09-dp5-digitalt-termometer/img/blokkskjema.webp" alt="Block diagram from transducer to display." width="1500" height="230" loading="lazy"></a><figcaption>Block diagram from transducer to display.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>The solution</h2>
+    <ul><li>OP07 with 1 MΩ and 1 kΩ sets the gain</li><li>An RC filter at 1.61 Hz removes noise, since temperature changes slowly</li><li>The microcontroller averages 100 samples and subtracts measured offset errors</li><li>The voltage is converted with the standard type K curve and shown on an OLED display over I2C</li></ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Test</h2>
+    <p>I tested in ice water, room air and lukewarm water. The errors were 0.10, 0.61 and 0.09 °C.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-09-dp5-digitalt-termometer/img/maling.webp" data-caption="Measurement in a water bath." style="--bg:#9d8b7b;--fit:cover"><img src="../../reports/2025-09-dp5-digitalt-termometer/img/maling.webp" alt="Measurement in a water bath." width="1500" height="1125" loading="lazy"></a><figcaption>Measurement in a water bath.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Limitations</h2>
+    <p>I had no calibrated thermometer to compare with, so the reference values are estimates. The reference junction was in ice water and set to 8 °C, and the thermometer cannot measure colder than that.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +80,11 @@
     <object class="pdf-view" data="../../reports/2025-09-dp5-digitalt-termometer/main.pdf#view=FitH" type="application/pdf" aria-label="Report as PDF">
       <p class="muted">Your browser cannot display PDFs directly. <a href="../../reports/2025-09-dp5-digitalt-termometer/main.pdf">Download the report here</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2025-09-dp6-reaksjonstrener.html"><strong>DP6 Reaction trainer</strong><span>Reaction game with buttons and LEDs, built as a real-time system with FreeRTOS and increasing difficulty.</span></a><a href="2025-08-stm32f411-drivere.html"><strong>Bare-metal drivers for the STM32F411RE in C</strong><span>GPIO, I2C, SPI and USART drivers for the STM32F411RE written from scratch in C without HAL, with example programs.</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

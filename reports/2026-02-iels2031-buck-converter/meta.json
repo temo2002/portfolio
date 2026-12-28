@@ -30,6 +30,16 @@
       "paragraphs": [
         "Regulere en inngangsspenning på 5 V ned til 1 V, med utgangsspenning innenfor ±30 mV og ripple på ±30 mV. Kravene gjelder for fire laster: 0,5, 1, 10 og 100 ohm, altså laststrømmer fra 10 mA til 2 A.",
         "Kretsen er bygget rundt LTC3807, en synkron buck-kontroller fra Analog Devices, med svitsjefrekvens på 350 kHz."
+      ],
+      "figures": [
+        {
+          "file": "img/simulering.webp",
+          "w": 1008,
+          "h": 678,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Simulert utgangsspenning i LTspice for de fire lastene."
+        }
       ]
     },
     {
@@ -37,6 +47,32 @@
       "paragraphs": [
         "Første revisjon virket ved lett last, men utgangsspenningen kollapset til rundt 0,4 V ved lasten på 0,5 ohm. Målingene stemte ikke med beregningene, så feilen lå trolig i implementeringen, ikke i dimensjoneringen.",
         "Ved gjennomgang av layouten fant vi en koblingsfeil mellom gaten til topp-MOSFET-en og drainen til bunn-MOSFET-en. Det hindret riktig styring av switch-noden, og strømmen gikk i stedet gjennom body-diodene, som gir store tap ved høy strøm."
+      ],
+      "figures": [
+        {
+          "file": "img/kort-rev1.webp",
+          "w": 1403,
+          "h": 1085,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Revisjon 1, som ikke klarte den tyngste lasten."
+        },
+        {
+          "file": "img/feilkobling.webp",
+          "w": 1224,
+          "h": 950,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Koblingsfeilen i revisjon 1 (til venstre) og riktig kobling i revisjon 2 (til høyre)."
+        },
+        {
+          "file": "img/tidsdomene-rev1.webp",
+          "w": 1009,
+          "h": 678,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Revisjon 1: utgangsspenningen kollapser til rundt 0,4 V ved lasten på 0,5 ohm."
+        }
       ]
     },
     {
@@ -49,6 +85,32 @@
         "Målt ripple (Vpp/2) mellom 4,5 og 23,9 mV",
         "Høyeste effektivitet 85,4 % ved 1 ohm",
         "Avviket mellom simulert og målt ripple skyldes blant annet Burst Mode og parasittiske effekter som ikke er med i simuleringen"
+      ],
+      "figures": [
+        {
+          "file": "img/layout-rev2.webp",
+          "w": 964,
+          "h": 771,
+          "bg": "#0b0f20",
+          "fit": "contain",
+          "caption": "PCB-layout, topplag, revisjon 2."
+        },
+        {
+          "file": "img/tidsdomene-rev2.webp",
+          "w": 1008,
+          "h": 677,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Målt utgangsspenning i revisjon 2 for de fire lastene, over to perioder."
+        },
+        {
+          "file": "img/tidsdomene-1ohm.webp",
+          "w": 1008,
+          "h": 677,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Last på 1 ohm i revisjon 2, der effektiviteten var høyest (85,4 %)."
+        }
       ]
     },
     {
@@ -57,75 +119,20 @@
         "Riktig MOSFET-kobling, kompakt layout og kontroll på strømsløyfene avgjør om en svitsjeregulator fungerer i praksis",
         "Å teste mot beregninger og simulering gjør det mulig å skille layoutfeil fra dimensjoneringsfeil",
         "Iterasjon over to revisjoner av PCB, fra diagnose til validering"
+      ],
+      "figures": [
+        {
+          "file": "img/hot-loop.webp",
+          "w": 1600,
+          "h": 736,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Hot loop (rød) og low-side loop (blå) i en buck converter."
+        }
       ]
     }
   ],
-  "figures": [
-    {
-      "file": "img/tidsdomene-rev2.webp",
-      "w": 1008,
-      "h": 677,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Målt utgangsspenning i revisjon 2 for de fire lastene, over to perioder."
-    },
-    {
-      "file": "img/feilkobling.webp",
-      "w": 1224,
-      "h": 950,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Koblingsfeilen i revisjon 1 (til venstre) og riktig kobling i revisjon 2 (til høyre)."
-    },
-    {
-      "file": "img/kort-rev1.webp",
-      "w": 1403,
-      "h": 1085,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Revisjon 1, som ikke klarte den tyngste lasten."
-    },
-    {
-      "file": "img/tidsdomene-rev1.webp",
-      "w": 1009,
-      "h": 678,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Revisjon 1: utgangsspenningen kollapser til rundt 0,4 V ved lasten på 0,5 ohm."
-    },
-    {
-      "file": "img/hot-loop.webp",
-      "w": 1600,
-      "h": 736,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Hot loop (rød) og low-side loop (blå) i en buck converter."
-    },
-    {
-      "file": "img/layout-rev2.webp",
-      "w": 964,
-      "h": 771,
-      "bg": "#0b0f20",
-      "fit": "contain",
-      "caption": "PCB-layout, topplag, revisjon 2."
-    },
-    {
-      "file": "img/simulering.webp",
-      "w": 1008,
-      "h": 678,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Simulert utgangsspenning i LTspice for de fire lastene."
-    },
-    {
-      "file": "img/tidsdomene-1ohm.webp",
-      "w": 1008,
-      "h": 677,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Last på 1 ohm i revisjon 2, der effektiviteten var høyest (85,4 %)."
-    }
-  ],
+  "figures": [],
   "links": [
     {
       "label": "Video på YouTube",
@@ -193,6 +200,45 @@
       "img/tidsdomene-1ohm.webp": "1 ohm load in revision 2, where the efficiency was highest (85.4 %).",
       "img/kort-rev2.webp": "The assembled board, revision 2.",
       "img/kort-rev1.webp": "Revision 1, which could not handle the heaviest load."
-    }
-  }
+    },
+    "facts": [
+      [
+        "Output",
+        "1 V ±30 mV, up to 2 A"
+      ],
+      [
+        "Efficiency",
+        "85.4 % at 1 ohm"
+      ],
+      [
+        "Measured ripple",
+        "4.5 to 23.9 mV"
+      ],
+      [
+        "Controller",
+        "LTC3807, 350 kHz"
+      ]
+    ]
+  },
+  "types": [
+    "krets"
+  ],
+  "facts": [
+    [
+      "Ut",
+      "1 V ±30 mV, opptil 2 A"
+    ],
+    [
+      "Effektivitet",
+      "85,4 % ved 1 ohm"
+    ],
+    [
+      "Målt ripple",
+      "4,5 til 23,9 mV"
+    ],
+    [
+      "Kontroller",
+      "LTC3807, 350 kHz"
+    ]
+  ]
 }

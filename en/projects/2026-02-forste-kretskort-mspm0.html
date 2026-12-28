@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2026-02-forste-kretskort-mspm0.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-02-forste-kretskort-mspm0.html">
@@ -50,18 +50,28 @@
   <figure class="fig fig-hero"><a class="tile" href="../../reports/2026-02-forste-kretskort-mspm0/img/overside.webp" data-caption="Top side, rendered from the production files (Gerber)." style="--bg:#ffffff;--fit:contain;--src:url(../../reports/2026-02-forste-kretskort-mspm0/img/overside.webp)"><img src="../../reports/2026-02-forste-kretskort-mspm0/img/overside.webp" alt="Top side, rendered from the production files (Gerber)." width="1500" height="796"></a><figcaption>Top side, rendered from the production files (Gerber).</figcaption></figure>
 
   <section class="project-section">
-    <h2>The board</h2>
-    <ul><li>MSPM0G3507, a Cortex-M0+ from Texas Instruments</li><li>USB-C with ESD protection and a CH340E as USB to UART</li><li>LIS2DH accelerometer</li><li>3.3 V linear regulator</li><li>Programming over SWD with Tag-Connect</li></ul>
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Microcontroller</dt><dd>MSPM0G3507, Cortex-M0+</dd></div><div><dt>Layers</dt><dd>Two, with a ground plane on the bottom</dd></div><div><dt>Connection</dt><dd>USB-C, USB to UART, SWD</dd></div><div><dt>Status</dt><dd>Production files ready</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Scope</h2>
-    <p>Schematic, footprints, layout with a ground plane on the bottom side and finished production files. Made the same semester as the buck converter in IELS2031.</p>
+    <h2>What it is</h2>
+    <p>A practice board from Phil’s Lab. The circuit is his, but I drew the schematic and board myself in KiCad. The goal was to go through the whole process once, from an empty sheet to files that can be sent to a factory.</p>
   </section>
 
   <section class="project-section">
-    <h2>Figures</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-02-forste-kretskort-mspm0/img/underside.webp" data-caption="The bottom side is almost all ground plane." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-02-forste-kretskort-mspm0/img/underside.webp" alt="The bottom side is almost all ground plane." width="1500" height="796" loading="lazy"></a><figcaption>The bottom side is almost all ground plane.</figcaption></figure></div>
+    <h2>On the board</h2>
+    <ul><li>MSPM0G3507 with crystal and decoupling close to the pins</li><li>USB-C with ESD protection, and a CH340E that turns USB into UART</li><li>LIS2DH accelerometer</li><li>3.3 V linear regulator from the USB voltage</li><li>Tag-Connect for programming, so no separate connector is needed</li></ul><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-02-forste-kretskort-mspm0/img/underside.webp" data-caption="The bottom side is almost all ground plane." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-02-forste-kretskort-mspm0/img/underside.webp" alt="The bottom side is almost all ground plane." width="1500" height="796" loading="lazy"></a><figcaption>The bottom side is almost all ground plane.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Where it led</h2>
+    <p>The same semester I drew the board for the buck converter in IELS2031, which was manufactured and soldered in two versions.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2026-02-iels2031-buck-converter.html"><strong>IELS2031 Buck converter, 5 V to 1 V</strong><span>Synchronous buck converter with the LTC3807 regulating 5 V down to 1 V within ±30 mV for loads from 0.5 to 100 ohm.</span></a><a href="2026-01-iels2003-objektdeteksjon-blinde.html"><strong>IELS2003 Object detection for the blind and visually impaired</strong><span>Wearable aid that finds fruit with camera-based object detection and shows the direction with a vibration belt and Norwegian…</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2026-09-iels3012-teller-lfsr.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-09-iels3012-teller-lfsr.html">
@@ -50,18 +50,28 @@
   
 
   <section class="project-section">
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Moduser</dt><dd>Binær og LFSR</dd></div><div><dt>Periode</dt><dd>1023 verdier i LFSR</dd></div><div><dt>Oppdatering</dt><dd>Hvert 0,1 s fra 50 MHz</dd></div><div><dt>Ressurser</dt><dd>29 logikkelementer, 23 registre</dd></div></dl>
+  </section>
+
+  <section class="project-section">
+    <h2>To måter å telle på</h2>
+    <p>Den ene modusen teller vanlig oppover. Den andre bruker et skiftregister der to av bitene kobles tilbake med XOR. Da kommer tallene i en rekkefølge som ser tilfeldig ut, men som er helt fast. Slike registre brukes blant annet til testmønstre og enkel kryptering.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-09-iels3012-teller-lfsr/img/blokk.webp" data-caption="Blokkdiagram for telleren." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-09-iels3012-teller-lfsr/img/blokk.webp" alt="Blokkdiagram for telleren." width="1500" height="502" loading="lazy"></a><figcaption>Blokkdiagram for telleren.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
     <h2>Løsningen</h2>
-    <p>En intern teller deler ned klokka på 50 MHz, så utgangen oppdateres hvert 0,1 sekund. LFSR-en bruker polynomet x¹⁰ + x⁷ + 1, som gir 1023 verdier før rekka gjentar seg.</p>
+    <p>En intern teller måler ut 0,1 sekund ved å telle fem millioner klokkepulser. Da oppdateres enten den binære telleren eller skiftregisteret. Polynomet x¹⁰ + x⁷ + 1 gir den lengste rekka som er mulig med ti bit.</p><p>Selve telleren ligger i en egen modul, og en toppmodul kobler den til kortet. I simuleringen settes grensen til fem pulser, ellers ville det tatt evigheter.</p>
   </section>
 
   <section class="project-section">
     <h2>Test</h2>
-    <p>Simulert i Questa og testet på DE10-Lite. Alle kravene ble oppfylt. Designet bruker 29 logikkelementer og 23 registre.</p>
+    <p>Begge modusene ble simulert med over tusen oppdateringer hver, og rekka kom tilbake til start som den skulle. På kortet så jeg forskjellen på lysdiodene: den ene teller pent, den andre ser kaotisk ut.</p><div class="gallery"><figure class="fig wide"><a class="tile" href="../reports/2026-09-iels3012-teller-lfsr/img/simulering.webp" data-caption="Slutten av simuleringen i LFSR-modus. Telleren fryser når ena går lav." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-09-iels3012-teller-lfsr/img/simulering.webp" alt="Slutten av simuleringen i LFSR-modus. Telleren fryser når ena går lav." width="820" height="256" loading="lazy"></a><figcaption>Slutten av simuleringen i LFSR-modus. Telleren fryser når ena går lav.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-09-iels3012-teller-lfsr/img/blokk.webp" data-caption="Blokkdiagram for telleren." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-09-iels3012-teller-lfsr/img/blokk.webp" alt="Blokkdiagram for telleren." width="1500" height="502" loading="lazy"></a><figcaption>Blokkdiagram for telleren.</figcaption></figure><figure class="fig wide"><a class="tile" href="../reports/2026-09-iels3012-teller-lfsr/img/simulering.webp" data-caption="Slutten av simuleringen i LFSR-modus. Telleren fryser når ena går lav." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-09-iels3012-teller-lfsr/img/simulering.webp" alt="Slutten av simuleringen i LFSR-modus. Telleren fryser når ena går lav." width="820" height="256" loading="lazy"></a><figcaption>Slutten av simuleringen i LFSR-modus. Telleren fryser når ena går lav.</figcaption></figure></div>
+    <h2>Videre</h2>
+    <p>Bryterne burde vært synkronisert til klokka, slik jeg gjorde med knappen i safen.</p>
   </section>
 
   <section class="project-section">
@@ -70,6 +80,11 @@
     <object class="pdf-view" data="../reports/2026-09-iels3012-teller-lfsr/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2026-09-iels3012-teller-lfsr/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2026-10-iels3011-gronn-te.html"><strong>IELS3011 Den perfekte grønne te</strong><span>Målesystem med termistor, NI myDAQ og LabVIEW som måler når tevannet har kjølt seg ned til 80 °C. Gruppeprosjekt på to.</span></a><a href="2026-09-iels3012-alu.html"><strong>IELS3012 ALU i VHDL</strong><span>4-bits aritmetisk-logisk enhet med 15 operasjoner, simulert og testet på FPGA-kortet DE10-Lite.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

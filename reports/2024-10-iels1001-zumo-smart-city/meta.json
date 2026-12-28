@@ -6,7 +6,7 @@
   "start": "2024-10",
   "end": "2024-12",
   "importance": 45,
-  "shortDescription": "Zumo-robot som følger en linje med PID-regulering, kjenner igjen kryss og holder styr på et simulert batteri. Gruppeprosjekt på tre.",
+  "shortDescription": "Zumo-robot som følger en linje med PID-regulering, kjenner igjen kryss og holder styr på et simulert batteri med betalt lading. Gruppeprosjekt på tre.",
   "tags": [
     "C++",
     "PID",
@@ -16,21 +16,23 @@
   "lede": "Hovedprosjektet i første semester: en liten beltebil som kjører selv på en bane. Gruppeprosjekt på tre i emnet IELS1001.",
   "sections": [
     {
-      "title": "Bilen",
+      "title": "Oppgaven",
       "paragraphs": [
-        "Plattformen er en Zumo 32U4, programmert i C++ med PlatformIO."
-      ],
-      "bullets": [
-        "Følger linja og svinger i kryss",
-        "Simulert batteri som tappes etter kjøring og må lades",
-        "Leser infrarøde signaler langs banen",
-        "Viser status på skjermen"
+        "Bilen skulle kjøre selv i en liten by, holde styr på batteriet sitt og betale for lading. Vi delte koden i egne biblioteker for linjefølging, batteri, skjerm, fjernkontroll og kjøredata, slik at vi kunne jobbe hver for oss i GitHub."
       ]
     },
     {
-      "title": "Min del",
+      "title": "Min del: linjefølging",
       "paragraphs": [
-        "Jeg jobbet mest med linjefølgingen. En PID-regulator bruker de fem linjesensorene til å styre farten på hvert belte. Integralleddet er begrenset, så det ikke bygger seg opp i svingene. Jeg skrev også funksjonene som oppdager kryss og svinger."
+        "Sensorene gir en posisjon mellom 0 og 4000, der 2000 betyr at bilen står midt på linja. Avviket går inn i en PID-regulator som justerer farten på hvert belte. Integralleddet begrenses og nullstilles nær midten, så det ikke bygger seg opp i svingene.",
+        "Når alle fem sensorene ser teip samtidig, bytter bilen mellom full og redusert fart. Er bare de to ytterste mørke, har den funnet et kryss."
+      ],
+      "code": "integral += error;\nintegral = constrain(integral, -1000, 1000);\nif (abs(error) < 50) integral = 0;\n\nint derivative = error - lastError;\nint adjustment = Kp * error + Ki * integral + Kd * derivative;\nmotors.setSpeeds(maxSpeed + adjustment, maxSpeed - adjustment);"
+    },
+    {
+      "title": "Batteri og lading",
+      "paragraphs": [
+        "Bilen har et simulert batteri som tappes mens den kjører, med varsel under 10 og 5 prosent. En tilstandsmaskin styrer kjøring, vanlig lading, nødlading og avbrudd. Nødlading går fem ganger så fort og koster tre ganger så mye. Vi styrte valgene med en infrarød fjernkontroll."
       ]
     }
   ],
@@ -39,7 +41,7 @@
   "en": {
     "title": "IELS1001 Self-driving Zumo in a smart city",
     "label": "IELS1001 Zumo",
-    "shortDescription": "Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery. Group project of three.",
+    "shortDescription": "Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery with paid charging. Group project of three.",
     "tags": [
       "C++",
       "PID",
@@ -49,24 +51,64 @@
     "lede": "The main project of the first semester: a small tracked robot that drives itself around a course. Group project of three in the course IELS1001.",
     "sections": [
       {
-        "title": "The car",
+        "title": "The task",
         "paragraphs": [
-          "The platform is a Zumo 32U4, programmed in C++ with PlatformIO."
-        ],
-        "bullets": [
-          "Follows the line and turns at intersections",
-          "Simulated battery that drains with driving and has to be charged",
-          "Reads infrared signals along the course",
-          "Shows status on the display"
+          "The car was to drive itself in a small city, keep track of its battery and pay for charging. We split the code into separate libraries for line following, battery, display, remote control and driving data, so we could work in parallel on GitHub."
         ]
       },
       {
-        "title": "My part",
+        "title": "My part: line following",
         "paragraphs": [
-          "I worked mostly on the line following. A PID controller uses the five line sensors to set the speed of each track. The integral term is limited so it does not build up in turns. I also wrote the functions that detect intersections and turns."
+          "The sensors give a position between 0 and 4000, where 2000 means the car is in the middle of the line. The error goes into a PID controller that adjusts the speed of each track. The integral term is limited and reset near the middle, so it does not build up in turns.",
+          "When all five sensors see tape at once, the car switches between full and reduced speed. If only the two outermost are dark, it has found an intersection."
+        ]
+      },
+      {
+        "title": "Battery and charging",
+        "paragraphs": [
+          "The car has a simulated battery that drains while it drives, with warnings below 10 and 5 per cent. A state machine handles driving, normal charging, emergency charging and cancelling. Emergency charging is five times as fast and costs three times as much. We made the choices with an infrared remote."
         ]
       }
     ],
-    "captions": {}
-  }
+    "captions": {},
+    "facts": [
+      [
+        "Platform",
+        "Pololu Zumo 32U4"
+      ],
+      [
+        "Language",
+        "C++ with PlatformIO"
+      ],
+      [
+        "Control",
+        "PID on five line sensors"
+      ],
+      [
+        "Group",
+        "Three students"
+      ]
+    ]
+  },
+  "types": [
+    "kode"
+  ],
+  "facts": [
+    [
+      "Plattform",
+      "Pololu Zumo 32U4"
+    ],
+    [
+      "Språk",
+      "C++ med PlatformIO"
+    ],
+    [
+      "Regulering",
+      "PID på fem linjesensorer"
+    ],
+    [
+      "Gruppe",
+      "Tre studenter"
+    ]
+  ]
 }

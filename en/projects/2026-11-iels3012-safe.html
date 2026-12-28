@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2026-11-iels3012-safe.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-11-iels3012-safe.html">
@@ -50,18 +50,28 @@
   <figure class="fig fig-hero"><a class="tile" href="../../reports/2026-11-iels3012-safe/img/kort.webp" data-caption="The safe on the DE10-Lite with the code 4321. The red LED shows that it is open." style="--bg:#ffffff;--fit:contain;--src:url(../../reports/2026-11-iels3012-safe/img/kort.webp)"><img src="../../reports/2026-11-iels3012-safe/img/kort.webp" alt="The safe on the DE10-Lite with the code 4321. The red LED shows that it is open." width="685" height="528"></a><figcaption>The safe on the DE10-Lite with the code 4321. The red LED shows that it is open.</figcaption></figure>
 
   <section class="project-section">
-    <h2>The solution</h2>
-    <p>The button is synchronised and turned into one pulse per press. A register holds the digits and whether the safe is open, and a decoder drives the displays. The design uses 69 logic elements and 20 registers.</p>
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Code</dt><dd>4 digits, set in VHDL</dd></div><div><dt>Board</dt><dd>DE10-Lite, MAX 10</dd></div><div><dt>Resources</dt><dd>69 logic elements, 20 registers</dd></div><div><dt>Status</dt><dd>Run on the board</dd></div></dl>
+  </section>
+
+  <section class="project-section">
+    <h2>How to use it</h2>
+    <p>Two switches select a digit, and a button increases it by one. A third switch locks the safe. It opens again only if the number on the display equals the code. A separate switch shows the code, since this is an exercise and not a real safe.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Three blocks</h2>
+    <ul><li>The button goes through two flip-flops to become synchronous, and a third finds the moment it is pressed. Otherwise one press would count millions of times.</li><li>A register holds the four digits and whether the safe is open or locked</li><li>A multiplexer chooses what to show, and a decoder lights the right segments</li></ul><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3012-safe/img/blokk.webp" data-caption="Block diagram of the safe." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3012-safe/img/blokk.webp" alt="Block diagram of the safe." width="1185" height="647" loading="lazy"></a><figcaption>Block diagram of the safe.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
     <h2>Test</h2>
-    <p>The test bench set the code, tried a wrong code and unlocked without error messages. The safe was also run on the board. The button has no debouncing, so that is the first thing I would add.</p>
+    <p>The test bench counts one digit around from 0 to 9 and back, locks the safe, tries to open it with the wrong code and sets the right code digit by digit. Everything ran without errors.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3012-safe/img/simulering.webp" data-caption="The full run of the test bench." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3012-safe/img/simulering.webp" alt="The full run of the test bench." width="1500" height="982" loading="lazy"></a><figcaption>The full run of the test bench.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
-    <h2>Figures</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3012-safe/img/blokk.webp" data-caption="Block diagram of the safe." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3012-safe/img/blokk.webp" alt="Block diagram of the safe." width="1185" height="647" loading="lazy"></a><figcaption>Block diagram of the safe.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-11-iels3012-safe/img/simulering.webp" data-caption="The full run of the test bench." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-11-iels3012-safe/img/simulering.webp" alt="The full run of the test bench." width="1500" height="982" loading="lazy"></a><figcaption>The full run of the test bench.</figcaption></figure></div>
+    <h2>Weaknesses</h2>
+    <p>The button has no debouncing, so one press can sometimes count several times. A small filter of a few milliseconds solves that.</p>
   </section>
 
   <section class="project-section">
@@ -70,6 +80,11 @@
     <object class="pdf-view" data="../../reports/2026-11-iels3012-safe/main.pdf#view=FitH" type="application/pdf" aria-label="Report as PDF">
       <p class="muted">Your browser cannot display PDFs directly. <a href="../../reports/2026-11-iels3012-safe/main.pdf">Download the report here</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2026-11-iels3012-uart-fpga.html"><strong>IELS3012 UART on an FPGA</strong><span>UART in VHDL on a MAX 10 FPGA, with 11 baud rates up to 1 Mbit/s. Tested against an ESP32 without errors. Group project of two.</span></a><a href="2026-11-iels3011-avstandssensorer.html"><strong>IELS3011 Infrared versus ultrasound</strong><span>Comparison of two distance sensors for Colorophone, an aid that turns colours into sound for visually impaired people.</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

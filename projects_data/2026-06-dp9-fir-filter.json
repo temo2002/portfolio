@@ -15,6 +15,12 @@
   "projectPage": "projects/2026-06-dp9-fir-filter",
   "generated": true,
   "label": "DP9 FIR-filter",
+  "types": [
+    "kode",
+    "signal"
+  ],
+  "series": "dp",
+  "thumb": "reports/2026-06-dp9-fir-filter/img/oppkobling.webp",
   "en": {
     "title": "DP9 FIR filter",
     "label": "DP9 FIR filter",

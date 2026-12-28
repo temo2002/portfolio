@@ -15,6 +15,11 @@
   "projectPage": "projects/2026-09-iels3012-alu",
   "generated": true,
   "label": "VHDL ALU",
+  "types": [
+    "fpga"
+  ],
+  "series": "vhdl",
+  "thumb": "reports/2026-09-iels3012-alu/img/kort.webp",
   "en": {
     "title": "IELS3012 ALU in VHDL",
     "label": "VHDL ALU",

@@ -15,6 +15,12 @@
   "projectPage": "projects/2025-11-dp8-aliasfilter",
   "generated": true,
   "label": "DP8 Aliasfilter",
+  "types": [
+    "krets",
+    "signal"
+  ],
+  "series": "dp",
+  "thumb": "reports/2025-11-dp8-aliasfilter/img/amplituderespons.webp",
   "en": {
     "title": "DP8 Anti-aliasing filter",
     "label": "DP8 Anti-aliasing",

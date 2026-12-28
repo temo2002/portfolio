@@ -6,11 +6,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IELS1001 Selvkjørende Zumo i smart by · Temmam Nabil Altaie</title>
-<meta name="description" content="Zumo-robot som følger en linje med PID-regulering, kjenner igjen kryss og holder styr på et simulert batteri. Gruppeprosjekt på tre.">
+<meta name="description" content="Zumo-robot som følger en linje med PID-regulering, kjenner igjen kryss og holder styr på et simulert batteri med betalt lading. Gruppeprosjekt på tre.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2024-10-iels1001-zumo-smart-city.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2024-10-iels1001-zumo-smart-city.html">
@@ -21,7 +21,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Temmam Nabil Altaie">
 <meta property="og:title" content="IELS1001 Selvkjørende Zumo i smart by · Temmam Nabil Altaie">
-<meta property="og:description" content="Zumo-robot som følger en linje med PID-regulering, kjenner igjen kryss og holder styr på et simulert batteri. Gruppeprosjekt på tre.">
+<meta property="og:description" content="Zumo-robot som følger en linje med PID-regulering, kjenner igjen kryss og holder styr på et simulert batteri med betalt lading. Gruppeprosjekt på tre.">
 <meta property="og:url" content="https://temmamaltaie.no/projects/2024-10-iels1001-zumo-smart-city.html">
 <meta property="og:image" content="https://temmamaltaie.no/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,13 +50,34 @@
   
 
   <section class="project-section">
-    <h2>Bilen</h2>
-    <p>Plattformen er en Zumo 32U4, programmert i C++ med PlatformIO.</p><ul><li>Følger linja og svinger i kryss</li><li>Simulert batteri som tappes etter kjøring og må lades</li><li>Leser infrarøde signaler langs banen</li><li>Viser status på skjermen</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Plattform</dt><dd>Pololu Zumo 32U4</dd></div><div><dt>Språk</dt><dd>C++ med PlatformIO</dd></div><div><dt>Regulering</dt><dd>PID på fem linjesensorer</dd></div><div><dt>Gruppe</dt><dd>Tre studenter</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Min del</h2>
-    <p>Jeg jobbet mest med linjefølgingen. En PID-regulator bruker de fem linjesensorene til å styre farten på hvert belte. Integralleddet er begrenset, så det ikke bygger seg opp i svingene. Jeg skrev også funksjonene som oppdager kryss og svinger.</p>
+    <h2>Oppgaven</h2>
+    <p>Bilen skulle kjøre selv i en liten by, holde styr på batteriet sitt og betale for lading. Vi delte koden i egne biblioteker for linjefølging, batteri, skjerm, fjernkontroll og kjøredata, slik at vi kunne jobbe hver for oss i GitHub.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Min del: linjefølging</h2>
+    <p>Sensorene gir en posisjon mellom 0 og 4000, der 2000 betyr at bilen står midt på linja. Avviket går inn i en PID-regulator som justerer farten på hvert belte. Integralleddet begrenses og nullstilles nær midten, så det ikke bygger seg opp i svingene.</p><p>Når alle fem sensorene ser teip samtidig, bytter bilen mellom full og redusert fart. Er bare de to ytterste mørke, har den funnet et kryss.</p><pre class="code"><code>integral += error;
+integral = constrain(integral, -1000, 1000);
+if (abs(error) &lt; 50) integral = 0;
+
+int derivative = error - lastError;
+int adjustment = Kp * error + Ki * integral + Kd * derivative;
+motors.setSpeeds(maxSpeed + adjustment, maxSpeed - adjustment);</code></pre>
+  </section>
+
+  <section class="project-section">
+    <h2>Batteri og lading</h2>
+    <p>Bilen har et simulert batteri som tappes mens den kjører, med varsel under 10 og 5 prosent. En tilstandsmaskin styrer kjøring, vanlig lading, nødlading og avbrudd. Nødlading går fem ganger så fort og koster tre ganger så mye. Vi styrte valgene med en infrarød fjernkontroll.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2025-01-dp1-signalnivaaregulator.html"><strong>DP1 Signalnivåregulator</strong><span>Regulator som forsterker eller demper et 237 Hz-signal, bygget med to inverterende operasjonsforsterkere og et potensiometer.</span></a><a href="2024-09-iels1001-lydstyrt-led-stripe.html"><strong>IELS1001 Lydstyrt LED-stripe</strong><span>RGB-stripe styrt av en Arduino, med mikrofon, fem lysmønstre, to knapper og potensiometer for lysstyrke.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

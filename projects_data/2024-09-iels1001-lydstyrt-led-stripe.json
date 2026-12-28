@@ -14,6 +14,10 @@
   "projectPage": "projects/2024-09-iels1001-lydstyrt-led-stripe",
   "generated": true,
   "label": "IELS1001 LED-stripe",
+  "types": [
+    "krets",
+    "kode"
+  ],
   "en": {
     "title": "IELS1001 Sound-reactive LED strip",
     "label": "IELS1001 LED strip",

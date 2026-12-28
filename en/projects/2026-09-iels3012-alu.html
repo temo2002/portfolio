@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2026-09-iels3012-alu.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-09-iels3012-alu.html">
@@ -50,18 +50,23 @@
   <figure class="fig fig-hero"><a class="tile" href="../../reports/2026-09-iels3012-alu/img/kort.webp" data-caption="The ALU on the DE10-Lite, where the code 1000 copies a to the output." style="--bg:#ffffff;--fit:contain;--src:url(../../reports/2026-09-iels3012-alu/img/kort.webp)"><img src="../../reports/2026-09-iels3012-alu/img/kort.webp" alt="The ALU on the DE10-Lite, where the code 1000 copies a to the output." width="1500" height="1022"></a><figcaption>The ALU on the DE10-Lite, where the code 1000 copies a to the output.</figcaption></figure>
 
   <section class="project-section">
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Operations</dt><dd>15, selected with 4 bits</dd></div><div><dt>Width</dt><dd>4 bits, generic</dd></div><div><dt>Board</dt><dd>DE10-Lite, MAX 10</dd></div><div><dt>Type of logic</dt><dd>Combinational, no clock</dd></div></dl>
+  </section>
+
+  <section class="project-section">
+    <h2>The task</h2>
+    <p>An ALU is the part of a processor that does the calculations. This one takes two four-bit numbers and a code that says what to do with them.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-09-iels3012-alu/img/blokk.webp" data-caption="Block diagram of the ALU." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-09-iels3012-alu/img/blokk.webp" alt="Block diagram of the ALU." width="785" height="420" loading="lazy"></a><figcaption>Block diagram of the ALU.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
     <h2>The solution</h2>
-    <p>The ALU has eight logic and seven arithmetic operations, selected with a 4-bit code. Everything is described with a single with/select statement, so the circuit is purely combinational with no clock. The bit width is generic.</p>
+    <p>Eight of the operations are logic, such as AND and XOR. Seven are arithmetic, such as add and minus one. Everything is written as one with/select statement, so the result is ready as soon as the inputs change. To calculate, the bits must be converted to signed numbers and back again. The last code is unused and gives zero.</p>
   </section>
 
   <section class="project-section">
     <h2>Test</h2>
-    <p>The test bench goes through all the codes, and the results matched. The design was also run on the DE10-Lite with the switches as inputs and the LEDs as result.</p>
-  </section>
-
-  <section class="project-section">
-    <h2>Figures</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-09-iels3012-alu/img/blokk.webp" data-caption="Block diagram of the ALU." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-09-iels3012-alu/img/blokk.webp" alt="Block diagram of the ALU." width="785" height="420" loading="lazy"></a><figcaption>Block diagram of the ALU.</figcaption></figure><figure class="fig wide"><a class="tile" href="../../reports/2026-09-iels3012-alu/img/simulering.webp" data-caption="Simulation where op_code steps through all values." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-09-iels3012-alu/img/simulering.webp" alt="Simulation where op_code steps through all values." width="810" height="130" loading="lazy"></a><figcaption>Simulation where op_code steps through all values.</figcaption></figure></div>
+    <p>The test bench holds a = 7 and b = 11 and steps through all 16 codes. All were correct. On the board I set the numbers with the switches and read the answer on the LEDs. One of the bits had to use the push button KEY0, which is active low, so it behaves the opposite way to the others.</p><div class="gallery"><figure class="fig wide"><a class="tile" href="../../reports/2026-09-iels3012-alu/img/simulering.webp" data-caption="Simulation where op_code steps through all values." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-09-iels3012-alu/img/simulering.webp" alt="Simulation where op_code steps through all values." width="810" height="130" loading="lazy"></a><figcaption>Simulation where op_code steps through all values.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
@@ -70,6 +75,11 @@
     <object class="pdf-view" data="../../reports/2026-09-iels3012-alu/main.pdf#view=FitH" type="application/pdf" aria-label="Report as PDF">
       <p class="muted">Your browser cannot display PDFs directly. <a href="../../reports/2026-09-iels3012-alu/main.pdf">Download the report here</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2026-09-iels3012-teller-lfsr.html"><strong>IELS3012 Counter with LFSR in VHDL</strong><span>10-bit counter that counts in binary or pseudo-randomly with an LFSR. Uses 29 logic elements on a MAX 10.</span></a><a href="2026-06-dp9-fir-filter.html"><strong>DP9 FIR filter</strong><span>FIR low-pass filter for noise reduction in audio: verified in MATLAB, with spectrum analysis and implementation on a…</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2024-09-iels1001-lydstyrt-led-stripe.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2024-09-iels1001-lydstyrt-led-stripe.html">
@@ -50,13 +50,33 @@
   
 
   <section class="project-section">
-    <h2>What it does</h2>
-    <p>An Arduino drives 33 addressable WS2812B LEDs with the FastLED library.</p><ul><li>The microphone measures the sound level and decides the colour</li><li>One button switches between five patterns, and a long press turns the microphone on or off</li><li>The other button turns the strip on and off</li><li>A potentiometer sets the brightness</li></ul>
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>LEDs</dt><dd>33 x WS2812B</dd></div><div><dt>Control</dt><dd>Arduino, two buttons and a potentiometer</dd></div><div><dt>Modes</dt><dd>5 light patterns</dd></div><div><dt>Libraries</dt><dd>FastLED and OneButton</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>What I learned</h2>
-    <p>The microphone picked up background noise, so I added a noise threshold and calibrated the levels. Each part was tested alone before everything was put together.</p>
+    <h2>The idea</h2>
+    <p>I wanted to make an LED strip that reacts to the sound in the room. I knew little when I started, so I spent the first part learning FastLED from videos and example code. Then I split the task into small parts and tested one at a time.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>How it works</h2>
+    <p>The microphone is read on an analogue input. In the sound mode the strip fills like a column, and the colour goes from green through blue to red as the sound gets louder.</p><ul><li>A short press on button 1 changes the pattern: dots, rainbow, two flag modes and sound column</li><li>A long press turns the microphone on or off, and the strip flashes red or green to confirm</li><li>Button 2 turns the strip on and off</li><li>The potentiometer sets the brightness</li></ul>
+  </section>
+
+  <section class="project-section">
+    <h2>The noise problem</h2>
+    <p>The microphone reacted to background noise. I measured the levels in the Serial Monitor, added a threshold the sound has to pass, and calibrated the three colour levels against a known sound.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>What I would do differently</h2>
+    <p>Commented and cleaned up the code along the way, not at the end. Several times I had to go back to understand my own code.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2024-10-iels1001-zumo-smart-city.html"><strong>IELS1001 Self-driving Zumo in a smart city</strong><span>Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery with paid…</span></a><a href="2018-trompet-ved-altaie.html"><strong>Trompet ved Altaie</strong><span>Own business playing the trumpet at funerals, weddings and church services.</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

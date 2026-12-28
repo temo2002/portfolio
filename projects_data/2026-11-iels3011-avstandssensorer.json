@@ -16,6 +16,11 @@
   "projectPage": "projects/2026-11-iels3011-avstandssensorer",
   "generated": true,
   "label": "IELS3011 Avstandssensor",
+  "types": [
+    "krets",
+    "signal"
+  ],
+  "thumb": "reports/2026-11-iels3011-avstandssensorer/img/oppsett.webp",
   "en": {
     "title": "IELS3011 Infrared versus ultrasound",
     "label": "IELS3011 Distance sensor",

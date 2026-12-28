@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2025-05-dp2-stoyfilter.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-05-dp2-stoyfilter.html">
@@ -50,13 +50,28 @@
   <figure class="fig fig-hero"><a class="tile" href="../reports/2025-05-dp2-stoyfilter/img/oppkobling.webp" data-caption="Fysisk oppkobling med Analog Discovery 2." style="--bg:#413630;--fit:contain;--src:url(../reports/2025-05-dp2-stoyfilter/img/oppkobling.webp)"><img src="../reports/2025-05-dp2-stoyfilter/img/oppkobling.webp" alt="Fysisk oppkobling med Analog Discovery 2." width="1217" height="686"></a><figcaption>Fysisk oppkobling med Analog Discovery 2.</figcaption></figure>
 
   <section class="project-section">
-    <h2>Resultat</h2>
-    <ul><li>Pipetonen ble dempet med 29,9 dB i spektrumanalysen.</li><li>Målt resonansfrekvens 1664 Hz mot beregnet 1680 Hz, et avvik på omtrent 1 prosent.</li><li>Kvalitetsfaktor på rundt 1,1. Designet er verifisert med både LTspice og Analog Discovery 2.</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Demping</dt><dd>29,9 dB ved pipetonen</dd></div><div><dt>Resonans</dt><dd>1664 Hz målt, 1680 Hz beregnet</dd></div><div><dt>Filter</dt><dd>To LC-båndstoppfiltre med buffer</dd></div><div><dt>Q-faktor</dt><dd>1,10</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-05-dp2-stoyfilter/img/ltspice.webp" data-caption="LTspice-simulering av båndstoppfilteret." style="--bg:#bcc4cd;--fit:contain"><img src="../reports/2025-05-dp2-stoyfilter/img/ltspice.webp" alt="LTspice-simulering av båndstoppfilteret." width="601" height="702" loading="lazy"></a><figcaption>LTspice-simulering av båndstoppfilteret.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-05-dp2-stoyfilter/img/spektrum.webp" data-caption="Spektrumanalyse før og etter filtrering." style="--bg:#8d8c89;--fit:contain"><img src="../reports/2025-05-dp2-stoyfilter/img/spektrum.webp" alt="Spektrumanalyse før og etter filtrering." width="1500" height="663" loading="lazy"></a><figcaption>Spektrumanalyse før og etter filtrering.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-05-dp2-stoyfilter/img/bode.webp" data-caption="Målt frekvensrespons med demping rundt 1,66 kHz." style="--bg:#56595a;--fit:contain"><img src="../reports/2025-05-dp2-stoyfilter/img/bode.webp" alt="Målt frekvensrespons med demping rundt 1,66 kHz." width="1500" height="767" loading="lazy"></a><figcaption>Målt frekvensrespons med demping rundt 1,66 kHz.</figcaption></figure></div>
+    <h2>Oppgaven</h2>
+    <p>Et lydsignal var ødelagt av en skarp pipetone. Filteret skulle fjerne tonen og la resten av lyden være i fred. En spektrumanalyse viste at tonen lå på 1,68 kHz.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Løsningen</h2>
+    <p>Et lavpassfilter ville tatt for mye av lyden, så jeg valgte båndstopp. To like LC-filtre står etter hverandre med en operasjonsforsterker imellom, så de ikke belaster hverandre. Med spoler på 100 mH ble kondensatorene regnet ut til 89,7 nF, og kretsen ble først prøvd i LTspice.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-05-dp2-stoyfilter/img/ltspice.webp" data-caption="LTspice-simulering av båndstoppfilteret." style="--bg:#bcc4cd;--fit:contain"><img src="../reports/2025-05-dp2-stoyfilter/img/ltspice.webp" alt="LTspice-simulering av båndstoppfilteret." width="601" height="702" loading="lazy"></a><figcaption>LTspice-simulering av båndstoppfilteret.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Målinger</h2>
+    <p>Tonen falt fra −22,5 til −52,4 dBV. Simuleringen sa −32 dB og målingen ga −29,9 dB. Resonansen traff innenfor 1 prosent, og avviket kan forklares med toleransene på spoler og kondensatorer.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-05-dp2-stoyfilter/img/spektrum.webp" data-caption="Spektrumanalyse før og etter filtrering." style="--bg:#8d8c89;--fit:contain"><img src="../reports/2025-05-dp2-stoyfilter/img/spektrum.webp" alt="Spektrumanalyse før og etter filtrering." width="1500" height="663" loading="lazy"></a><figcaption>Spektrumanalyse før og etter filtrering.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-05-dp2-stoyfilter/img/bode.webp" data-caption="Målt frekvensrespons med demping rundt 1,66 kHz." style="--bg:#56595a;--fit:contain"><img src="../reports/2025-05-dp2-stoyfilter/img/bode.webp" alt="Målt frekvensrespons med demping rundt 1,66 kHz." width="1500" height="767" loading="lazy"></a><figcaption>Målt frekvensrespons med demping rundt 1,66 kHz.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Svakheten</h2>
+    <p>Q-faktoren er lav, så filteret demper et bredt område rundt tonen, fra rundt 1 til 2,5 kHz. Et aktivt filter kunne gjort hakket smalere. Samme pipetone løste jeg digitalt året etter i DP11, med et mye skarpere filter.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +80,11 @@
     <object class="pdf-view" data="../reports/2025-05-dp2-stoyfilter/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2025-05-dp2-stoyfilter/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2025-05-dp4-kunstig-romklang.html"><strong>DP4 Kunstig romklang</strong><span>Digital romklang i sanntid på AVR128DB48: ett differanseledd med ringbuffer, fastpunktaritmetikk og 30 µs samplingstid.</span></a><a href="2025-03-dp3-elektrisk-terning.html"><strong>DP3 Elektrisk terning</strong><span>Digital terning som viser tall fra 1 til 6, realisert som digital logikk i FPGA med IceStudio.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

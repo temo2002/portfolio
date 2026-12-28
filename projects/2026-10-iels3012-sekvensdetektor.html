@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2026-10-iels3012-sekvensdetektor.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-10-iels3012-sekvensdetektor.html">
@@ -50,18 +50,28 @@
   <figure class="fig fig-hero"><a class="tile" href="../reports/2026-10-iels3012-sekvensdetektor/img/tilstander.webp" data-caption="Tilstandsdiagrammet. Pilene viser verdien på inngangen." style="--bg:#ffffff;--fit:contain;--src:url(../reports/2026-10-iels3012-sekvensdetektor/img/tilstander.webp)"><img src="../reports/2026-10-iels3012-sekvensdetektor/img/tilstander.webp" alt="Tilstandsdiagrammet. Pilene viser verdien på inngangen." width="1500" height="678"></a><figcaption>Tilstandsdiagrammet. Pilene viser verdien på inngangen.</figcaption></figure>
 
   <section class="project-section">
-    <h2>To løsninger</h2>
-    <p>Hovedløsningen er en Moore-tilstandsmaskin med fem tilstander. Jeg laget også en versjon med skiftregister, og sammenlignet de to.</p><ul><li>Begge bruker 5 logikkelementer</li><li>Tilstandsmaskinen bruker 3 registre, skiftregisteret 4</li><li>Skiftregisteret er enklere å endre til et annet mønster</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Finner</dt><dd>1011, også med overlapp</dd></div><div><dt>Løsninger</dt><dd>Tilstandsmaskin og skiftregister</dd></div><div><dt>Test</dt><dd>121 treff, 0 feil</dd></div><div><dt>Ressurser</dt><dd>5 logikkelementer hver</dd></div></dl>
+  </section>
+
+  <section class="project-section">
+    <h2>Oppgaven</h2>
+    <p>Bitene kommer én om gangen, og kretsen skal si fra når de fire siste var 1011. Slutten på ett treff kan være starten på det neste, så 1011011 skal gi to treff.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Tilstandsmaskinen</h2>
+    <p>Maskinen husker hvor mye av mønsteret den har sett så langt, med fem tilstander. Det vanskelige er hva som skjer etter et treff: den kan ikke starte på nytt, men må gå til den tilstanden som passer med bitene den allerede har. Koder som ikke er i bruk, sender den tilbake til start.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-10-iels3012-sekvensdetektor/img/rtl.webp" data-caption="Tilstandsmaskinen slik Quartus tolker den." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3012-sekvensdetektor/img/rtl.webp" alt="Tilstandsmaskinen slik Quartus tolker den." width="1040" height="590" loading="lazy"></a><figcaption>Tilstandsmaskinen slik Quartus tolker den.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Alternativet</h2>
+    <p>Den andre løsningen lagrer de fire siste bitene og sammenligner dem med 1011. Overlapp løser seg selv, og det er bare én konstant å endre for et nytt mønster. Den bruker ett register mer. For lange mønstre vokser den raskere enn tilstandsmaskinen, men for fire bit er forskjellen liten.</p>
   </section>
 
   <section class="project-section">
     <h2>Test</h2>
-    <p>Jeg utvidet testbenken med overlappende sekvenser, 2000 pseudotilfeldige bit og reset midt i en sekvens. Begge løsningene ga 121 treff og 0 feil.</p>
-  </section>
-
-  <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-10-iels3012-sekvensdetektor/img/simulering.webp" data-caption="Simulering med to treff. Det andre overlapper med det første." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3012-sekvensdetektor/img/simulering.webp" alt="Simulering med to treff. Det andre overlapper med det første." width="1500" height="663" loading="lazy"></a><figcaption>Simulering med to treff. Det andre overlapper med det første.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-10-iels3012-sekvensdetektor/img/rtl.webp" data-caption="Tilstandsmaskinen slik Quartus tolker den." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3012-sekvensdetektor/img/rtl.webp" alt="Tilstandsmaskinen slik Quartus tolker den." width="1040" height="590" loading="lazy"></a><figcaption>Tilstandsmaskinen slik Quartus tolker den.</figcaption></figure></div>
+    <p>Testbenken fra oppgaven hadde bare 16 bit. Jeg laget en egen med overlappende treff, 2000 pseudotilfeldige bit og reset midt i et mønster. Den sammenligner med en fasit på hver klokkepuls. Begge løsningene klarte alt.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-10-iels3012-sekvensdetektor/img/simulering.webp" data-caption="Simulering med to treff. Det andre overlapper med det første." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3012-sekvensdetektor/img/simulering.webp" alt="Simulering med to treff. Det andre overlapper med det første." width="1500" height="663" loading="lazy"></a><figcaption>Simulering med to treff. Det andre overlapper med det første.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
@@ -70,6 +80,11 @@
     <object class="pdf-view" data="../reports/2026-10-iels3012-sekvensdetektor/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2026-10-iels3012-sekvensdetektor/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2026-11-iels3011-avstandssensorer.html"><strong>IELS3011 Infrarød mot ultralyd</strong><span>Sammenligning av to avstandssensorer for Colorophone, et hjelpemiddel som gjør farger om til lyd for synshemmede.</span></a><a href="2026-10-iels3012-pwm.html"><strong>IELS3012 PWM i VHDL</strong><span>Pulsbreddemodulator med åtte nivåer og 60 ns oppløsning, med egen testbenk som sjekker seg selv.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

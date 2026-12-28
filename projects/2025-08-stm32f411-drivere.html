@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2025-08-stm32f411-drivere.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-08-stm32f411-drivere.html">
@@ -50,13 +50,36 @@
   
 
   <section class="project-section">
-    <h2>Hva det er</h2>
-    <p>Registerdefinisjoner og drivere for GPIO, I2C, SPI, USART og RCC, skrevet direkte mot registrene i databladet. Driverne støtter både polling og avbruddsstyrt drift, og er testet med små eksempelprogrammer på et Nucleo-F411RE-kort.</p><ul><li>GPIO med eksterne avbrudd (EXTI)</li><li>I2C-master mot en Arduino som slave, med polling og avbrudd</li><li>SPI og USART, blant annet med printf over USART2</li><li>Eksempler fra LED-blink til kommunikasjon mellom STM32 og Arduino</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Kort</dt><dd>Nucleo-F411RE</dd></div><div><dt>Drivere</dt><dd>GPIO, I2C, SPI, USART, RCC</dd></div><div><dt>Uten</dt><dd>HAL og CMSIS</dd></div><div><dt>Lært fra</dt><dd>Udemy-kurs i driverutvikling</dd></div></dl>
+  </section>
+
+  <section class="project-section">
+    <h2>Hvorfor</h2>
+    <p>Med ferdige biblioteker kan man få en mikrokontroller til å virke uten å vite hva som skjer under. I dette kurset skrev jeg driverne selv, rett mot registrene i databladet.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Hva driverne gjør</h2>
+    <ul><li>GPIO med eksterne avbrudd</li><li>I2C-master mot en Arduino som slave, med polling og avbrudd</li><li>SPI og USART, blant annet med printf over USART2</li><li>Registerdefinisjoner for hele oppsettet, skrevet som structer som peker på adressene i databladet</li></ul><pre class="code"><code>void GPIO_ToggleOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t PinNumber)
+{
+    pGPIOx-&gt;ODR ^= (1 &lt;&lt; PinNumber);
+}</code></pre>
+  </section>
+
+  <section class="project-section">
+    <h2>Test</h2>
+    <p>Hver driver er prøvd med små programmer på kortet, fra en blinkende lysdiode til kommunikasjon mellom STM32 og Arduino. Koden ligger åpent på GitHub.</p>
   </section>
 
   <section class="project-section">
     <h2>Lenker</h2>
     <p class="project-links"><a class="btn" href="https://github.com/temo2002/stm32f411-bare-metal-drivers" target="_blank" rel="noopener">Kildekode på GitHub ↗</a> <a class="btn" href="https://www.udemy.com/course/mastering-microcontroller-with-peripheral-driver-development/" target="_blank" rel="noopener">Udemy-kurset ↗</a> <a class="btn" href="https://www.udemy.com/certificate/UC-2cad7cf7-a2bf-4710-8e36-2cae67d36ab5/" target="_blank" rel="noopener">Kursbevis ↗</a></p>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2025-09-dp5-digitalt-termometer.html"><strong>DP5 Digitalt termometer</strong><span>Termometer med K-type termoelement, analog forsterker, 10-bits ADC på AVR128DB48 og visning på OLED-skjerm.</span></a><a href="2025-08-iels2002-ekg-malesystem.html"><strong>IELS2002 EKG-målesystem</strong><span>Komplett EKG-målesystem: analog interfacekrets, ADC, ESP32 med pulsberegning og nettbasert sanntidsvisning, fra brødbrett til…</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

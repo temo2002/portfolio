@@ -48,7 +48,6 @@
   "demo_text": "Adjust the resistor and the capacitor and see how the cutoff frequency moves. This is the kind of intuition I try to pass on as a learning assistant.",
   "bode_aria": "Bode plot for an RC filter",
   "sec_timeline": "Timeline",
-  "tl_intro": "Click the dark bars to read more. The light ones have no page of their own.",
   "tl_error": "Could not load the timeline right now. Try reloading the page.",
   "sec_about": "About me",
   "about_photo_alt": "Temmam Altaie hiking in Lofoten",
@@ -104,12 +103,14 @@
   "repo2_name": "stm32f411-bare-metal-drivers",
   "repo2_text": "Register-level drivers for the STM32F411RE and examples from blinking an LED to I2C and SPI towards an Arduino.",
   "sec_alongside": "Alongside my studies",
-  "tl_intro_touch": "Swipe sideways and tap an entry for details.",
   "github_link": "GitHub ↗",
   "hero_facts": "Bachelor in electronic systems design at NTNU in Trondheim, graduating 2027. Looking for a summer job in 2027.",
   "btn_cv": "CV (PDF)",
   "p1_alt": "Inside of the vibration belt with motors and wiring",
   "p2_alt": "The circuit board for the ECG measurement system with ESP32, ADC and battery",
-  "p3_alt": "PCB layout for the second revision of the converter",
-  "trumpet_photo_alt": "Temmam Altaie with a trumpet in front of snowy mountains"
+  "p3_alt": "The assembled buck converter, second revision",
+  "trumpet_photo_alt": "Temmam Altaie with a trumpet in front of snowy mountains",
+  "tl_filter_label": "Filter the timeline",
+  "tl_map_label": "Overview, drag to move the view",
+  "tl_hint": "Press a project for details. Drag the timeline or the overview sideways to see earlier years."
 }

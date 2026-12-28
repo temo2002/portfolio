@@ -15,6 +15,11 @@
   "projectPage": "projects/2026-11-iels3012-safe",
   "generated": true,
   "label": "VHDL safe",
+  "types": [
+    "fpga"
+  ],
+  "series": "vhdl",
+  "thumb": "reports/2026-11-iels3012-safe/img/kort.webp",
   "en": {
     "title": "IELS3012 Safe on an FPGA",
     "label": "VHDL safe",

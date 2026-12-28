@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2026-09-iels3012-teller-lfsr.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-09-iels3012-teller-lfsr.html">
@@ -50,18 +50,28 @@
   
 
   <section class="project-section">
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Modes</dt><dd>Binary and LFSR</dd></div><div><dt>Period</dt><dd>1023 values in LFSR</dd></div><div><dt>Update</dt><dd>Every 0.1 s from 50 MHz</dd></div><div><dt>Resources</dt><dd>29 logic elements, 23 registers</dd></div></dl>
+  </section>
+
+  <section class="project-section">
+    <h2>Two ways to count</h2>
+    <p>One mode counts upwards as usual. The other uses a shift register where two of the bits are fed back with XOR. The numbers then come in an order that looks random but is completely fixed. Such registers are used for test patterns and simple encryption, among other things.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-09-iels3012-teller-lfsr/img/blokk.webp" data-caption="Block diagram of the counter." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-09-iels3012-teller-lfsr/img/blokk.webp" alt="Block diagram of the counter." width="1500" height="502" loading="lazy"></a><figcaption>Block diagram of the counter.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
     <h2>The solution</h2>
-    <p>An internal counter divides the 50 MHz clock so the output updates every 0.1 seconds. The LFSR uses the polynomial x¹⁰ + x⁷ + 1, which gives 1023 values before the sequence repeats.</p>
+    <p>An internal counter measures 0.1 seconds by counting five million clock pulses. Then either the binary counter or the shift register is updated. The polynomial x¹⁰ + x⁷ + 1 gives the longest sequence possible with ten bits.</p><p>The counter itself is a separate module, and a top module connects it to the board. In simulation the limit is set to five pulses, otherwise it would take forever.</p>
   </section>
 
   <section class="project-section">
     <h2>Test</h2>
-    <p>Simulated in Questa and tested on the DE10-Lite. All requirements were met. The design uses 29 logic elements and 23 registers.</p>
+    <p>Both modes were simulated with over a thousand updates each, and the sequence returned to the start as it should. On the board I could see the difference on the LEDs: one counts neatly, the other looks chaotic.</p><div class="gallery"><figure class="fig wide"><a class="tile" href="../../reports/2026-09-iels3012-teller-lfsr/img/simulering.webp" data-caption="The end of the simulation in LFSR mode. The counter freezes when ena goes low." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-09-iels3012-teller-lfsr/img/simulering.webp" alt="The end of the simulation in LFSR mode. The counter freezes when ena goes low." width="820" height="256" loading="lazy"></a><figcaption>The end of the simulation in LFSR mode. The counter freezes when ena goes low.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
-    <h2>Figures</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-09-iels3012-teller-lfsr/img/blokk.webp" data-caption="Block diagram of the counter." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-09-iels3012-teller-lfsr/img/blokk.webp" alt="Block diagram of the counter." width="1500" height="502" loading="lazy"></a><figcaption>Block diagram of the counter.</figcaption></figure><figure class="fig wide"><a class="tile" href="../../reports/2026-09-iels3012-teller-lfsr/img/simulering.webp" data-caption="The end of the simulation in LFSR mode. The counter freezes when ena goes low." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-09-iels3012-teller-lfsr/img/simulering.webp" alt="The end of the simulation in LFSR mode. The counter freezes when ena goes low." width="820" height="256" loading="lazy"></a><figcaption>The end of the simulation in LFSR mode. The counter freezes when ena goes low.</figcaption></figure></div>
+    <h2>Next</h2>
+    <p>The switches should have been synchronised to the clock, as I did with the button in the safe.</p>
   </section>
 
   <section class="project-section">
@@ -70,6 +80,11 @@
     <object class="pdf-view" data="../../reports/2026-09-iels3012-teller-lfsr/main.pdf#view=FitH" type="application/pdf" aria-label="Report as PDF">
       <p class="muted">Your browser cannot display PDFs directly. <a href="../../reports/2026-09-iels3012-teller-lfsr/main.pdf">Download the report here</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2026-10-iels3011-gronn-te.html"><strong>IELS3011 The perfect green tea</strong><span>Measurement system with a thermistor, NI myDAQ and LabVIEW that finds when the tea water has cooled to 80 °C.</span></a><a href="2026-09-iels3012-alu.html"><strong>IELS3012 ALU in VHDL</strong><span>4-bit arithmetic logic unit with 15 operations, simulated and tested on the DE10-Lite FPGA board.</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

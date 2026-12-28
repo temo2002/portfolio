@@ -15,20 +15,47 @@
   "lede": "En krets som finner mønsteret 1011 i en strøm av bit, også når treffene overlapper.",
   "sections": [
     {
-      "title": "To løsninger",
+      "title": "Oppgaven",
       "paragraphs": [
-        "Hovedløsningen er en Moore-tilstandsmaskin med fem tilstander. Jeg laget også en versjon med skiftregister, og sammenlignet de to."
+        "Bitene kommer én om gangen, og kretsen skal si fra når de fire siste var 1011. Slutten på ett treff kan være starten på det neste, så 1011011 skal gi to treff."
+      ]
+    },
+    {
+      "title": "Tilstandsmaskinen",
+      "paragraphs": [
+        "Maskinen husker hvor mye av mønsteret den har sett så langt, med fem tilstander. Det vanskelige er hva som skjer etter et treff: den kan ikke starte på nytt, men må gå til den tilstanden som passer med bitene den allerede har. Koder som ikke er i bruk, sender den tilbake til start."
       ],
-      "bullets": [
-        "Begge bruker 5 logikkelementer",
-        "Tilstandsmaskinen bruker 3 registre, skiftregisteret 4",
-        "Skiftregisteret er enklere å endre til et annet mønster"
+      "figures": [
+        {
+          "file": "img/rtl.webp",
+          "w": 1040,
+          "h": 590,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Tilstandsmaskinen slik Quartus tolker den."
+        }
+      ]
+    },
+    {
+      "title": "Alternativet",
+      "paragraphs": [
+        "Den andre løsningen lagrer de fire siste bitene og sammenligner dem med 1011. Overlapp løser seg selv, og det er bare én konstant å endre for et nytt mønster. Den bruker ett register mer. For lange mønstre vokser den raskere enn tilstandsmaskinen, men for fire bit er forskjellen liten."
       ]
     },
     {
       "title": "Test",
       "paragraphs": [
-        "Jeg utvidet testbenken med overlappende sekvenser, 2000 pseudotilfeldige bit og reset midt i en sekvens. Begge løsningene ga 121 treff og 0 feil."
+        "Testbenken fra oppgaven hadde bare 16 bit. Jeg laget en egen med overlappende treff, 2000 pseudotilfeldige bit og reset midt i et mønster. Den sammenligner med en fasit på hver klokkepuls. Begge løsningene klarte alt."
+      ],
+      "figures": [
+        {
+          "file": "img/simulering.webp",
+          "w": 1500,
+          "h": 663,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Simulering med to treff. Det andre overlapper med det første."
+        }
       ]
     }
   ],
@@ -40,24 +67,7 @@
     "fit": "contain",
     "caption": "Tilstandsdiagrammet. Pilene viser verdien på inngangen."
   },
-  "figures": [
-    {
-      "file": "img/simulering.webp",
-      "w": 1500,
-      "h": 663,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Simulering med to treff. Det andre overlapper med det første."
-    },
-    {
-      "file": "img/rtl.webp",
-      "w": 1040,
-      "h": 590,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Tilstandsmaskinen slik Quartus tolker den."
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "IELS3012 Sequence detector in VHDL",
     "label": "VHDL sequence detector",
@@ -71,20 +81,27 @@
     "lede": "A circuit that finds the pattern 1011 in a stream of bits, even when the hits overlap.",
     "sections": [
       {
-        "title": "Two solutions",
+        "title": "The task",
         "paragraphs": [
-          "The main solution is a Moore state machine with five states. I also made a version with a shift register, and compared the two."
-        ],
-        "bullets": [
-          "Both use 5 logic elements",
-          "The state machine uses 3 registers, the shift register 4",
-          "The shift register is easier to change to another pattern"
+          "The bits arrive one at a time, and the circuit should signal when the last four were 1011. The end of one hit can be the start of the next, so 1011011 should give two hits."
+        ]
+      },
+      {
+        "title": "The state machine",
+        "paragraphs": [
+          "The machine remembers how much of the pattern it has seen so far, with five states. The tricky part is what happens after a hit: it cannot start over, but must go to the state that matches the bits it already has. Unused codes send it back to the start."
+        ]
+      },
+      {
+        "title": "The alternative",
+        "paragraphs": [
+          "The other solution stores the last four bits and compares them with 1011. Overlap takes care of itself, and there is only one constant to change for a new pattern. It uses one more register. For long patterns it grows faster than the state machine, but for four bits the difference is small."
         ]
       },
       {
         "title": "Test",
         "paragraphs": [
-          "I extended the test bench with overlapping sequences, 2000 pseudo-random bits and a reset in the middle of a sequence. Both solutions gave 121 hits and 0 errors."
+          "The test bench from the assignment had only 16 bits. I made my own with overlapping hits, 2000 pseudo-random bits and a reset in the middle of a pattern. It compares with a reference on every clock pulse. Both solutions passed everything."
         ]
       }
     ],
@@ -92,6 +109,46 @@
       "img/tilstander.webp": "The state diagram. The arrows show the input value.",
       "img/simulering.webp": "Simulation with two hits. The second overlaps with the first.",
       "img/rtl.webp": "The state machine as interpreted by Quartus."
-    }
-  }
+    },
+    "facts": [
+      [
+        "Finds",
+        "1011, also when overlapping"
+      ],
+      [
+        "Solutions",
+        "State machine and shift register"
+      ],
+      [
+        "Test",
+        "121 hits, 0 errors"
+      ],
+      [
+        "Resources",
+        "5 logic elements each"
+      ]
+    ]
+  },
+  "types": [
+    "fpga"
+  ],
+  "series": "vhdl",
+  "facts": [
+    [
+      "Finner",
+      "1011, også med overlapp"
+    ],
+    [
+      "Løsninger",
+      "Tilstandsmaskin og skiftregister"
+    ],
+    [
+      "Test",
+      "121 treff, 0 feil"
+    ],
+    [
+      "Ressurser",
+      "5 logikkelementer hver"
+    ]
+  ]
 }

@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2025-09-dp6-reaksjonstrener.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-09-dp6-reaksjonstrener.html">
@@ -50,13 +50,33 @@
   <figure class="fig fig-hero"><a class="tile" href="../reports/2025-09-dp6-reaksjonstrener/img/brodbrett.webp" data-caption="Reaksjonstreneren på brødbrett med knapper og lysdioder." style="--bg:#655958;--fit:contain;--src:url(../reports/2025-09-dp6-reaksjonstrener/img/brodbrett.webp)"><img src="../reports/2025-09-dp6-reaksjonstrener/img/brodbrett.webp" alt="Reaksjonstreneren på brødbrett med knapper og lysdioder." width="1400" height="638"></a><figcaption>Reaksjonstreneren på brødbrett med knapper og lysdioder.</figcaption></figure>
 
   <section class="project-section">
-    <h2>Slik fungerer den</h2>
-    <ul><li>Oppgaver for lysstyring, spilllogikk og skjerm kjører parallelt, og knappene leses via avbrudd.</li><li>Tidsvinduet for å reagere blir kortere og flere lys tennes samtidig jo bedre spilleren er.</li><li>Alle funksjonstester (riktig trykk, feil trykk, timeout og økt vanskelighet) ga forventet resultat.</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Maskinvare</dt><dd>ESP32, fire knapper og lysdioder</dd></div><div><dt>System</dt><dd>FreeRTOS med avbrudd og kø</dd></div><div><dt>Nivåer</dt><dd>Tre vanskelighetsgrader</dd></div><div><dt>Tester</dt><dd>4 av 4 bestått</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-09-dp6-reaksjonstrener/img/tasks.webp" data-caption="Oppgavefordeling i sanntidssystemet." style="--bg:#101010;--fit:contain"><img src="../reports/2025-09-dp6-reaksjonstrener/img/tasks.webp" alt="Oppgavefordeling i sanntidssystemet." width="934" height="385" loading="lazy"></a><figcaption>Oppgavefordeling i sanntidssystemet.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-09-dp6-reaksjonstrener/img/kretsskjema.webp" data-caption="Kretsskjema med lysdioder og knapper." style="--bg:#f7f1ee;--fit:contain"><img src="../reports/2025-09-dp6-reaksjonstrener/img/kretsskjema.webp" alt="Kretsskjema med lysdioder og knapper." width="1053" height="782" loading="lazy"></a><figcaption>Kretsskjema med lysdioder og knapper.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-09-dp6-reaksjonstrener/img/programflyt.webp" data-caption="Programflyt for spillet." style="--bg:#151515;--fit:contain"><img src="../reports/2025-09-dp6-reaksjonstrener/img/programflyt.webp" alt="Programflyt for spillet." width="1500" height="560" loading="lazy"></a><figcaption>Programflyt for spillet.</figcaption></figure></div>
+    <h2>Spillet</h2>
+    <p>Lys tennes tilfeldig, og du må trykke på riktig knapp før tiden går ut. Bommer du eller er for treg, mister du et liv. Etter hvert tennes flere lys samtidig, og tiden blir kortere.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-09-dp6-reaksjonstrener/img/programflyt.webp" data-caption="Programflyt for spillet." style="--bg:#151515;--fit:contain"><img src="../reports/2025-09-dp6-reaksjonstrener/img/programflyt.webp" alt="Programflyt for spillet." width="1500" height="560" loading="lazy"></a><figcaption>Programflyt for spillet.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Hvorfor FreeRTOS</h2>
+    <p>Et trykk må fanges opp med en gang, uansett hva programmet holder på med. Knappene gir derfor avbrudd. Avbruddet gjør minst mulig: det legger bare nummeret på knappen i en kø, og spillogikken henter det derfra.</p><pre class="code"><code>void IRAM_ATTR buttonISR(void *arg) {
+  int id = (int)arg;
+  BaseType_t woken = pdFALSE;
+  xQueueSendFromISR(buttonQueue, &amp;id, &amp;woken);
+  if (woken) portYIELD_FROM_ISR();
+}</code></pre><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-09-dp6-reaksjonstrener/img/tasks.webp" data-caption="Oppgavefordeling i sanntidssystemet." style="--bg:#101010;--fit:contain"><img src="../reports/2025-09-dp6-reaksjonstrener/img/tasks.webp" alt="Oppgavefordeling i sanntidssystemet." width="934" height="385" loading="lazy"></a><figcaption>Oppgavefordeling i sanntidssystemet.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Test</h2>
+    <p>Riktig trykk, feil trykk, for sent trykk og økt vanskelighet ga alle forventet resultat. Poengsummen vises i Serial Monitor.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-09-dp6-reaksjonstrener/img/kretsskjema.webp" data-caption="Kretsskjema med lysdioder og knapper." style="--bg:#f7f1ee;--fit:contain"><img src="../reports/2025-09-dp6-reaksjonstrener/img/kretsskjema.webp" alt="Kretsskjema med lysdioder og knapper." width="1053" height="782" loading="lazy"></a><figcaption>Kretsskjema med lysdioder og knapper.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Videre</h2>
+    <p>En egen skjerm, så spillet kan brukes uten PC.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +85,11 @@
     <object class="pdf-view" data="../reports/2025-09-dp6-reaksjonstrener/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2025-09-dp6-reaksjonstrener/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2025-10-dp7-testbenk-kabelkommunikasjon.html"><strong>DP7 Testbenk for kabelkommunikasjon</strong><span>Testbenk som etterligner en kabel mellom to bygninger, for å se hvordan baudrate og støy påvirker bitfeil i UART.</span></a><a href="2025-09-dp5-digitalt-termometer.html"><strong>DP5 Digitalt termometer</strong><span>Termometer med K-type termoelement, analog forsterker, 10-bits ADC på AVR128DB48 og visning på OLED-skjerm.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

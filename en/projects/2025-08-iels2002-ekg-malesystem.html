@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2025-08-iels2002-ekg-malesystem.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-08-iels2002-ekg-malesystem.html">
@@ -50,6 +50,11 @@
   <figure class="fig fig-hero"><a class="tile" href="../../reports/2025-08-iels2002-ekg-malesystem/img/prototypekort-batteri.webp" data-caption="The prototype board with Li-ion battery, ADC and ESP32." style="--bg:#4a4141;--fit:contain;--src:url(../../reports/2025-08-iels2002-ekg-malesystem/img/prototypekort-batteri.webp)"><img src="../../reports/2025-08-iels2002-ekg-malesystem/img/prototypekort-batteri.webp" alt="The prototype board with Li-ion battery, ADC and ESP32." width="1400" height="1050"></a><figcaption>The prototype board with Li-ion battery, ADC and ESP32.</figcaption></figure>
 
   <section class="project-section">
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Heart rate</dt><dd>1 to 3 beats from a sports watch</dd></div><div><dt>Gain</dt><dd>about 1000 V/V</dd></div><div><dt>CMRR</dt><dd>almost 100 dB</dd></div><div><dt>Sampling</dt><dd>16 bits, 860 per second</dd></div></dl>
+  </section>
+
+  <section class="project-section">
     <h2>What we built</h2>
     <p>A group project of two in Engineering Project II. The system amplifies and filters weak biopotentials and shows the ECG and heart rate live in the browser.</p><p>I did the analog interface circuit, the heart rate calculation on the ESP32 and the browser view. My project partner designed the circuit board.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-08-iels2002-ekg-malesystem/img/kapsling-3d.webp" data-caption="3D model of the ECG unit enclosure, with lid." style="--bg:#b2b2b2;--fit:contain"><img src="../../reports/2025-08-iels2002-ekg-malesystem/img/kapsling-3d.webp" alt="3D model of the ECG unit enclosure, with lid." width="1500" height="564" loading="lazy"></a><figcaption>3D model of the ECG unit enclosure, with lid.</figcaption></figure></div>
   </section>
@@ -67,6 +72,11 @@
   <section class="project-section">
     <h2>What did not work</h2>
     <p>The PCB got an offset problem in stage 2 that drove the next stage into saturation, so it was never used for ECG logging. The report describes the fault openly and proposes a fix for the next revision, while all logging was done on the prototype board.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-08-iels2002-ekg-malesystem/img/pcb.webp" data-caption="Four-layer PCB with ESP32, ADC and battery." style="--bg:#282525;--fit:cover"><img src="../../reports/2025-08-iels2002-ekg-malesystem/img/pcb.webp" alt="Four-layer PCB with ESP32, ADC and battery." width="1200" height="900" loading="lazy"></a><figcaption>Four-layer PCB with ESP32, ADC and battery.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-08-iels2002-ekg-malesystem/img/pcb-layout.webp" data-caption="PCB layout in KiCad, designed by my project partner." style="--bg:#25343b;--fit:contain"><img src="../../reports/2025-08-iels2002-ekg-malesystem/img/pcb-layout.webp" alt="PCB layout in KiCad, designed by my project partner." width="1100" height="1334" loading="lazy"></a><figcaption>PCB layout in KiCad, designed by my project partner.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2025-08-stm32f411-drivere.html"><strong>Bare-metal drivers for the STM32F411RE in C</strong><span>GPIO, I2C, SPI and USART drivers for the STM32F411RE written from scratch in C without HAL, with example programs.</span></a><a href="2025-05-dp4-kunstig-romklang.html"><strong>DP4 Artificial reverb</strong><span>Real-time digital reverb on the AVR128DB48: one difference equation with a ring buffer, fixed-point arithmetic and a 30 µs…</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

@@ -19,15 +19,25 @@
   "lede": "Egenskrevne periferidrivere for mikrokontrolleren STM32F411RE, uten HAL og CMSIS. Prosjektet fulgte Udemy-kurset «Mastering Microcontroller with Embedded Driver Development».",
   "sections": [
     {
-      "title": "Hva det er",
+      "title": "Hvorfor",
       "paragraphs": [
-        "Registerdefinisjoner og drivere for GPIO, I2C, SPI, USART og RCC, skrevet direkte mot registrene i databladet. Driverne støtter både polling og avbruddsstyrt drift, og er testet med små eksempelprogrammer på et Nucleo-F411RE-kort."
-      ],
+        "Med ferdige biblioteker kan man få en mikrokontroller til å virke uten å vite hva som skjer under. I dette kurset skrev jeg driverne selv, rett mot registrene i databladet."
+      ]
+    },
+    {
+      "title": "Hva driverne gjør",
       "bullets": [
-        "GPIO med eksterne avbrudd (EXTI)",
+        "GPIO med eksterne avbrudd",
         "I2C-master mot en Arduino som slave, med polling og avbrudd",
         "SPI og USART, blant annet med printf over USART2",
-        "Eksempler fra LED-blink til kommunikasjon mellom STM32 og Arduino"
+        "Registerdefinisjoner for hele oppsettet, skrevet som structer som peker på adressene i databladet"
+      ],
+      "code": "void GPIO_ToggleOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t PinNumber)\n{\n    pGPIOx->ODR ^= (1 << PinNumber);\n}"
+    },
+    {
+      "title": "Test",
+      "paragraphs": [
+        "Hver driver er prøvd med små programmer på kortet, fra en blinkende lysdiode til kommunikasjon mellom STM32 og Arduino. Koden ligger åpent på GitHub."
       ]
     }
   ],
@@ -60,15 +70,24 @@
     "lede": "Self-written peripheral drivers for the STM32F411RE microcontroller, without HAL and CMSIS. The project followed the Udemy course \"Mastering Microcontroller with Embedded Driver Development\".",
     "sections": [
       {
-        "title": "What it is",
+        "title": "Why",
         "paragraphs": [
-          "Register definitions and drivers for GPIO, I2C, SPI, USART and RCC, written directly against the registers in the datasheet. The drivers support both polling and interrupt driven operation, and are tried out with small example programs on a Nucleo-F411RE board."
-        ],
+          "With ready-made libraries you can get a microcontroller to work without knowing what happens underneath. In this course I wrote the drivers myself, directly against the registers in the datasheet."
+        ]
+      },
+      {
+        "title": "What the drivers do",
         "bullets": [
-          "GPIO with external interrupts (EXTI)",
-          "I2C master talking to an Arduino slave, in polling and interrupt mode",
+          "GPIO with external interrupts",
+          "I2C master talking to an Arduino slave, with polling and interrupts",
           "SPI and USART, including printf over USART2",
-          "Examples from blinking an LED to communication between the STM32 and an Arduino"
+          "Register definitions for the whole setup, written as structs that point to the addresses in the datasheet"
+        ]
+      },
+      {
+        "title": "Test",
+        "paragraphs": [
+          "Each driver was tried with small programs on the board, from a blinking LED to communication between the STM32 and an Arduino. The code is open on GitHub."
         ]
       }
     ],
@@ -76,6 +95,46 @@
       "Source code on GitHub",
       "The Udemy course",
       "Course certificate"
+    ],
+    "facts": [
+      [
+        "Board",
+        "Nucleo-F411RE"
+      ],
+      [
+        "Drivers",
+        "GPIO, I2C, SPI, USART, RCC"
+      ],
+      [
+        "Without",
+        "HAL and CMSIS"
+      ],
+      [
+        "Learned from",
+        "Udemy course in driver development"
+      ]
     ]
-  }
+  },
+  "types": [
+    "kode"
+  ],
+  "facts": [
+    [
+      "Kort",
+      "Nucleo-F411RE"
+    ],
+    [
+      "Drivere",
+      "GPIO, I2C, SPI, USART, RCC"
+    ],
+    [
+      "Uten",
+      "HAL og CMSIS"
+    ],
+    [
+      "Lært fra",
+      "Udemy-kurs i driverutvikling"
+    ]
+  ],
+  "figures": []
 }

@@ -15,6 +15,11 @@
   "projectPage": "projects/2026-10-iels3012-pwm",
   "generated": true,
   "label": "VHDL PWM",
+  "types": [
+    "fpga"
+  ],
+  "series": "vhdl",
+  "thumb": "reports/2026-10-iels3012-pwm/img/duty3.webp",
   "en": {
     "title": "IELS3012 PWM in VHDL",
     "label": "VHDL PWM",

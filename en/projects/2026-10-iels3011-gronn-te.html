@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2026-10-iels3011-gronn-te.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-10-iels3011-gronn-te.html">
@@ -50,18 +50,33 @@
   
 
   <section class="project-section">
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Cooling</dt><dd>201.5 s from 94 to 80 °C</dd></div><div><dt>Sensor</dt><dd>NTC thermistor in a voltage divider</dd></div><div><dt>Uncertainty</dt><dd>about ±4 °C</dd></div><div><dt>Group</dt><dd>Two students</dd></div></dl>
+  </section>
+
+  <section class="project-section">
     <h2>The system</h2>
-    <p>An NTC thermistor in a voltage divider is read by an NI myDAQ. A LabVIEW program converts to temperature and runs a timer that starts at 94 °C and stops at 80 °C.</p>
+    <p>An NTC thermistor in a voltage divider is read by an NI myDAQ. The resistance of the thermistor drops as it gets warm, and the LabVIEW program converts resistance to temperature with the beta formula. A timer starts at 94 °C and stops at 80 °C, which is when the tea bag can go in.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-10-iels3011-gronn-te/img/oppsett.webp" data-caption="The setup with myDAQ, breadboard and the thermistor in the cup." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-10-iels3011-gronn-te/img/oppsett.webp" alt="The setup with myDAQ, breadboard and the thermistor in the cup." width="952" height="1269" loading="lazy"></a><figcaption>The setup with myDAQ, breadboard and the thermistor in the cup.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-10-iels3011-gronn-te/img/krets.webp" data-caption="The connection between the voltage divider and the myDAQ." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-10-iels3011-gronn-te/img/krets.webp" alt="The connection between the voltage divider and the myDAQ." width="1125" height="904" loading="lazy"></a><figcaption>The connection between the voltage divider and the myDAQ.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-10-iels3011-gronn-te/img/labview.webp" data-caption="The LabVIEW program when the timer stopped." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-10-iels3011-gronn-te/img/labview.webp" alt="The LabVIEW program when the timer stopped." width="1290" height="892" loading="lazy"></a><figcaption>The LabVIEW program when the timer stopped.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
-    <h2>The result</h2>
-    <p>With insulated legs on the thermistor the cooling took 201.5 seconds. Without insulation the signal was so noisy that the timer could stop up to 15 seconds early.</p><p>The thermistor tolerances give an uncertainty of around ±4 °C, and we only did one run per setup. The next step would be to calibrate against a reference thermometer.</p>
+    <h2>The start limit</h2>
+    <p>We had planned to start at 100 °C. But the water lost several degrees just from being poured into the cup, so that limit was never reached. It was therefore moved to 94 °C.</p>
   </section>
 
   <section class="project-section">
-    <h2>Figures</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-10-iels3011-gronn-te/img/oppsett.webp" data-caption="The setup with myDAQ, breadboard and the thermistor in the cup." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-10-iels3011-gronn-te/img/oppsett.webp" alt="The setup with myDAQ, breadboard and the thermistor in the cup." width="952" height="1269" loading="lazy"></a><figcaption>The setup with myDAQ, breadboard and the thermistor in the cup.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-10-iels3011-gronn-te/img/labview.webp" data-caption="The LabVIEW program when the timer stopped." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-10-iels3011-gronn-te/img/labview.webp" alt="The LabVIEW program when the timer stopped." width="1290" height="892" loading="lazy"></a><figcaption>The LabVIEW program when the timer stopped.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-10-iels3011-gronn-te/img/isolert.webp" data-caption="Measured temperature with the insulated thermistor." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-10-iels3011-gronn-te/img/isolert.webp" alt="Measured temperature with the insulated thermistor." width="1500" height="938" loading="lazy"></a><figcaption>Measured temperature with the insulated thermistor.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-10-iels3011-gronn-te/img/uisolert.webp" data-caption="Without insulation the signal is clearly noisier." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-10-iels3011-gronn-te/img/uisolert.webp" alt="Without insulation the signal is clearly noisier." width="1500" height="938" loading="lazy"></a><figcaption>Without insulation the signal is clearly noisier.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-10-iels3011-gronn-te/img/krets.webp" data-caption="The connection between the voltage divider and the myDAQ." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-10-iels3011-gronn-te/img/krets.webp" alt="The connection between the voltage divider and the myDAQ." width="1125" height="904" loading="lazy"></a><figcaption>The connection between the voltage divider and the myDAQ.</figcaption></figure></div>
+    <h2>Water in the measurement</h2>
+    <p>At first the thermistor hung directly in the water with bare legs. The signal was unsteady, probably because current went through the water. It crossed 80 °C after only 188 seconds, but was not stably below until 203. With insulated legs the curve was smooth, and the time was 201.5 seconds.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2026-10-iels3011-gronn-te/img/isolert.webp" data-caption="Measured temperature with the insulated thermistor." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-10-iels3011-gronn-te/img/isolert.webp" alt="Measured temperature with the insulated thermistor." width="1500" height="938" loading="lazy"></a><figcaption>Measured temperature with the insulated thermistor.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2026-10-iels3011-gronn-te/img/uisolert.webp" data-caption="Without insulation the signal is clearly noisier." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2026-10-iels3011-gronn-te/img/uisolert.webp" alt="Without insulation the signal is clearly noisier." width="1500" height="938" loading="lazy"></a><figcaption>Without insulation the signal is clearly noisier.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>How certain is it?</h2>
+    <p>The thermistor tolerances give around ±4 °C. The water only cools 0.07 degrees per second, so an error of one degree moves the time by 14 seconds. We did one run per setup. The next step is to calibrate against a proper thermometer and repeat the measurements.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2026-10-iels3012-pwm.html"><strong>IELS3012 PWM in VHDL</strong><span>Pulse-width modulator with eight levels and 60 ns resolution, with a self-checking test bench.</span></a><a href="2026-09-iels3012-teller-lfsr.html"><strong>IELS3012 Counter with LFSR in VHDL</strong><span>10-bit counter that counts in binary or pseudo-randomly with an LFSR. Uses 29 logic elements on a MAX 10.</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

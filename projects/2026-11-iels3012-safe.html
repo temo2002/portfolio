@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2026-11-iels3012-safe.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-11-iels3012-safe.html">
@@ -50,18 +50,28 @@
   <figure class="fig fig-hero"><a class="tile" href="../reports/2026-11-iels3012-safe/img/kort.webp" data-caption="Safen på DE10-Lite med koden 4321. Den røde lysdioden viser at den er åpen." style="--bg:#ffffff;--fit:contain;--src:url(../reports/2026-11-iels3012-safe/img/kort.webp)"><img src="../reports/2026-11-iels3012-safe/img/kort.webp" alt="Safen på DE10-Lite med koden 4321. Den røde lysdioden viser at den er åpen." width="685" height="528"></a><figcaption>Safen på DE10-Lite med koden 4321. Den røde lysdioden viser at den er åpen.</figcaption></figure>
 
   <section class="project-section">
-    <h2>Løsningen</h2>
-    <p>Knappen synkroniseres og gjøres om til én puls per trykk. Et register holder sifrene og om safen er åpen, og en dekoder styrer displayene. Designet bruker 69 logikkelementer og 20 registre.</p>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Kode</dt><dd>4 siffer, satt i VHDL</dd></div><div><dt>Kort</dt><dd>DE10-Lite, MAX 10</dd></div><div><dt>Ressurser</dt><dd>69 logikkelementer, 20 registre</dd></div><div><dt>Status</dt><dd>Kjørt på kortet</dd></div></dl>
+  </section>
+
+  <section class="project-section">
+    <h2>Slik brukes den</h2>
+    <p>To brytere velger siffer, og en knapp øker det med én. En tredje bryter låser safen. Den åpnes igjen bare hvis tallet på displayet er lik koden. En egen bryter viser koden, siden dette er en øving og ikke en ekte safe.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Tre blokker</h2>
+    <ul><li>Knappen går gjennom to flipflopper for å bli synkron, og en tredje finner øyeblikket den trykkes. Ellers ville ett trykk telt millioner av ganger.</li><li>Et register holder de fire sifrene og om safen er åpen eller låst</li><li>En multiplekser velger hva som vises, og en dekoder tenner riktige segmenter</li></ul><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-11-iels3012-safe/img/blokk.webp" data-caption="Blokkdiagram for safen." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3012-safe/img/blokk.webp" alt="Blokkdiagram for safen." width="1185" height="647" loading="lazy"></a><figcaption>Blokkdiagram for safen.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
     <h2>Test</h2>
-    <p>Testbenken stilte inn koden, prøvde feil kode og låste opp uten feilmeldinger. Safen ble også kjørt på kortet. Knappen har ikke debouncing, så det er det første jeg ville lagt til.</p>
+    <p>Testbenken teller et siffer rundt fra 0 til 9 og tilbake, låser safen, prøver å åpne med feil kode og stiller inn riktig kode siffer for siffer. Alt gikk uten feil.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-11-iels3012-safe/img/simulering.webp" data-caption="Hele forløpet i testbenken." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3012-safe/img/simulering.webp" alt="Hele forløpet i testbenken." width="1500" height="982" loading="lazy"></a><figcaption>Hele forløpet i testbenken.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-11-iels3012-safe/img/blokk.webp" data-caption="Blokkdiagram for safen." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3012-safe/img/blokk.webp" alt="Blokkdiagram for safen." width="1185" height="647" loading="lazy"></a><figcaption>Blokkdiagram for safen.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-11-iels3012-safe/img/simulering.webp" data-caption="Hele forløpet i testbenken." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-11-iels3012-safe/img/simulering.webp" alt="Hele forløpet i testbenken." width="1500" height="982" loading="lazy"></a><figcaption>Hele forløpet i testbenken.</figcaption></figure></div>
+    <h2>Svakheter</h2>
+    <p>Knappen har ikke debouncing, så ett trykk kan av og til telle flere ganger. Et lite filter på noen millisekunder løser det.</p>
   </section>
 
   <section class="project-section">
@@ -70,6 +80,11 @@
     <object class="pdf-view" data="../reports/2026-11-iels3012-safe/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2026-11-iels3012-safe/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2026-11-iels3012-uart-fpga.html"><strong>IELS3012 UART på FPGA</strong><span>UART i VHDL på en MAX 10 FPGA, med 11 baudrater opp til 1 Mbit/s. Testet mot en ESP32 uten feil. Gruppeprosjekt på to.</span></a><a href="2026-11-iels3011-avstandssensorer.html"><strong>IELS3011 Infrarød mot ultralyd</strong><span>Sammenligning av to avstandssensorer for Colorophone, et hjelpemiddel som gjør farger om til lyd for synshemmede.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

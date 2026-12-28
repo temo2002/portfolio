@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2025-09-dp5-digitalt-termometer.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-09-dp5-digitalt-termometer.html">
@@ -50,13 +50,28 @@
   
 
   <section class="project-section">
-    <h2>Resultat</h2>
-    <ul><li>Forsterkning på omtrent 1027, RC-lavpassfilter på 1,61 Hz og midling over 100 prøver.</li><li>Avvik fra forventet temperatur på 0,10, 0,61 og 0,09 °C i tre testpunkter, altså under 1 °C i området 0 til 40 °C.</li><li>Begrensning: ADC-en brukes single-ended, så systemet kan ikke måle lavere enn referansetemperaturen.</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Avvik</dt><dd>0,09 til 0,61 °C</dd></div><div><dt>Forsterkning</dt><dd>1027 ganger</dd></div><div><dt>Filter</dt><dd>1,61 Hz lavpass, snitt av 100 prøver</dd></div><div><dt>Maskinvare</dt><dd>OP07, AVR128DB48, OLED</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-09-dp5-digitalt-termometer/img/brodbrett.webp" data-caption="Termometeret på brødbrett med OLED-skjerm." style="--bg:#3b2f31;--fit:contain"><img src="../reports/2025-09-dp5-digitalt-termometer/img/brodbrett.webp" alt="Termometeret på brødbrett med OLED-skjerm." width="611" height="655" loading="lazy"></a><figcaption>Termometeret på brødbrett med OLED-skjerm.</figcaption></figure><figure class="fig wide"><a class="tile" href="../reports/2025-09-dp5-digitalt-termometer/img/blokkskjema.webp" data-caption="Blokkskjema fra transduser til display." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-09-dp5-digitalt-termometer/img/blokkskjema.webp" alt="Blokkskjema fra transduser til display." width="1500" height="230" loading="lazy"></a><figcaption>Blokkskjema fra transduser til display.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-09-dp5-digitalt-termometer/img/maling.webp" data-caption="Måling i et vannbad." style="--bg:#9d8b7b;--fit:cover"><img src="../reports/2025-09-dp5-digitalt-termometer/img/maling.webp" alt="Måling i et vannbad." width="1500" height="1125" loading="lazy"></a><figcaption>Måling i et vannbad.</figcaption></figure></div>
+    <h2>Utfordringen</h2>
+    <p>Et termoelement gir bare noen få millivolt. Ved 80 °C er signalet 3,3 mV, og det skal leses av en ADC som går til 3,3 V. Nesten hele jobben ligger i å forsterke signalet tusen ganger uten å forsterke støyen like mye.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-09-dp5-digitalt-termometer/img/brodbrett.webp" data-caption="Termometeret på brødbrett med OLED-skjerm." style="--bg:#3b2f31;--fit:contain"><img src="../reports/2025-09-dp5-digitalt-termometer/img/brodbrett.webp" alt="Termometeret på brødbrett med OLED-skjerm." width="611" height="655" loading="lazy"></a><figcaption>Termometeret på brødbrett med OLED-skjerm.</figcaption></figure><figure class="fig wide"><a class="tile" href="../reports/2025-09-dp5-digitalt-termometer/img/blokkskjema.webp" data-caption="Blokkskjema fra transduser til display." style="--bg:#ffffff;--fit:contain"><img src="../reports/2025-09-dp5-digitalt-termometer/img/blokkskjema.webp" alt="Blokkskjema fra transduser til display." width="1500" height="230" loading="lazy"></a><figcaption>Blokkskjema fra transduser til display.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Løsningen</h2>
+    <ul><li>OP07 med 1 MΩ og 1 kΩ gir forsterkningen</li><li>RC-filter på 1,61 Hz tar bort støy, siden temperatur endrer seg sakte</li><li>Mikrokontrolleren tar snittet av 100 prøver og trekker fra målte offsetfeil</li><li>Spenningen regnes om med standardkurven for type K og vises på en OLED-skjerm over I2C</li></ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Test</h2>
+    <p>Jeg testet i isvann, romluft og lunkent vann. Avvikene var 0,10, 0,61 og 0,09 °C.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-09-dp5-digitalt-termometer/img/maling.webp" data-caption="Måling i et vannbad." style="--bg:#9d8b7b;--fit:cover"><img src="../reports/2025-09-dp5-digitalt-termometer/img/maling.webp" alt="Måling i et vannbad." width="1500" height="1125" loading="lazy"></a><figcaption>Måling i et vannbad.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Begrensninger</h2>
+    <p>Jeg hadde ikke et kalibrert termometer å sammenligne med, så fasiten er anslått. Referansepunktet lå i isvann og ble satt til 8 °C, og termometeret kan ikke måle kaldere enn det.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +80,11 @@
     <object class="pdf-view" data="../reports/2025-09-dp5-digitalt-termometer/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2025-09-dp5-digitalt-termometer/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2025-09-dp6-reaksjonstrener.html"><strong>DP6 Reaksjonstrener</strong><span>Reaksjonsspill med knapper og lysdioder, bygget som sanntidssystem med FreeRTOS og stigende vanskelighetsgrad.</span></a><a href="2025-08-stm32f411-drivere.html"><strong>Drivere for STM32F411RE i bar C</strong><span>Drivere for GPIO, I2C, SPI og USART til STM32F411RE, skrevet fra bunnen av i C uten HAL, med eksempelprogrammer.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

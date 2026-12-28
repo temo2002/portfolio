@@ -15,6 +15,11 @@
   "projectPage": "projects/2026-12-iels3011-fargesensor",
   "generated": true,
   "label": "IELS3011 Fargesensor",
+  "types": [
+    "krets",
+    "signal"
+  ],
+  "thumb": "reports/2026-12-iels3011-fargesensor/img/tilstander.webp",
   "en": {
     "title": "IELS3011 Colour sensor",
     "label": "IELS3011 Colour sensor",

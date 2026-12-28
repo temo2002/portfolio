@@ -11,11 +11,55 @@
   "isProject": true,
   "sections": [
     {
-      "title": "Resultat",
-      "bullets": [
-        "Pipetonen ble dempet med 29,9 dB i spektrumanalysen.",
-        "Målt resonansfrekvens 1664 Hz mot beregnet 1680 Hz, et avvik på omtrent 1 prosent.",
-        "Kvalitetsfaktor på rundt 1,1. Designet er verifisert med både LTspice og Analog Discovery 2."
+      "title": "Oppgaven",
+      "paragraphs": [
+        "Et lydsignal var ødelagt av en skarp pipetone. Filteret skulle fjerne tonen og la resten av lyden være i fred. En spektrumanalyse viste at tonen lå på 1,68 kHz."
+      ]
+    },
+    {
+      "title": "Løsningen",
+      "paragraphs": [
+        "Et lavpassfilter ville tatt for mye av lyden, så jeg valgte båndstopp. To like LC-filtre står etter hverandre med en operasjonsforsterker imellom, så de ikke belaster hverandre. Med spoler på 100 mH ble kondensatorene regnet ut til 89,7 nF, og kretsen ble først prøvd i LTspice."
+      ],
+      "figures": [
+        {
+          "file": "img/ltspice.webp",
+          "w": 601,
+          "h": 702,
+          "caption": "LTspice-simulering av båndstoppfilteret.",
+          "bg": "#bcc4cd",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "title": "Målinger",
+      "paragraphs": [
+        "Tonen falt fra −22,5 til −52,4 dBV. Simuleringen sa −32 dB og målingen ga −29,9 dB. Resonansen traff innenfor 1 prosent, og avviket kan forklares med toleransene på spoler og kondensatorer."
+      ],
+      "figures": [
+        {
+          "file": "img/spektrum.webp",
+          "w": 1500,
+          "h": 663,
+          "caption": "Spektrumanalyse før og etter filtrering.",
+          "bg": "#8d8c89",
+          "fit": "contain"
+        },
+        {
+          "file": "img/bode.webp",
+          "w": 1500,
+          "h": 767,
+          "caption": "Målt frekvensrespons med demping rundt 1,66 kHz.",
+          "bg": "#56595a",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "title": "Svakheten",
+      "paragraphs": [
+        "Q-faktoren er lav, så filteret demper et bredt område rundt tonen, fra rundt 1 til 2,5 kHz. Et aktivt filter kunne gjort hakket smalere. Samme pipetone løste jeg digitalt året etter i DP11, med et mye skarpere filter."
       ]
     }
   ],
@@ -27,32 +71,7 @@
     "bg": "#413630",
     "fit": "cover"
   },
-  "figures": [
-    {
-      "file": "img/ltspice.webp",
-      "w": 601,
-      "h": 702,
-      "caption": "LTspice-simulering av båndstoppfilteret.",
-      "bg": "#bcc4cd",
-      "fit": "contain"
-    },
-    {
-      "file": "img/spektrum.webp",
-      "w": 1500,
-      "h": 663,
-      "caption": "Spektrumanalyse før og etter filtrering.",
-      "bg": "#8d8c89",
-      "fit": "contain"
-    },
-    {
-      "file": "img/bode.webp",
-      "w": 1500,
-      "h": 767,
-      "caption": "Målt frekvensrespons med demping rundt 1,66 kHz.",
-      "bg": "#56595a",
-      "fit": "contain"
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "DP2 Noise filter",
     "shortDescription": "Two cascaded LC band-stop filters with a buffer remove a 1.68 kHz beep from an audio signal.",
@@ -63,11 +82,27 @@
     ],
     "sections": [
       {
-        "title": "Result",
-        "bullets": [
-          "The beep was attenuated by 29.9 dB in the spectrum analysis.",
-          "Measured resonance frequency 1664 Hz versus calculated 1680 Hz, a deviation of about 1 percent.",
-          "Quality factor of about 1.1. The design was verified with both LTspice and Analog Discovery 2."
+        "title": "The task",
+        "paragraphs": [
+          "An audio signal was ruined by a sharp tone. The filter was to remove the tone and leave the rest of the sound alone. A spectrum analysis showed that the tone was at 1.68 kHz."
+        ]
+      },
+      {
+        "title": "The solution",
+        "paragraphs": [
+          "A low-pass filter would have removed too much of the sound, so I chose a band-stop. Two equal LC filters follow each other with an op amp in between so they do not load each other. With 100 mH inductors the capacitors came out at 89.7 nF, and the circuit was first tried in LTspice."
+        ]
+      },
+      {
+        "title": "Measurements",
+        "paragraphs": [
+          "The tone dropped from −22.5 to −52.4 dBV. The simulation said −32 dB and the measurement gave −29.9 dB. The resonance was within 1 per cent, which can be explained by the tolerances of the inductors and capacitors."
+        ]
+      },
+      {
+        "title": "The weakness",
+        "paragraphs": [
+          "The Q factor is low, so the filter attenuates a wide band around the tone, from around 1 to 2.5 kHz. An active filter could have made the notch narrower. I solved the same tone digitally the year after in DP11, with a much sharper filter."
         ]
       }
     ],
@@ -77,7 +112,48 @@
       "img/spektrum.webp": "Spectrum analysis before and after filtering.",
       "img/bode.webp": "Measured frequency response with attenuation around 1.66 kHz."
     },
-    "label": "DP2 Noise filter"
+    "label": "DP2 Noise filter",
+    "facts": [
+      [
+        "Attenuation",
+        "29.9 dB at the tone"
+      ],
+      [
+        "Resonance",
+        "1664 Hz measured, 1680 Hz calculated"
+      ],
+      [
+        "Filter",
+        "Two LC band-stop filters with buffer"
+      ],
+      [
+        "Q factor",
+        "1.10"
+      ]
+    ]
   },
-  "label": "DP2 Støyfilter"
+  "label": "DP2 Støyfilter",
+  "types": [
+    "krets",
+    "signal"
+  ],
+  "series": "dp",
+  "facts": [
+    [
+      "Demping",
+      "29,9 dB ved pipetonen"
+    ],
+    [
+      "Resonans",
+      "1664 Hz målt, 1680 Hz beregnet"
+    ],
+    [
+      "Filter",
+      "To LC-båndstoppfiltre med buffer"
+    ],
+    [
+      "Q-faktor",
+      "1,10"
+    ]
+  ]
 }

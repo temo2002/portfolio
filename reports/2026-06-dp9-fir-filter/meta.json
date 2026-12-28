@@ -12,11 +12,46 @@
   "isProject": true,
   "sections": [
     {
-      "title": "Innhold",
-      "bullets": [
-        "Teori om LTI-systemer, konvolusjon, frekvensrespons og lineær fase.",
-        "Filteret ble verifisert i MATLAB, både som frekvensrespons og som effektspekter før og etter filtrering.",
-        "Implementert på mikrokontroller, med vurdering av filterorden mot prosesseringstid."
+      "title": "Oppgaven",
+      "paragraphs": [
+        "Et opptak av radiolyd hadde mye støy i de høye frekvensene. Støyen skulle fjernes digitalt, på en billig mikrokontroller."
+      ]
+    },
+    {
+      "title": "Først i MATLAB",
+      "paragraphs": [
+        "Jeg analyserte spekteret og prøvde filteret i MATLAB før jeg skrev noe C. Et FIR-filter er alltid stabilt og forsinker alle frekvenser like mye, så lyden beholder formen sin. Etter filtreringen var energien i de høye frekvensene mye lavere, og resultatet var bedre å høre på."
+      ],
+      "figures": [
+        {
+          "file": "img/frekvensrespons.webp",
+          "w": 903,
+          "h": 587,
+          "caption": "Frekvens- og faserespons for FIR-lavpassfilteret.",
+          "bg": "#f6f6f6",
+          "fit": "contain"
+        },
+        {
+          "file": "img/psd.webp",
+          "w": 887,
+          "h": 589,
+          "caption": "Effektspektraltetthet før og etter filtrering.",
+          "bg": "#f6f6f6",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "title": "Så på mikrokontrolleren",
+      "paragraphs": [
+        "Koeffisientene ble gjort om til fastpunkt, og filteret kjører mellom ADC og DAC med et lyttekort på utgangen.",
+        "Tiden er det vanskelige. Med 44,1 kHz er det 22,7 mikrosekunder mellom hver prøve, og hver koeffisient koster en multiplikasjon. Halvparten så mange koeffisienter ville trolig hørtes nesten likt ut. Filteret er dessuten symmetrisk, så antall multiplikasjoner kan halveres."
+      ]
+    },
+    {
+      "title": "Oppfølgeren",
+      "paragraphs": [
+        "I DP11 løste jeg en lignende oppgave med et IIR-filter som bare trenger fem koeffisienter."
       ]
     }
   ],
@@ -28,24 +63,7 @@
     "bg": "#13343c",
     "fit": "cover"
   },
-  "figures": [
-    {
-      "file": "img/frekvensrespons.webp",
-      "w": 903,
-      "h": 587,
-      "caption": "Frekvens- og faserespons for FIR-lavpassfilteret.",
-      "bg": "#f6f6f6",
-      "fit": "contain"
-    },
-    {
-      "file": "img/psd.webp",
-      "w": 887,
-      "h": 589,
-      "caption": "Effektspektraltetthet før og etter filtrering.",
-      "bg": "#f6f6f6",
-      "fit": "contain"
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "DP9 FIR filter",
     "shortDescription": "FIR low-pass filter for noise reduction in audio: verified in MATLAB, with spectrum analysis and implementation on a microcontroller.",
@@ -57,11 +75,28 @@
     ],
     "sections": [
       {
-        "title": "Contents",
-        "bullets": [
-          "Theory on LTI systems, convolution, frequency response and linear phase.",
-          "The filter was verified in MATLAB, both as frequency response and as power spectrum before and after filtering.",
-          "Implemented on a microcontroller, with an assessment of filter order against processing time."
+        "title": "The task",
+        "paragraphs": [
+          "A recording of radio audio had a lot of noise at high frequencies. The noise was to be removed digitally, on a cheap microcontroller."
+        ]
+      },
+      {
+        "title": "MATLAB first",
+        "paragraphs": [
+          "I analysed the spectrum and tried the filter in MATLAB before writing any C. A FIR filter is always stable and delays all frequencies equally, so the sound keeps its shape. After filtering, the energy at high frequencies was much lower, and the result was easier to listen to."
+        ]
+      },
+      {
+        "title": "Then on the microcontroller",
+        "paragraphs": [
+          "The coefficients were converted to fixed point, and the filter runs between the ADC and the DAC with a listening board on the output.",
+          "Time is the hard part. At 44.1 kHz there are 22.7 microseconds between samples, and every coefficient costs a multiplication. Half as many coefficients would probably sound almost the same. The filter is also symmetric, so the number of multiplications can be halved."
+        ]
+      },
+      {
+        "title": "The sequel",
+        "paragraphs": [
+          "In DP11 I solved a similar task with an IIR filter that needs only five coefficients."
         ]
       }
     ],
@@ -70,7 +105,48 @@
       "img/frekvensrespons.webp": "Magnitude and phase response of the FIR low-pass filter.",
       "img/psd.webp": "Power spectral density before and after filtering."
     },
-    "label": "DP9 FIR filter"
+    "label": "DP9 FIR filter",
+    "facts": [
+      [
+        "Filter",
+        "FIR low-pass, 165 coefficients"
+      ],
+      [
+        "Cut-off",
+        "800 Hz"
+      ],
+      [
+        "Sampling rate",
+        "44.1 kHz"
+      ],
+      [
+        "Hardware",
+        "AVR128DB48"
+      ]
+    ]
   },
-  "label": "DP9 FIR-filter"
+  "label": "DP9 FIR-filter",
+  "types": [
+    "kode",
+    "signal"
+  ],
+  "series": "dp",
+  "facts": [
+    [
+      "Filter",
+      "FIR-lavpass, 165 koeffisienter"
+    ],
+    [
+      "Knekkfrekvens",
+      "800 Hz"
+    ],
+    [
+      "Samplingsfrekvens",
+      "44,1 kHz"
+    ],
+    [
+      "Maskinvare",
+      "AVR128DB48"
+    ]
+  ]
 }

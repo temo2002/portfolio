@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2025-04-iels2001-stemmestyrt-assistent.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-04-iels2001-stemmestyrt-assistent.html">
@@ -50,6 +50,11 @@
   <figure class="fig fig-hero"><a class="tile" href="../reports/2025-04-iels2001-stemmestyrt-assistent/img/systemarkitektur.webp" data-caption="Systemarkitektur: ESP32, Node-RED, Whisper, Home Assistant og smartenheter." style="--bg:#cccccc;--fit:contain;--src:url(../reports/2025-04-iels2001-stemmestyrt-assistent/img/systemarkitektur.webp)"><img src="../reports/2025-04-iels2001-stemmestyrt-assistent/img/systemarkitektur.webp" alt="Systemarkitektur: ESP32, Node-RED, Whisper, Home Assistant og smartenheter." width="968" height="503"></a><figcaption>Systemarkitektur: ESP32, Node-RED, Whisper, Home Assistant og smartenheter.</figcaption></figure>
 
   <section class="project-section">
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Responstid</dt><dd>3,2 til 5,1 s</dd></div><div><dt>Treffrate</dt><dd>90 % i stille rom</dd></div><div><dt>Talegjenkjenning</dt><dd>Whisper, kjørt lokalt</dd></div><div><dt>Skytjenester</dt><dd>Ingen</dd></div></dl>
+  </section>
+
+  <section class="project-section">
     <h2>Hva vi bygde</h2>
     <p>Et gruppeprosjekt på to i Ingeniørprosjekt I. En ESP32 samler lyd fra en digital I2S-mikrofon og sender den over WebSocket til Node-RED. Der lages en WAV-fil som transkriberes lokalt av Whisper (faster-whisper i Docker), og teksten utløser automasjoner i Home Assistant, blant annet å skru en IKEA Trådfri-pære av og på.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2025-04-iels2001-stemmestyrt-assistent/img/dataflyt.webp" data-caption="Dataflyt fra mikrofon til automasjon." style="--bg:#cccccc;--fit:contain"><img src="../reports/2025-04-iels2001-stemmestyrt-assistent/img/dataflyt.webp" alt="Dataflyt fra mikrofon til automasjon." width="883" height="350" loading="lazy"></a><figcaption>Dataflyt fra mikrofon til automasjon.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2025-04-iels2001-stemmestyrt-assistent/img/node-red.webp" data-caption="Node-RED-flyt for signalbehandling og automasjoner." style="--bg:#dddddd;--fit:contain"><img src="../reports/2025-04-iels2001-stemmestyrt-assistent/img/node-red.webp" alt="Node-RED-flyt for signalbehandling og automasjoner." width="1364" height="799" loading="lazy"></a><figcaption>Node-RED-flyt for signalbehandling og automasjoner.</figcaption></figure></div>
   </section>
@@ -62,6 +67,11 @@
   <section class="project-section">
     <h2>Resultater</h2>
     <ul><li>Responstid på 3,2 til 5,1 sekunder, mot et krav på under 5 sekunder i rolige omgivelser.</li><li>Treffrate på 90 prosent i stille rom, og 40 til 70 prosent med bakgrunnsstøy. Vanlige feiltolkninger ble lagt inn som alternative kommandoer.</li><li>Hele systemet kjører lokalt, uten skytjenester.</li></ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2025-03-dp3-elektrisk-terning.html"><strong>DP3 Elektrisk terning</strong><span>Digital terning som viser tall fra 1 til 6, realisert som digital logikk i FPGA med IceStudio.</span></a><a href="2025-01-dp1-signalnivaaregulator.html"><strong>DP1 Signalnivåregulator</strong><span>Regulator som forsterker eller demper et 237 Hz-signal, bygget med to inverterende operasjonsforsterkere og et potensiometer.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

@@ -12,11 +12,54 @@
   "isProject": true,
   "sections": [
     {
+      "title": "Oppgaven",
+      "paragraphs": [
+        "Data sendes som toner i stedet for spenning: 200 Hz er én bitverdi og 300 Hz den andre. Oppgaven var å høre på signalet og finne tilbake til bokstavene."
+      ],
+      "figures": [
+        {
+          "file": "img/blokkskjema.webp",
+          "w": 828,
+          "h": 477,
+          "caption": "Prinsipiell blokkstruktur for FSK-demodulatoren.",
+          "bg": "#fefefe",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
       "title": "Slik fungerer den",
+      "paragraphs": [
+        "Signalet går gjennom to filtre samtidig, ett for hver tone. Det filteret som gir mest energi, bestemmer biten. Avgjørelsen tas midt i bitperioden, der signalet er mest stabilt."
+      ],
       "bullets": [
-        "To FIR-filtre, ett per frekvens, fulgt av energiestimering og beslutning midt i hver bitperiode.",
-        "Sanntidsløsning med samplingsfrekvens på 1 kHz, Q15-koeffisienter og 32-bit akkumulering.",
-        "Algoritmen ble verifisert i MATLAB. Full verifikasjon med fysisk signal fra Analog Discovery 2 er beskrevet som videre arbeid."
+        "Timeravbrudd tusen ganger i sekundet",
+        "Koeffisienter i Q15 og 32-bits summering",
+        "Tre bytes med 0x55 viser hvor meldingen starter"
+      ],
+      "figures": [
+        {
+          "file": "img/energi.webp",
+          "w": 893,
+          "h": 598,
+          "caption": "Energideteksjon for 200 Hz og 300 Hz etter absoluttverdi og glidende middel.",
+          "bg": "#f6f6f6",
+          "fit": "contain"
+        },
+        {
+          "file": "img/bitbeslutning.webp",
+          "w": 892,
+          "h": 570,
+          "caption": "Bitbeslutning tatt midt i hver bitperiode.",
+          "bg": "#f6f6f6",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "title": "Test",
+      "paragraphs": [
+        "Algoritmen ble først prøvd i MATLAB. Deretter sendte jeg signalet fra Analog Discovery 2 inn på mikrokontrolleren og leste UART-utgangen med logikkanalysator. Der sto det AMSTERDAM."
       ]
     }
   ],
@@ -28,32 +71,7 @@
     "bg": "#13343c",
     "fit": "cover"
   },
-  "figures": [
-    {
-      "file": "img/blokkskjema.webp",
-      "w": 828,
-      "h": 477,
-      "caption": "Prinsipiell blokkstruktur for FSK-demodulatoren.",
-      "bg": "#fefefe",
-      "fit": "contain"
-    },
-    {
-      "file": "img/energi.webp",
-      "w": 893,
-      "h": 598,
-      "caption": "Energideteksjon for 200 Hz og 300 Hz etter absoluttverdi og glidende middel.",
-      "bg": "#f6f6f6",
-      "fit": "contain"
-    },
-    {
-      "file": "img/bitbeslutning.webp",
-      "w": 892,
-      "h": 570,
-      "caption": "Bitbeslutning tatt midt i hver bitperiode.",
-      "bg": "#f6f6f6",
-      "fit": "contain"
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "DP10 FSK demodulator",
     "shortDescription": "Digital demodulator for UART over FSK (200 and 300 Hz, 20 bit/s), with two parallel FIR filters and energy comparison on the AVR128DB48.",
@@ -65,11 +83,26 @@
     ],
     "sections": [
       {
+        "title": "The task",
+        "paragraphs": [
+          "Data is sent as tones instead of voltage: 200 Hz is one bit value and 300 Hz the other. The task was to listen to the signal and find the letters again."
+        ]
+      },
+      {
         "title": "How it works",
+        "paragraphs": [
+          "The signal goes through two filters at once, one for each tone. The filter that gives the most energy decides the bit. The decision is made in the middle of the bit period, where the signal is most stable."
+        ],
         "bullets": [
-          "Two FIR filters, one per frequency, followed by energy estimation and a decision in the middle of each bit period.",
-          "Real-time solution with a 1 kHz sampling frequency, Q15 coefficients and 32-bit accumulation.",
-          "The algorithm was verified in MATLAB. Full verification with a physical signal from Analog Discovery 2 is described as further work."
+          "Timer interrupt a thousand times per second",
+          "Q15 coefficients and 32-bit accumulation",
+          "Three bytes of 0x55 show where the message starts"
+        ]
+      },
+      {
+        "title": "Test",
+        "paragraphs": [
+          "The algorithm was first tried in MATLAB. Then I sent the signal from the Analog Discovery 2 into the microcontroller and read the UART output with a logic analyser. It said AMSTERDAM."
         ]
       }
     ],
@@ -79,7 +112,48 @@
       "img/energi.webp": "Energy detection for 200 Hz and 300 Hz after absolute value and moving average.",
       "img/bitbeslutning.webp": "Bit decision made in the middle of each bit period."
     },
-    "label": "DP10 FSK"
+    "label": "DP10 FSK",
+    "facts": [
+      [
+        "Signal",
+        "200 and 300 Hz, 20 bit/s"
+      ],
+      [
+        "Method",
+        "Two FIR filters and energy comparison"
+      ],
+      [
+        "Sampling rate",
+        "1 kHz, 50 samples per bit"
+      ],
+      [
+        "Decoded",
+        "AMSTERDAM"
+      ]
+    ]
   },
-  "label": "DP10 FSK"
+  "label": "DP10 FSK",
+  "types": [
+    "kode",
+    "signal"
+  ],
+  "series": "dp",
+  "facts": [
+    [
+      "Signal",
+      "200 og 300 Hz, 20 bit/s"
+    ],
+    [
+      "Metode",
+      "To FIR-filtre og energisammenligning"
+    ],
+    [
+      "Samplingsfrekvens",
+      "1 kHz, 50 prøver per bit"
+    ],
+    [
+      "Dekodet",
+      "AMSTERDAM"
+    ]
+  ]
 }

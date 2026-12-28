@@ -24,18 +24,64 @@
         "FIFO på 16 byte, og valgfri paritet",
         "Mottatte tegn vises på 7-segment og sendes tilbake som ekko",
         "Bruker 400 av 49 760 logikkelementer"
+      ],
+      "figures": [
+        {
+          "file": "img/toppniva.webp",
+          "w": 1500,
+          "h": 697,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "De tre hovedmodulene og signalene mellom dem."
+        },
+        {
+          "file": "img/mottaker.webp",
+          "w": 1500,
+          "h": 835,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Oppbygningen av mottakeren."
+        }
       ]
     },
     {
       "title": "Feilen vi fant",
       "paragraphs": [
         "Den første mottakeren virket på enkelttegn, men ga 36 feil da vi sendte 100 tegn helt tett. Med logikkanalysator så vi at forsinkelsen vokste litt for hvert tegn. Baudtelleren talte én klokkesyklus for mye per bit. Vi rettet telleren og bygde om mottakeren."
+      ],
+      "figures": [
+        {
+          "file": "img/feil.webp",
+          "w": 1500,
+          "h": 485,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Feilen i den første mottakeren: forsinkelsen vokser, og fra tegn 63 blir ekkoet feil."
+        }
       ]
     },
     {
       "title": "Resultatet",
       "paragraphs": [
         "Mot en ESP32 kom alle 256 byteverdier riktig tilbake på alle 11 baudratene, og 100 av 100 tegn sendt helt tett. I simulering tåler mottakeren at senderen går fra 5 % for sakte til 4 % for fort. Paritet er bare testet i simulering."
+      ],
+      "figures": [
+        {
+          "file": "img/ekko.webp",
+          "w": 1500,
+          "h": 990,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Simulering av ett tegn, fra mottak til ekko."
+        },
+        {
+          "file": "img/toleranse.webp",
+          "w": 1190,
+          "h": 578,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Hvor stort avvik i baudrate mottakeren tåler."
+        }
       ]
     }
   ],
@@ -47,48 +93,7 @@
     "fit": "contain",
     "caption": "DE10-Lite koblet til en ESP32, under test av baudrate."
   },
-  "figures": [
-    {
-      "file": "img/toppniva.webp",
-      "w": 1500,
-      "h": 697,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "De tre hovedmodulene og signalene mellom dem."
-    },
-    {
-      "file": "img/mottaker.webp",
-      "w": 1500,
-      "h": 835,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Oppbygningen av mottakeren."
-    },
-    {
-      "file": "img/feil.webp",
-      "w": 1500,
-      "h": 485,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Feilen i den første mottakeren: forsinkelsen vokser, og fra tegn 63 blir ekkoet feil."
-    },
-    {
-      "file": "img/ekko.webp",
-      "w": 1500,
-      "h": 990,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Simulering av ett tegn, fra mottak til ekko."
-    },
-    {
-      "file": "img/toleranse.webp",
-      "w": 1190,
-      "h": 578,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Hvor stort avvik i baudrate mottakeren tåler."
-    }
-  ],
+  "figures": [],
   "noPdf": true,
   "en": {
     "title": "IELS3012 UART on an FPGA",
@@ -133,6 +138,46 @@
       "img/feil.webp": "The bug in the first receiver: the delay grows, and from character 63 the echo is wrong.",
       "img/ekko.webp": "Simulation of one character, from reception to echo.",
       "img/toleranse.webp": "How much baud rate error the receiver tolerates."
-    }
-  }
+    },
+    "facts": [
+      [
+        "Baud rates",
+        "11, up to 1 Mbit/s"
+      ],
+      [
+        "Errors against ESP32",
+        "0 at all baud rates"
+      ],
+      [
+        "Tolerance",
+        "−5 to +4 % (simulated)"
+      ],
+      [
+        "Resources",
+        "400 logic elements, under 1 %"
+      ]
+    ]
+  },
+  "types": [
+    "fpga",
+    "kode"
+  ],
+  "facts": [
+    [
+      "Baudrater",
+      "11, opp til 1 Mbit/s"
+    ],
+    [
+      "Feil mot ESP32",
+      "0 på alle baudrater"
+    ],
+    [
+      "Toleranse",
+      "−5 til +4 % (simulert)"
+    ],
+    [
+      "Ressurser",
+      "400 logikkelementer, under 1 %"
+    ]
+  ]
 }

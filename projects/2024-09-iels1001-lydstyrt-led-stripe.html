@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2024-09-iels1001-lydstyrt-led-stripe.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2024-09-iels1001-lydstyrt-led-stripe.html">
@@ -50,13 +50,33 @@
   
 
   <section class="project-section">
-    <h2>Hva den gjør</h2>
-    <p>En Arduino styrer 33 adresserbare WS2812B-lysdioder med biblioteket FastLED.</p><ul><li>Mikrofonen måler lydnivået og bestemmer fargen</li><li>Den ene knappen bytter mellom fem mønstre, og et langt trykk slår mikrofonen av eller på</li><li>Den andre knappen slår stripen av og på</li><li>Et potensiometer justerer lysstyrken</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Lysdioder</dt><dd>33 stk. WS2812B</dd></div><div><dt>Styring</dt><dd>Arduino, to knapper og potensiometer</dd></div><div><dt>Moduser</dt><dd>5 lysmønstre</dd></div><div><dt>Bibliotek</dt><dd>FastLED og OneButton</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Hva jeg lærte</h2>
-    <p>Mikrofonen reagerte på bakgrunnsstøy, så jeg la inn en støyterskel og kalibrerte nivåene. Hver del ble testet for seg før alt ble satt sammen.</p>
+    <h2>Ideen</h2>
+    <p>Jeg ville lage en LED-stripe som reagerer på lyden i rommet. Grunnlaget mitt var tynt da jeg startet, så jeg brukte den første tiden på å lære meg FastLED med videoer og eksempelkode. Deretter delte jeg oppgaven i små deler og testet én om gangen.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Slik fungerer den</h2>
+    <p>Mikrofonen leses på en analog inngang. I lydmodusen fylles stripen som en søyle, og fargen glir fra grønn via blå til rød når lyden blir høyere.</p><ul><li>Kort trykk på knapp 1 bytter mønster: prikker, regnbue, to flaggmoduser og lydsøyle</li><li>Langt trykk slår mikrofonen av og på, og stripen blinker rødt eller grønt som bekreftelse</li><li>Knapp 2 slår stripen av og på</li><li>Potensiometeret justerer lysstyrken</li></ul>
+  </section>
+
+  <section class="project-section">
+    <h2>Problemet med støy</h2>
+    <p>Mikrofonen slo ut på bakgrunnsstøy. Jeg målte nivåene i Serial Monitor, la inn en terskel som lyden må over, og kalibrerte de tre fargenivåene mot en kjent lyd.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Hva jeg ville gjort annerledes</h2>
+    <p>Kommentert og ryddet koden underveis, ikke til slutt. Jeg måtte flere ganger gå tilbake for å forstå min egen kode.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2024-10-iels1001-zumo-smart-city.html"><strong>IELS1001 Selvkjørende Zumo i smart by</strong><span>Zumo-robot som følger en linje med PID-regulering, kjenner igjen kryss og holder styr på et simulert batteri med betalt lading.</span></a><a href="2018-trompet-ved-altaie.html"><strong>Trompet ved Altaie</strong><span>Egen virksomhet med trompetopptredener i begravelser, bryllup og gudstjenester.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

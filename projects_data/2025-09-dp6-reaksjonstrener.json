@@ -14,6 +14,11 @@
   "projectPage": "projects/2025-09-dp6-reaksjonstrener",
   "generated": true,
   "label": "DP6 Reaksjon",
+  "types": [
+    "kode"
+  ],
+  "series": "dp",
+  "thumb": "reports/2025-09-dp6-reaksjonstrener/img/brodbrett.webp",
   "en": {
     "title": "DP6 Reaction trainer",
     "label": "DP6 Reaction",

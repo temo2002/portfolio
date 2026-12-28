@@ -184,9 +184,17 @@ def build_entry(folder):
     en = meta.pop("en", None)
     hero = meta.pop("hero", None)
     figures = meta.pop("figures", [])
+    facts = meta.pop("facts", [])
+    # Bildet som vises i boksen på tidslinjen
+    pics = ([hero] if hero else []) + figures + [f for s in sections for f in s.get("figures", [])]
+    if pics and "thumb" not in meta:
+        meta["thumb"] = f"reports/{folder.name}/{pics[0]['file']}"
     # Portrett og nesten kvadratiske bilder fungerer dårlig som bredt toppbilde: legg dem først i galleriet
     if hero and hero.get("w") and hero.get("h") and hero["w"] / hero["h"] < 1.2:
-        figures = [hero] + figures
+        if facts and sections and not figures:  # dypdykk: bildet hører til i første avsnitt
+            sections[0]["figures"] = [hero] + sections[0].get("figures", [])
+        else:
+            figures = [hero] + figures
         hero = None
     entry.update(meta)
     if skip:
@@ -201,6 +209,7 @@ def build_entry(folder):
     if en:  # tittel, beskrivelse og tagger leses av tidslinjen på engelsk
         entry["en"] = {k: en[k] for k in ("title", "label", "shortDescription", "tags") if k in en}
     entry["_figures"] = figures
+    entry["_facts"] = facts
     entry["_macros"] = macros
     return entry, "; ".join(notes) or None
 
@@ -210,13 +219,13 @@ UI = {
     "no": {"html": "nb", "back": "← Tilbake til tidslinjen", "ids": {"work": "arbeid", "timeline": "tidslinje", "about": "om", "contact": "kontakt"},
            "nav": {"work": "Arbeid", "timeline": "Tidslinje", "about": "Om meg", "contact": "Kontakt"},
            "cats": {"work": "jobb", "school": "skole", "hobby": "hobby"}, "version": "versjon", "report": "Rapporten", "open_pdf": "Åpne PDF",
-           "no_pdf": "Nettleseren din viser ikke PDF direkte.", "download": "Last ned rapporten her", "links": "Lenker", "figures": "Figurer",
+           "no_pdf": "Nettleseren din viser ikke PDF direkte.", "download": "Last ned rapporten her", "links": "Lenker", "figures": "Figurer", "facts": "Kort oppsummert", "more": "Andre prosjekter",
            "footer": "servert av GitHub Pages", "pdf_aria": "Rapport som PDF", "alt_label": "EN", "alt_title": "English version",
            "locale": "nb"},
     "en": {"html": "en", "back": "← Back to the timeline", "ids": {"work": "work", "timeline": "timeline", "about": "about", "contact": "contact"},
            "nav": {"work": "Work", "timeline": "Timeline", "about": "About", "contact": "Contact"},
            "cats": {"work": "work", "school": "school", "hobby": "hobby"}, "version": "version", "report": "The report", "open_pdf": "Open PDF",
-           "no_pdf": "Your browser cannot display PDFs directly.", "download": "Download the report here", "links": "Links", "figures": "Figures",
+           "no_pdf": "Your browser cannot display PDFs directly.", "download": "Download the report here", "links": "Links", "figures": "Figures", "facts": "In short", "more": "Other projects",
            "footer": "served by GitHub Pages", "pdf_aria": "Report as PDF", "alt_label": "NO", "alt_title": "Norsk versjon",
            "locale": "en"},
 }
@@ -256,6 +265,7 @@ def localize(e, lang):
         L["tags"] = en.get("tags", e.get("tags", []))
         L["_lede"] = en.get("lede") or (en.get("shortDescription") if en else "") or e["_lede"]
         labels = en.get("links", [])
+        L["_facts"] = en.get("facts", e["_facts"])
         L["_links"] = [dict(l, label=labels[i]) if i < len(labels) else l for i, l in enumerate(e["_links"])]
     return L
 
@@ -284,10 +294,15 @@ def fig_grid(e, figs, esc, up):
 
 def render_sections(e, esc, pdf_rel, up, ui):
     out = []
+    if e["_facts"]:
+        rows = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in e["_facts"])
+        out.append(f'  <section class="project-section">\n    <h2>{ui["facts"]}</h2>\n    <dl class="facts">{rows}</dl>\n  </section>')
     for sec in e["_sections"]:
         body = "".join(f"<p>{esc(p)}</p>" for p in sec.get("paragraphs", []))
         if sec.get("bullets"):
             body += "<ul>" + "".join(f"<li>{esc(b)}</li>" for b in sec["bullets"]) + "</ul>"
+        if sec.get("code"):
+            body += f'<pre class="code"><code>{esc(sec["code"])}</code></pre>'
         body += fig_grid(e, sec.get("figures", []), esc, up)
         out.append(f'  <section class="project-section">\n    <h2>{esc(sec["title"])}</h2>\n    {body}\n  </section>')
     if e["_figures"]:
@@ -306,7 +321,14 @@ def render_sections(e, esc, pdf_rel, up, ui):
     return "\n\n".join(out)
 
 
-def render_page(e0, lang="no"):
+def next_html(near, lang, esc, ui):
+    if not near:
+        return ""
+    items = "".join(f'<a href="{esc(n["id"])}.html"><strong>{esc(n["title"])}</strong><span>{esc(shorten(n["shortDescription"], 130))}</span></a>' for n in (localize(x, lang) for x in near))
+    return f'  <section class="project-section">\n    <h2>{ui["more"]}</h2>\n    <div class="next">{items}</div>\n  </section>'
+
+
+def render_page(e0, lang="no", near=()):
     e = localize(e0, lang)
     ui = UI[lang]
     up = "../" if lang == "no" else "../../"
@@ -364,6 +386,8 @@ def render_page(e0, lang="no"):
 
 {extra_sections}
 
+{next_html(near, lang, esc, ui)}
+
   <a class="back" href="../#{ids["timeline"]}">{ui["back"]}</a>
 </main>
 
@@ -403,7 +427,7 @@ def main():
         print("Ingen reports/-mappe, ingenting å importere.")
         return
     data = ROOT / "projects_data"
-    current, log = set(), []
+    current, log, entries = set(), [], []
     for folder in sorted(p for p in reports.iterdir() if p.is_dir() and not p.name.startswith(("_", "."))):
         entry, note = build_entry(folder)
         if note:
@@ -411,6 +435,14 @@ def main():
         if not entry:
             continue
         current.add(entry["id"])
+        entries.append(entry)
+    projects = [e for e in sorted(entries, key=lambda e: (e["start"], e["id"])) if e.get("isProject")]
+    for entry in entries:
+        near = []
+        if entry in projects:  # ett nyere og ett eldre prosjekt, helst fra samme type
+            i = projects.index(entry)
+            newer, older = projects[i + 1:i + 2], projects[max(0, i - 1):i]
+            near = (newer + older) if newer and older else (projects[i + 1:i + 3] or projects[max(0, i - 2):i][::-1])
         jpath = data / f"{entry['id']}.json"
         public = {k: v for k, v in entry.items() if not k.startswith("_")}
         if jpath.exists() and not is_generated_json(jpath):
@@ -421,7 +453,7 @@ def main():
             hpath = page_path(entry["id"], lang)
             if hpath.exists() and MARK not in hpath.read_text(encoding="utf-8"):
                 log.append(f"{entry['id']} ({lang}): siden er redigert for hånd, ikke overskrevet")
-            elif write_if_changed(hpath, render_page(entry, lang)):
+            elif write_if_changed(hpath, render_page(entry, lang, near)):
                 log.append(f"{entry['id']} ({lang}): oppdaterte {hpath.relative_to(ROOT)}")
 
     # Rydd bort det vi laget selv for rapporter som er fjernet

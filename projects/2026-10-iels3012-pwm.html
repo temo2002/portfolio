@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2026-10-iels3012-pwm.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-10-iels3012-pwm.html">
@@ -50,18 +50,36 @@
   <figure class="fig fig-hero"><a class="tile" href="../reports/2026-10-iels3012-pwm/img/duty3.webp" data-caption="Simulering med duty = 3. Utgangen er høy i 180 av 480 ns." style="--bg:#ffffff;--fit:contain;--src:url(../reports/2026-10-iels3012-pwm/img/duty3.webp)"><img src="../reports/2026-10-iels3012-pwm/img/duty3.webp" alt="Simulering med duty = 3. Utgangen er høy i 180 av 480 ns." width="1410" height="922"></a><figcaption>Simulering med duty = 3. Utgangen er høy i 180 av 480 ns.</figcaption></figure>
 
   <section class="project-section">
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Nivåer</dt><dd>8, fra 0 til 87,5 %</dd></div><div><dt>Frekvens</dt><dd>2,08 MHz</dd></div><div><dt>Oppløsning</dt><dd>60 ns</dd></div><div><dt>Ressurser</dt><dd>9 logikkelementer, 6 registre</dd></div></dl>
+  </section>
+
+  <section class="project-section">
+    <h2>Oppgaven</h2>
+    <p>En digital utgang er enten av eller på. Slår man den fort av og på, og styrer hvor stor del av tiden den er på, ser det ut som noe midt imellom. Slik dimmes lysdioder og styres motorer.</p>
+  </section>
+
+  <section class="project-section">
     <h2>Løsningen</h2>
-    <p>Klokkefrekvens, bitbredde og korteste puls er generiske, og klokkedelingen regnes ut fra dem. PWM-perioden er 480 ns, altså rundt 2,08 MHz. Hele designet går på én klokke og bruker 9 logikkelementer.</p>
+    <p>En klokkedeler gir et tikk hvert 60. nanosekund, og en teller går fra 0 til 7 på tikkene. Utgangen er høy så lenge telleren er under den innstilte verdien. Tikket brukes som aktivering, ikke som en ny klokke, så hele designet går på samme klokke. Utgangen kommer fra et register for å unngå korte feilpulser.</p><pre class="code"><code>if tick = &#x27;1&#x27; then
+    pwm_cnt &lt;= pwm_cnt + 1;
+end if;
+
+if pwm_cnt &lt; unsigned(duty) then
+    pwm_out &lt;= &#x27;1&#x27;;
+else
+    pwm_out &lt;= &#x27;0&#x27;;
+end if;</code></pre>
   </section>
 
   <section class="project-section">
     <h2>Test</h2>
-    <p>Jeg skrev en testbenk som teller hvor lenge utgangen er høy for hver innstilling. Alle åtte ga riktig verdi, og lysstyrken fulgte bryterne på kortet.</p>
+    <p>Jeg skrev testbenken selv. Den går gjennom alle åtte innstillingene, teller hvor mange klokkepulser utgangen er høy, og stopper med feilmelding hvis tallet ikke stemmer. Alle stemte, og på kortet gikk lysdioden fra helt av til sterkest i jevne trinn.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-10-iels3012-pwm/img/sveip.webp" data-caption="Testbenken går gjennom alle åtte innstillingene." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3012-pwm/img/sveip.webp" alt="Testbenken går gjennom alle åtte innstillingene." width="1413" height="553" loading="lazy"></a><figcaption>Testbenken går gjennom alle åtte innstillingene.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-10-iels3012-pwm/img/sveip.webp" data-caption="Testbenken går gjennom alle åtte innstillingene." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-10-iels3012-pwm/img/sveip.webp" alt="Testbenken går gjennom alle åtte innstillingene." width="1413" height="553" loading="lazy"></a><figcaption>Testbenken går gjennom alle åtte innstillingene.</figcaption></figure></div>
+    <h2>Videre</h2>
+    <p>Endres verdien midt i en periode, blir den pulsen feil. Det løses ved å bare lese inn ny verdi når perioden starter.</p>
   </section>
 
   <section class="project-section">
@@ -70,6 +88,11 @@
     <object class="pdf-view" data="../reports/2026-10-iels3012-pwm/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2026-10-iels3012-pwm/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2026-10-iels3012-sekvensdetektor.html"><strong>IELS3012 Sekvensdetektor i VHDL</strong><span>Finner mønsteret 1011 i en bitstrøm. Løst både som tilstandsmaskin og med skiftregister, og testet med over 2000 bit uten feil.</span></a><a href="2026-10-iels3011-gronn-te.html"><strong>IELS3011 Den perfekte grønne te</strong><span>Målesystem med termistor, NI myDAQ og LabVIEW som måler når tevannet har kjølt seg ned til 80 °C. Gruppeprosjekt på to.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

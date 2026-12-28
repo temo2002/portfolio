@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon.png">
 <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=46713bbe">
+<link rel="stylesheet" href="style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/">
@@ -81,7 +81,7 @@
         </div>
       </article>
       <article class="project">
-        <img class="thumb" src="reports/2026-02-iels2031-buck-converter/img/layout-rev2.webp" alt="PCB-layout for andre revisjon av omformeren" width="964" height="771" loading="lazy">
+        <img class="thumb whole" src="reports/2026-02-iels2031-buck-converter/img/kort-rev2.webp" alt="Ferdig loddet buck converter, andre revisjon" width="863" height="684" loading="lazy">
         <div>
           <h3>Buck converter, 5 V til 1 V</h3>
           <p class="status">Gruppeprosjekt på to, 2026</p>
@@ -136,10 +136,12 @@
 
   <section id="tidslinje">
     <h2 class="sec">Tidslinje</h2>
-    <p class="muted tl-intro" id="tlIntro" data-touch="Sveip sideveis, og trykk på et felt for detaljer.">Klikk på de mørke feltene for å lese mer. De lyse har ikke egen side.</p>
-    <div class="tl" id="tl" tabindex="0" role="region" aria-label="Tidslinje"><div class="tl-inner" id="tlInner"></div></div>
+    <div class="tl-filters" id="tlFilters" role="group" aria-label="Filtrer tidslinjen"></div>
+    <p class="muted tl-hint">Trykk på et prosjekt for detaljer. Dra tidslinjen eller oversikten sideveis for å se tidligere år.</p>
+    <div class="tl-over"><div class="tl-range"><strong id="tlRange"></strong><span id="tlCount"></span></div><div class="tl-map" id="tlMap" role="slider" tabindex="0" aria-label="Oversikt, dra for å flytte utsnittet" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div></div>
+    <div class="tl" id="tl"><div class="tl-labels" id="tlLabels" aria-hidden="true"></div><div class="tl-scroll" id="tlScroll" tabindex="0" role="region" aria-label="Tidslinje"><div class="tl-inner" id="tlInner"></div></div></div>
     <p class="muted" id="tlError" hidden>Klarte ikke å laste tidslinjen akkurat nå. Prøv å laste siden på nytt.</p>
-    <div class="tip" id="tip" role="tooltip" hidden></div>
+    <div class="tip" id="tip" role="dialog" tabindex="-1" hidden></div>
   </section>
 
   <section id="om">
@@ -178,6 +180,6 @@
   <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
 </footer>
 
-<script src="script.js?v=63f4481e"></script>
+<script src="script.js?v=d13aa38f"></script>
 </body>
 </html>

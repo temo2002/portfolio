@@ -6,11 +6,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DP7 Test bench for cable communication · Temmam Nabil Altaie</title>
-<meta name="description" content="Test bench that models a cable between two buildings and measures bit error rate and packet loss in UART communication.">
+<meta name="description" content="Test bench that imitates a cable between two buildings, to see how baud rate and noise affect bit errors in UART. Physically built, results are simulated.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=46713bbe">
+<link rel="stylesheet" href="../../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2025-10-dp7-testbenk-kabelkommunikasjon.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2025-10-dp7-testbenk-kabelkommunikasjon.html">
@@ -21,7 +21,7 @@
 <meta property="og:locale:alternate" content="nb_NO">
 <meta property="og:site_name" content="Temmam Nabil Altaie">
 <meta property="og:title" content="DP7 Test bench for cable communication · Temmam Nabil Altaie">
-<meta property="og:description" content="Test bench that models a cable between two buildings and measures bit error rate and packet loss in UART communication.">
+<meta property="og:description" content="Test bench that imitates a cable between two buildings, to see how baud rate and noise affect bit errors in UART. Physically built, results are simulated.">
 <meta property="og:url" content="https://temmamaltaie.no/en/projects/2025-10-dp7-testbenk-kabelkommunikasjon.html">
 <meta property="og:image" content="https://temmamaltaie.no/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -45,23 +45,33 @@
 
   <h1 class="project-title">DP7 Test bench for cable communication</h1>
   <div class="project-meta-row"><span class="cat-tag">school</span> <span class="project-year">2025</span></div>
-  <p class="project-lede">Test bench that models a cable between two buildings and measures bit error rate and packet loss in UART communication.</p>
+  <p class="project-lede">Test bench that imitates a cable between two buildings, to see how baud rate and noise affect bit errors in UART. Physically built, results are simulated.</p>
   <ul class="tags"><li>UART</li><li>bit error rate</li><li>SNR</li><li>AVR</li></ul>
   
 
   <section class="project-section">
-    <h2>Problem statement</h2>
-    <p>How is the bit error rate in cable-based UART communication affected by baud rate and signal-to-noise ratio? Since the cable did not exist yet, a test bench was built that models attenuation and noise.</p>
+    <h2>In short</h2>
+    <dl class="facts"><div><dt>Baud rates</dt><dd>9600 to 115,200</dd></div><div><dt>Channel model</dt><dd>RC stage, buffer and noise summing</dd></div><div><dt>Near error-free</dt><dd>Above 15 dB SNR (simulated)</dd></div><div><dt>Status</dt><dd>Physical test only partly worked</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Scope</h2>
-    <ul><li>Channel model for attenuation and noise, with bit error rate and packet loss as targets.</li><li>Own driver and test program in C for the microcontroller.</li></ul>
+    <h2>The problem</h2>
+    <p>Two buildings are to be connected by cable, but the cable does not exist yet. How fast can we send before errors appear, and how much noise can the link take? I built a test bench that behaves like the cable.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/oppkobling.webp" data-caption="The test bench on a breadboard." style="--bg:#7c6f64;--fit:cover"><img src="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/oppkobling.webp" alt="The test bench on a breadboard." width="624" height="579" loading="lazy"></a><figcaption>The test bench on a breadboard.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/blokkskjema.webp" data-caption="Block diagram of the test bench with channel model and noise source." style="--bg:#111111;--fit:contain"><img src="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/blokkskjema.webp" alt="Block diagram of the test bench with channel model and noise source." width="1040" height="647" loading="lazy"></a><figcaption>Block diagram of the test bench with channel model and noise source.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
-    <h2>Figures</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/oppkobling.webp" data-caption="The test bench on a breadboard." style="--bg:#7c6f64;--fit:cover"><img src="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/oppkobling.webp" alt="The test bench on a breadboard." width="624" height="579" loading="lazy"></a><figcaption>The test bench on a breadboard.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/blokkskjema.webp" data-caption="Block diagram of the test bench with channel model and noise source." style="--bg:#111111;--fit:contain"><img src="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/blokkskjema.webp" alt="Block diagram of the test bench with channel model and noise source." width="1040" height="647" loading="lazy"></a><figcaption>Block diagram of the test bench with channel model and noise source.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/kretsskjema.webp" data-caption="Circuit diagram for the channel model and noise amplifier." style="--bg:#f5f3ef;--fit:contain"><img src="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/kretsskjema.webp" alt="Circuit diagram for the channel model and noise amplifier." width="1500" height="707" loading="lazy"></a><figcaption>Circuit diagram for the channel model and noise amplifier.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-baudrate.webp" data-caption="Bit error rate as a function of baud rate." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-baudrate.webp" alt="Bit error rate as a function of baud rate." width="689" height="490" loading="lazy"></a><figcaption>Bit error rate as a function of baud rate.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-snr.webp" data-caption="Bit error rate as a function of signal-to-noise ratio." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-snr.webp" alt="Bit error rate as a function of signal-to-noise ratio." width="690" height="490" loading="lazy"></a><figcaption>Bit error rate as a function of signal-to-noise ratio.</figcaption></figure></div>
+    <h2>The test bench</h2>
+    <p>An RC stage imitates the cable. It is followed by a buffer, and then white noise from the Analog Discovery 2 is added to the signal. The microcontroller sends random frames on one UART, receives them on another and counts how many bits are wrong. If a frame does not arrive in time, it counts as lost.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/kretsskjema.webp" data-caption="Circuit diagram for the channel model and noise amplifier." style="--bg:#f5f3ef;--fit:contain"><img src="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/kretsskjema.webp" alt="Circuit diagram for the channel model and noise amplifier." width="1500" height="707" loading="lazy"></a><figcaption>Circuit diagram for the channel model and noise amplifier.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>The results are simulated</h2>
+    <p>The physical test did not work as it should, so the curves below come from simulation. They show errors increasing with baud rate and noise. Without noise the link is almost error-free. With as much noise as signal, up to half the packets are lost, and above 15 dB the loss is under 1 per cent.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-baudrate.webp" data-caption="Bit error rate at different baud rates, simulated." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-baudrate.webp" alt="Bit error rate at different baud rates, simulated." width="689" height="490" loading="lazy"></a><figcaption>Bit error rate at different baud rates, simulated.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-snr.webp" data-caption="Bit error rate at different signal-to-noise ratios, simulated." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/img/ber-snr.webp" alt="Bit error rate at different signal-to-noise ratios, simulated." width="690" height="490" loading="lazy"></a><figcaption>Bit error rate at different signal-to-noise ratios, simulated.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Next</h2>
+    <p>The wiring needs to be cleaner, with less noise from the leads. The microcontroller should also measure signal and noise itself, so the ratio does not have to be read by hand.</p>
   </section>
 
   <section class="project-section">
@@ -70,6 +80,11 @@
     <object class="pdf-view" data="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/main.pdf#view=FitH" type="application/pdf" aria-label="Report as PDF">
       <p class="muted">Your browser cannot display PDFs directly. <a href="../../reports/2025-10-dp7-testbenk-kabelkommunikasjon/main.pdf">Download the report here</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Other projects</h2>
+    <div class="next"><a href="2025-11-dp8-aliasfilter.html"><strong>DP8 Anti-aliasing filter</strong><span>Fourth-order Butterworth anti-aliasing filter with two cascaded Sallen-Key stages, for an ADC with a 7.1 kHz sampling frequency.</span></a><a href="2025-09-dp6-reaksjonstrener.html"><strong>DP6 Reaction trainer</strong><span>Reaction game with buttons and LEDs, built as a real-time system with FreeRTOS and increasing difficulty.</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

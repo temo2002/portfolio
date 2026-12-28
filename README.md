@@ -53,7 +53,8 @@ Siden finnes på norsk (rotmappa) og engelsk (`en/`). Forsidetekstene ligger i `
 | `tags` | Liste med emneord |
 | `importance` | 1 til 100. Styrer størrelse og plassering. Over 70 er stor |
 | `status` | `ongoing`, `nda` eller `lost` (valgfri) |
-| `types` | Ekstra filterord, for eksempel `["ledelse"]` (valgfri) |
+| `types` | Filtrene på tidslinjen: `krets`, `kode`, `fpga`, `signal` (valgfri) |
+| `series` | `dp` eller `vhdl` samler små øvinger i ett felt på tidslinjen (valgfri) |
 | `projectPage` | Sti uten `.html`, for eksempel `projects/mitt-prosjekt` (valgfri) |
 
 Bygg-skriptet gir en tydelig feilmelding hvis noe er feil i en JSON-fil, for eksempel en ugyldig dato eller en `projectPage` som ikke finnes.
@@ -91,6 +92,8 @@ Skriptet leser `\dokumenttype`, `\fagkode`, `\dokumenttittel` og `\versjon` fra 
 ```json
 { "importance": 85, "tags": ["filter", "opamp"], "end": "2026-12" }
 ```
+
+I `meta.json` kan du også legge `facts` (par av navn og verdi til «Kort oppsummert»), og `code` og `figures` på hvert avsnitt i `sections`.
 
 `{ "skip": true }` i `meta.json` hopper over mappa. Filer skriptet har laget er merket og oppdateres hver gang. Fjern `"generated": true` fra JSON-filen, eller merkekommentaren øverst i HTML-siden, for å ta over en fil selv. Slettes rapportmappa, ryddes det som ble generert bort.
 

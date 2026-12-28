@@ -14,6 +14,12 @@
   "projectPage": "projects/2025-05-dp2-stoyfilter",
   "generated": true,
   "label": "DP2 Støyfilter",
+  "types": [
+    "krets",
+    "signal"
+  ],
+  "series": "dp",
+  "thumb": "reports/2025-05-dp2-stoyfilter/img/oppkobling.webp",
   "en": {
     "title": "DP2 Noise filter",
     "label": "DP2 Noise filter",

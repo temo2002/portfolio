@@ -16,59 +16,73 @@
     {
       "title": "Systemet",
       "paragraphs": [
-        "En NTC-termistor i en spenningsdeler leses av med en NI myDAQ. Et LabVIEW-program regner om til temperatur og styrer en tidtaker som starter på 94 °C og stopper på 80 °C."
+        "En NTC-termistor i en spenningsdeler leses av med en NI myDAQ. Termistoren får lavere motstand når den blir varm, og LabVIEW-programmet regner motstanden om til temperatur med β-formelen. En tidtaker starter på 94 °C og stopper på 80 °C, som er når teposen kan settes i."
+      ],
+      "figures": [
+        {
+          "file": "img/oppsett.webp",
+          "w": 952,
+          "h": 1269,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Oppsettet med myDAQ, brødbrett og termistoren i koppen."
+        },
+        {
+          "file": "img/krets.webp",
+          "w": 1125,
+          "h": 904,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Koblingen mellom spenningsdeleren og myDAQ."
+        },
+        {
+          "file": "img/labview.webp",
+          "w": 1290,
+          "h": 892,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "LabVIEW-programmet da tidtakeren stoppet."
+        }
       ]
     },
     {
-      "title": "Resultatet",
+      "title": "Startgrensen",
       "paragraphs": [
-        "Med isolerte ben på termistoren tok nedkjølingen 201,5 sekunder. Uten isolasjon ble signalet så støyfylt at tidtakeren kunne stoppe opptil 15 sekunder for tidlig.",
-        "Toleransene til termistoren gir en usikkerhet på rundt ±4 °C, og vi gjorde bare ett forsøk per oppsett. Neste steg ville vært å kalibrere mot et referansetermometer."
+        "Vi hadde tenkt å starte på 100 °C. Men vannet mistet flere grader bare av å bli helt over i kruset, så den grensen ble aldri nådd. Den ble derfor flyttet til 94 °C."
+      ]
+    },
+    {
+      "title": "Vann i målingen",
+      "paragraphs": [
+        "Først hang termistoren rett i vannet med uisolerte ben. Da ble signalet urolig, trolig fordi det gikk strøm gjennom vannet. Signalet krysset 80 °C allerede etter 188 sekunder, men lå ikke stabilt under før etter 203. Med isolerte ben ble kurven jevn, og tiden ble 201,5 sekunder."
+      ],
+      "figures": [
+        {
+          "file": "img/isolert.webp",
+          "w": 1500,
+          "h": 938,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Målt temperatur med isolert termistor."
+        },
+        {
+          "file": "img/uisolert.webp",
+          "w": 1500,
+          "h": 938,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Uten isolasjon er signalet tydelig mer støyfylt."
+        }
+      ]
+    },
+    {
+      "title": "Hvor sikkert er det?",
+      "paragraphs": [
+        "Toleransene til termistoren gir rundt ±4 °C. Vannet synker bare 0,07 grader i sekundet, så én grad feil flytter tidspunktet med 14 sekunder. Vi gjorde ett forsøk per oppsett. Neste steg er å kalibrere mot et ordentlig termometer og gjenta målingene."
       ]
     }
   ],
-  "figures": [
-    {
-      "file": "img/oppsett.webp",
-      "w": 952,
-      "h": 1269,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Oppsettet med myDAQ, brødbrett og termistoren i koppen."
-    },
-    {
-      "file": "img/labview.webp",
-      "w": 1290,
-      "h": 892,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "LabVIEW-programmet da tidtakeren stoppet."
-    },
-    {
-      "file": "img/isolert.webp",
-      "w": 1500,
-      "h": 938,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Målt temperatur med isolert termistor."
-    },
-    {
-      "file": "img/uisolert.webp",
-      "w": 1500,
-      "h": 938,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Uten isolasjon er signalet tydelig mer støyfylt."
-    },
-    {
-      "file": "img/krets.webp",
-      "w": 1125,
-      "h": 904,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Koblingen mellom spenningsdeleren og myDAQ."
-    }
-  ],
+  "figures": [],
   "noPdf": true,
   "en": {
     "title": "IELS3011 The perfect green tea",
@@ -84,14 +98,25 @@
       {
         "title": "The system",
         "paragraphs": [
-          "An NTC thermistor in a voltage divider is read by an NI myDAQ. A LabVIEW program converts to temperature and runs a timer that starts at 94 °C and stops at 80 °C."
+          "An NTC thermistor in a voltage divider is read by an NI myDAQ. The resistance of the thermistor drops as it gets warm, and the LabVIEW program converts resistance to temperature with the beta formula. A timer starts at 94 °C and stops at 80 °C, which is when the tea bag can go in."
         ]
       },
       {
-        "title": "The result",
+        "title": "The start limit",
         "paragraphs": [
-          "With insulated legs on the thermistor the cooling took 201.5 seconds. Without insulation the signal was so noisy that the timer could stop up to 15 seconds early.",
-          "The thermistor tolerances give an uncertainty of around ±4 °C, and we only did one run per setup. The next step would be to calibrate against a reference thermometer."
+          "We had planned to start at 100 °C. But the water lost several degrees just from being poured into the cup, so that limit was never reached. It was therefore moved to 94 °C."
+        ]
+      },
+      {
+        "title": "Water in the measurement",
+        "paragraphs": [
+          "At first the thermistor hung directly in the water with bare legs. The signal was unsteady, probably because current went through the water. It crossed 80 °C after only 188 seconds, but was not stably below until 203. With insulated legs the curve was smooth, and the time was 201.5 seconds."
+        ]
+      },
+      {
+        "title": "How certain is it?",
+        "paragraphs": [
+          "The thermistor tolerances give around ±4 °C. The water only cools 0.07 degrees per second, so an error of one degree moves the time by 14 seconds. We did one run per setup. The next step is to calibrate against a proper thermometer and repeat the measurements."
         ]
       }
     ],
@@ -101,6 +126,46 @@
       "img/isolert.webp": "Measured temperature with the insulated thermistor.",
       "img/uisolert.webp": "Without insulation the signal is clearly noisier.",
       "img/krets.webp": "The connection between the voltage divider and the myDAQ."
-    }
-  }
+    },
+    "facts": [
+      [
+        "Cooling",
+        "201.5 s from 94 to 80 °C"
+      ],
+      [
+        "Sensor",
+        "NTC thermistor in a voltage divider"
+      ],
+      [
+        "Uncertainty",
+        "about ±4 °C"
+      ],
+      [
+        "Group",
+        "Two students"
+      ]
+    ]
+  },
+  "types": [
+    "krets",
+    "signal"
+  ],
+  "facts": [
+    [
+      "Nedkjøling",
+      "201,5 s fra 94 til 80 °C"
+    ],
+    [
+      "Sensor",
+      "NTC-termistor i spenningsdeler"
+    ],
+    [
+      "Usikkerhet",
+      "ca. ±4 °C"
+    ],
+    [
+      "Gruppe",
+      "To studenter"
+    ]
+  ]
 }

@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2026-02-forste-kretskort-mspm0.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-02-forste-kretskort-mspm0.html">
@@ -50,18 +50,28 @@
   <figure class="fig fig-hero"><a class="tile" href="../reports/2026-02-forste-kretskort-mspm0/img/overside.webp" data-caption="Oversiden, tegnet ut fra produksjonsfilene (Gerber)." style="--bg:#ffffff;--fit:contain;--src:url(../reports/2026-02-forste-kretskort-mspm0/img/overside.webp)"><img src="../reports/2026-02-forste-kretskort-mspm0/img/overside.webp" alt="Oversiden, tegnet ut fra produksjonsfilene (Gerber)." width="1500" height="796"></a><figcaption>Oversiden, tegnet ut fra produksjonsfilene (Gerber).</figcaption></figure>
 
   <section class="project-section">
-    <h2>Kortet</h2>
-    <ul><li>MSPM0G3507, en Cortex-M0+ fra Texas Instruments</li><li>USB-C med ESD-beskyttelse og CH340E som USB til UART</li><li>LIS2DH akselerometer</li><li>3,3 V lineærregulator</li><li>Programmering over SWD med Tag-Connect</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Mikrokontroller</dt><dd>MSPM0G3507, Cortex-M0+</dd></div><div><dt>Lag</dt><dd>To, med jordplan på undersiden</dd></div><div><dt>Tilkobling</dt><dd>USB-C, USB til UART, SWD</dd></div><div><dt>Status</dt><dd>Produksjonsfiler klare</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Omfang</h2>
-    <p>Skjema, fotavtrykk, utlegg med jordplan på undersiden og ferdige produksjonsfiler. Laget samme semester som buck-converteren i IELS2031.</p>
+    <h2>Hva det er</h2>
+    <p>Et øvingskort fra Phil’s Lab. Kretsen er hans, men jeg har tegnet skjema og kort selv i KiCad. Målet var å gå gjennom hele løpet én gang, fra tomt ark til filer som kan sendes til en fabrikk.</p>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-02-forste-kretskort-mspm0/img/underside.webp" data-caption="Undersiden er nesten bare jordplan." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-02-forste-kretskort-mspm0/img/underside.webp" alt="Undersiden er nesten bare jordplan." width="1500" height="796" loading="lazy"></a><figcaption>Undersiden er nesten bare jordplan.</figcaption></figure></div>
+    <h2>På kortet</h2>
+    <ul><li>MSPM0G3507 med krystall og avkobling tett på pinnene</li><li>USB-C med ESD-beskyttelse, og CH340E som gjør USB om til UART</li><li>LIS2DH akselerometer</li><li>3,3 V lineærregulator fra USB-spenningen</li><li>Tag-Connect for programmering, så det ikke trengs en egen kontakt</li></ul><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-02-forste-kretskort-mspm0/img/underside.webp" data-caption="Undersiden er nesten bare jordplan." style="--bg:#ffffff;--fit:contain"><img src="../reports/2026-02-forste-kretskort-mspm0/img/underside.webp" alt="Undersiden er nesten bare jordplan." width="1500" height="796" loading="lazy"></a><figcaption>Undersiden er nesten bare jordplan.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Veien videre</h2>
+    <p>Samme semester tegnet jeg kortet til buck-converteren i IELS2031, som ble produsert og loddet i to versjoner.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2026-02-iels2031-buck-converter.html"><strong>IELS2031 Nedstigningsomformer 5 V til 1 V</strong><span>Synkron buck converter med LTC3807 som regulerer 5 V ned til 1 V innenfor ±30 mV ved laster fra 0,5 til 100 ohm.</span></a><a href="2026-01-iels2003-objektdeteksjon-blinde.html"><strong>IELS2003 Objektdeteksjon for blinde og svaksynte</strong><span>Bærbart hjelpemiddel som finner frukt med kamerabasert objektdeteksjon og viser retningen med et vibrasjonsbelte og norsk tale.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

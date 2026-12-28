@@ -15,6 +15,11 @@
   "projectPage": "projects/2026-09-iels3012-teller-lfsr",
   "generated": true,
   "label": "VHDL teller",
+  "types": [
+    "fpga"
+  ],
+  "series": "vhdl",
+  "thumb": "reports/2026-09-iels3012-teller-lfsr/img/blokk.webp",
   "en": {
     "title": "IELS3012 Counter with LFSR in VHDL",
     "label": "VHDL counter",

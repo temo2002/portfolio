@@ -15,15 +15,41 @@
   "lede": "En 4-bits aritmetisk-logisk enhet (ALU) i VHDL, første designøving i IELS3012 Innvevde systemer.",
   "sections": [
     {
+      "title": "Oppgaven",
+      "paragraphs": [
+        "En ALU er delen av en prosessor som regner. Denne tar to tall på fire bit og en kode som sier hva den skal gjøre med dem."
+      ],
+      "figures": [
+        {
+          "file": "img/blokk.webp",
+          "w": 785,
+          "h": 420,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Blokkdiagram for ALU-en."
+        }
+      ]
+    },
+    {
       "title": "Løsningen",
       "paragraphs": [
-        "ALU-en har åtte logiske og sju aritmetiske operasjoner, valgt med en 4-bits kode. Alt er beskrevet med én with/select-setning, så kretsen er ren kombinatorikk uten klokke. Bitbredden er generisk."
+        "Åtte av operasjonene er logiske, som AND og XOR. Sju er aritmetiske, som pluss og minus én. Alt er skrevet som én with/select-setning, så resultatet er klart med en gang inngangene endres. For å regne må bitene gjøres om til tall med fortegn og tilbake igjen. Den siste koden er ikke i bruk og gir null."
       ]
     },
     {
       "title": "Test",
       "paragraphs": [
-        "Testbenken går gjennom alle kodene, og resultatene stemte. Designet ble også kjørt på DE10-Lite med bryterne som innganger og lysdiodene som resultat."
+        "Testbenken holder a = 7 og b = 11 og går gjennom alle 16 kodene. Alle stemte. På kortet satte jeg tallene med bryterne og leste svaret på lysdiodene. Én av bitene måtte bruke trykknappen KEY0, som er aktivt lav, så den oppfører seg motsatt av de andre."
+      ],
+      "figures": [
+        {
+          "file": "img/simulering.webp",
+          "w": 810,
+          "h": 130,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Simulering der op_code går gjennom alle verdiene."
+        }
       ]
     }
   ],
@@ -35,24 +61,7 @@
     "fit": "contain",
     "caption": "ALU-en på DE10-Lite, der koden 1000 kopierer a til utgangen."
   },
-  "figures": [
-    {
-      "file": "img/blokk.webp",
-      "w": 785,
-      "h": 420,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Blokkdiagram for ALU-en."
-    },
-    {
-      "file": "img/simulering.webp",
-      "w": 810,
-      "h": 130,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Simulering der op_code går gjennom alle verdiene."
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "IELS3012 ALU in VHDL",
     "label": "VHDL ALU",
@@ -66,15 +75,21 @@
     "lede": "A 4-bit arithmetic logic unit (ALU) in VHDL, the first design exercise in IELS3012 Embedded Systems.",
     "sections": [
       {
+        "title": "The task",
+        "paragraphs": [
+          "An ALU is the part of a processor that does the calculations. This one takes two four-bit numbers and a code that says what to do with them."
+        ]
+      },
+      {
         "title": "The solution",
         "paragraphs": [
-          "The ALU has eight logic and seven arithmetic operations, selected with a 4-bit code. Everything is described with a single with/select statement, so the circuit is purely combinational with no clock. The bit width is generic."
+          "Eight of the operations are logic, such as AND and XOR. Seven are arithmetic, such as add and minus one. Everything is written as one with/select statement, so the result is ready as soon as the inputs change. To calculate, the bits must be converted to signed numbers and back again. The last code is unused and gives zero."
         ]
       },
       {
         "title": "Test",
         "paragraphs": [
-          "The test bench goes through all the codes, and the results matched. The design was also run on the DE10-Lite with the switches as inputs and the LEDs as result."
+          "The test bench holds a = 7 and b = 11 and steps through all 16 codes. All were correct. On the board I set the numbers with the switches and read the answer on the LEDs. One of the bits had to use the push button KEY0, which is active low, so it behaves the opposite way to the others."
         ]
       }
     ],
@@ -82,6 +97,46 @@
       "img/kort.webp": "The ALU on the DE10-Lite, where the code 1000 copies a to the output.",
       "img/blokk.webp": "Block diagram of the ALU.",
       "img/simulering.webp": "Simulation where op_code steps through all values."
-    }
-  }
+    },
+    "facts": [
+      [
+        "Operations",
+        "15, selected with 4 bits"
+      ],
+      [
+        "Width",
+        "4 bits, generic"
+      ],
+      [
+        "Board",
+        "DE10-Lite, MAX 10"
+      ],
+      [
+        "Type of logic",
+        "Combinational, no clock"
+      ]
+    ]
+  },
+  "types": [
+    "fpga"
+  ],
+  "series": "vhdl",
+  "facts": [
+    [
+      "Operasjoner",
+      "15, valgt med 4 bit"
+    ],
+    [
+      "Bredde",
+      "4 bit, generisk"
+    ],
+    [
+      "Kort",
+      "DE10-Lite, MAX 10"
+    ],
+    [
+      "Type logikk",
+      "Kombinatorisk, uten klokke"
+    ]
+  ]
 }

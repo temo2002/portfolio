@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2026-06-dp10-fsk-demodulator.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-06-dp10-fsk-demodulator.html">
@@ -50,13 +50,23 @@
   <figure class="fig fig-hero"><a class="tile" href="../reports/2026-06-dp10-fsk-demodulator/img/oppkobling.webp" data-caption="Oppkobling med AVR128DB48 og Analog Discovery 2." style="--bg:#13343c;--fit:contain;--src:url(../reports/2026-06-dp10-fsk-demodulator/img/oppkobling.webp)"><img src="../reports/2026-06-dp10-fsk-demodulator/img/oppkobling.webp" alt="Oppkobling med AVR128DB48 og Analog Discovery 2." width="1006" height="720"></a><figcaption>Oppkobling med AVR128DB48 og Analog Discovery 2.</figcaption></figure>
 
   <section class="project-section">
-    <h2>Slik fungerer den</h2>
-    <ul><li>To FIR-filtre, ett per frekvens, fulgt av energiestimering og beslutning midt i hver bitperiode.</li><li>Sanntidsløsning med samplingsfrekvens på 1 kHz, Q15-koeffisienter og 32-bit akkumulering.</li><li>Algoritmen ble verifisert i MATLAB. Full verifikasjon med fysisk signal fra Analog Discovery 2 er beskrevet som videre arbeid.</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>Signal</dt><dd>200 og 300 Hz, 20 bit/s</dd></div><div><dt>Metode</dt><dd>To FIR-filtre og energisammenligning</dd></div><div><dt>Samplingsfrekvens</dt><dd>1 kHz, 50 prøver per bit</dd></div><div><dt>Dekodet</dt><dd>AMSTERDAM</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-06-dp10-fsk-demodulator/img/blokkskjema.webp" data-caption="Prinsipiell blokkstruktur for FSK-demodulatoren." style="--bg:#fefefe;--fit:contain"><img src="../reports/2026-06-dp10-fsk-demodulator/img/blokkskjema.webp" alt="Prinsipiell blokkstruktur for FSK-demodulatoren." width="828" height="477" loading="lazy"></a><figcaption>Prinsipiell blokkstruktur for FSK-demodulatoren.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-06-dp10-fsk-demodulator/img/energi.webp" data-caption="Energideteksjon for 200 Hz og 300 Hz etter absoluttverdi og glidende middel." style="--bg:#f6f6f6;--fit:contain"><img src="../reports/2026-06-dp10-fsk-demodulator/img/energi.webp" alt="Energideteksjon for 200 Hz og 300 Hz etter absoluttverdi og glidende middel." width="893" height="598" loading="lazy"></a><figcaption>Energideteksjon for 200 Hz og 300 Hz etter absoluttverdi og glidende middel.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-06-dp10-fsk-demodulator/img/bitbeslutning.webp" data-caption="Bitbeslutning tatt midt i hver bitperiode." style="--bg:#f6f6f6;--fit:contain"><img src="../reports/2026-06-dp10-fsk-demodulator/img/bitbeslutning.webp" alt="Bitbeslutning tatt midt i hver bitperiode." width="892" height="570" loading="lazy"></a><figcaption>Bitbeslutning tatt midt i hver bitperiode.</figcaption></figure></div>
+    <h2>Oppgaven</h2>
+    <p>Data sendes som toner i stedet for spenning: 200 Hz er én bitverdi og 300 Hz den andre. Oppgaven var å høre på signalet og finne tilbake til bokstavene.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-06-dp10-fsk-demodulator/img/blokkskjema.webp" data-caption="Prinsipiell blokkstruktur for FSK-demodulatoren." style="--bg:#fefefe;--fit:contain"><img src="../reports/2026-06-dp10-fsk-demodulator/img/blokkskjema.webp" alt="Prinsipiell blokkstruktur for FSK-demodulatoren." width="828" height="477" loading="lazy"></a><figcaption>Prinsipiell blokkstruktur for FSK-demodulatoren.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Slik fungerer den</h2>
+    <p>Signalet går gjennom to filtre samtidig, ett for hver tone. Det filteret som gir mest energi, bestemmer biten. Avgjørelsen tas midt i bitperioden, der signalet er mest stabilt.</p><ul><li>Timeravbrudd tusen ganger i sekundet</li><li>Koeffisienter i Q15 og 32-bits summering</li><li>Tre bytes med 0x55 viser hvor meldingen starter</li></ul><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-06-dp10-fsk-demodulator/img/energi.webp" data-caption="Energideteksjon for 200 Hz og 300 Hz etter absoluttverdi og glidende middel." style="--bg:#f6f6f6;--fit:contain"><img src="../reports/2026-06-dp10-fsk-demodulator/img/energi.webp" alt="Energideteksjon for 200 Hz og 300 Hz etter absoluttverdi og glidende middel." width="893" height="598" loading="lazy"></a><figcaption>Energideteksjon for 200 Hz og 300 Hz etter absoluttverdi og glidende middel.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-06-dp10-fsk-demodulator/img/bitbeslutning.webp" data-caption="Bitbeslutning tatt midt i hver bitperiode." style="--bg:#f6f6f6;--fit:contain"><img src="../reports/2026-06-dp10-fsk-demodulator/img/bitbeslutning.webp" alt="Bitbeslutning tatt midt i hver bitperiode." width="892" height="570" loading="lazy"></a><figcaption>Bitbeslutning tatt midt i hver bitperiode.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Test</h2>
+    <p>Algoritmen ble først prøvd i MATLAB. Deretter sendte jeg signalet fra Analog Discovery 2 inn på mikrokontrolleren og leste UART-utgangen med logikkanalysator. Der sto det AMSTERDAM.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +75,11 @@
     <object class="pdf-view" data="../reports/2026-06-dp10-fsk-demodulator/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2026-06-dp10-fsk-demodulator/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2026-06-dp9-fir-filter.html"><strong>DP9 FIR-filter</strong><span>FIR-lavpassfilter for støydemping i lyd: verifisert i MATLAB, med spektrumanalyse og implementasjon på mikrokontroller.</span></a><a href="2026-04-dp12-artikulasjonstrener.html"><strong>DP12 Artikulasjonstrener</strong><span>Spektrumanalysator på AVR128DB48: 256-punkts FFT med kissFFT, visning av spekteret på OLED og måling av kjøretid.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

@@ -15,6 +15,12 @@
   "projectPage": "projects/2026-06-dp10-fsk-demodulator",
   "generated": true,
   "label": "DP10 FSK",
+  "types": [
+    "kode",
+    "signal"
+  ],
+  "series": "dp",
+  "thumb": "reports/2026-06-dp10-fsk-demodulator/img/oppkobling.webp",
   "en": {
     "title": "DP10 FSK demodulator",
     "label": "DP10 FSK",

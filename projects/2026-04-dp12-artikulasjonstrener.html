@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=46713bbe">
+<link rel="stylesheet" href="../style.css?v=74bc1a0c">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2026-04-dp12-artikulasjonstrener.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-04-dp12-artikulasjonstrener.html">
@@ -50,13 +50,25 @@
   
 
   <section class="project-section">
-    <h2>Status</h2>
-    <ul><li>FFT-beregning, visning på OLED og måling av kjøretid fungerer.</li><li>Integrasjon med ferdig innspilt lydfil ble ikke ferdigstilt, og det står tydelig i rapporten.</li><li>Videre arbeid: konvertere lydfil til PCM, bedre skalering av spekteret og sanntids sampling fra ADC.</li></ul>
+    <h2>Kort oppsummert</h2>
+    <dl class="facts"><div><dt>FFT</dt><dd>256 punkter med kissFFT</dd></div><div><dt>Maskinvare</dt><dd>AVR128DB48 og SSD1306 OLED</dd></div><div><dt>Testsignal</dt><dd>Syntetisk sinus</dd></div><div><dt>Status</dt><dd>Delvis ferdig, ikke prøvd med tale</dd></div></dl>
   </section>
 
   <section class="project-section">
-    <h2>Figurer</h2>
-    <div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-04-dp12-artikulasjonstrener/img/oled.webp" data-caption="Spekteret vist på OLED-skjermen." style="--bg:#523b31;--fit:contain"><img src="../reports/2026-04-dp12-artikulasjonstrener/img/oled.webp" alt="Spekteret vist på OLED-skjermen." width="342" height="637" loading="lazy"></a><figcaption>Spekteret vist på OLED-skjermen.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-04-dp12-artikulasjonstrener/img/oversikt.webp" data-caption="Overordnet system for artikulasjonstreneren." style="--bg:#fefefe;--fit:contain"><img src="../reports/2026-04-dp12-artikulasjonstrener/img/oversikt.webp" alt="Overordnet system for artikulasjonstreneren." width="866" height="345" loading="lazy"></a><figcaption>Overordnet system for artikulasjonstreneren.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-04-dp12-artikulasjonstrener/img/losning.webp" data-caption="Realisert løsning på AVR128DB48." style="--bg:#fefefe;--fit:contain"><img src="../reports/2026-04-dp12-artikulasjonstrener/img/losning.webp" alt="Realisert løsning på AVR128DB48." width="881" height="414" loading="lazy"></a><figcaption>Realisert løsning på AVR128DB48.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-04-dp12-artikulasjonstrener/img/programflyt.webp" data-caption="Programflyt for FFT og visning." style="--bg:#fefefe;--fit:contain"><img src="../reports/2026-04-dp12-artikulasjonstrener/img/programflyt.webp" alt="Programflyt for FFT og visning." width="511" height="600" loading="lazy"></a><figcaption>Programflyt for FFT og visning.</figcaption></figure></div>
+    <h2>Ideen</h2>
+    <p>Vokaler skiller seg fra hverandre ved hvilke frekvenser som er sterke. Et apparat som viser spekteret mens du snakker, kan brukes til å øve på uttale.</p><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-04-dp12-artikulasjonstrener/img/oled.webp" data-caption="Spekteret vist på OLED-skjermen." style="--bg:#523b31;--fit:contain"><img src="../reports/2026-04-dp12-artikulasjonstrener/img/oled.webp" alt="Spekteret vist på OLED-skjermen." width="342" height="637" loading="lazy"></a><figcaption>Spekteret vist på OLED-skjermen.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-04-dp12-artikulasjonstrener/img/oversikt.webp" data-caption="Overordnet system for artikulasjonstreneren." style="--bg:#fefefe;--fit:contain"><img src="../reports/2026-04-dp12-artikulasjonstrener/img/oversikt.webp" alt="Overordnet system for artikulasjonstreneren." width="866" height="345" loading="lazy"></a><figcaption>Overordnet system for artikulasjonstreneren.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Det som fungerer</h2>
+    <p>Mikrokontrolleren regner ut en FFT med 256 punkter og tegner spekteret på en liten OLED-skjerm. De samme tallene sendes til PC-en, så jeg kunne kontrollere dem. For å måle hvor lang tid FFT-en tar, setter programmet en pinne høy før beregningen og lav etterpå.</p><pre class="code"><code>PORTD.OUTSET = PIN4_bm;
+kiss_fftr(cfg, cpx_in, cpx_out);
+PORTD.OUTCLR = PIN4_bm;</code></pre><div class="gallery"><figure class="fig"><a class="tile" href="../reports/2026-04-dp12-artikulasjonstrener/img/losning.webp" data-caption="Realisert løsning på AVR128DB48." style="--bg:#fefefe;--fit:contain"><img src="../reports/2026-04-dp12-artikulasjonstrener/img/losning.webp" alt="Realisert løsning på AVR128DB48." width="881" height="414" loading="lazy"></a><figcaption>Realisert løsning på AVR128DB48.</figcaption></figure><figure class="fig"><a class="tile" href="../reports/2026-04-dp12-artikulasjonstrener/img/programflyt.webp" data-caption="Programflyt for FFT og visning." style="--bg:#fefefe;--fit:contain"><img src="../reports/2026-04-dp12-artikulasjonstrener/img/programflyt.webp" alt="Programflyt for FFT og visning." width="511" height="600" loading="lazy"></a><figcaption>Programflyt for FFT og visning.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Det som ikke ble ferdig</h2>
+    <p>Jeg rakk ikke å få ekte tale inn. Da jeg prøvde med en lydfil, ble spekteret flatt på skjermen, trolig på grunn av skaleringen. Demonstrasjonen ble derfor gjort med et kunstig testsignal. Neste steg er å sample fra ADC-en og bruke logaritmisk skala.</p>
   </section>
 
   <section class="project-section">
@@ -65,6 +77,11 @@
     <object class="pdf-view" data="../reports/2026-04-dp12-artikulasjonstrener/main.pdf#view=FitH" type="application/pdf" aria-label="Rapport som PDF">
       <p class="muted">Nettleseren din viser ikke PDF direkte. <a href="../reports/2026-04-dp12-artikulasjonstrener/main.pdf">Last ned rapporten her</a>.</p>
     </object>
+  </section>
+
+  <section class="project-section">
+    <h2>Andre prosjekter</h2>
+    <div class="next"><a href="2026-06-dp10-fsk-demodulator.html"><strong>DP10 FSK-demodulator</strong><span>Digital demodulator for UART over FSK (200 og 300 Hz, 20 bit/s), med to parallelle FIR-filtre og energisammenligning på…</span></a><a href="2026-06-dp11-iir-notch-filter.html"><strong>DP11 IIR notch-filter</strong><span>Andre ordens IIR notch-filter som fjerner en pipetone på 1680 Hz fra lyd med 44,1 kHz samplingsfrekvens, implementert i Q15 på…</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

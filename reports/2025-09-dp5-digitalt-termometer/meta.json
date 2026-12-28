@@ -12,11 +12,50 @@
   "isProject": true,
   "sections": [
     {
-      "title": "Resultat",
+      "title": "Utfordringen",
+      "paragraphs": [
+        "Et termoelement gir bare noen få millivolt. Ved 80 °C er signalet 3,3 mV, og det skal leses av en ADC som går til 3,3 V. Nesten hele jobben ligger i å forsterke signalet tusen ganger uten å forsterke støyen like mye."
+      ],
+      "figures": [
+        {
+          "file": "img/blokkskjema.webp",
+          "w": 1500,
+          "h": 230,
+          "caption": "Blokkskjema fra transduser til display.",
+          "bg": "#ffffff",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "title": "Løsningen",
       "bullets": [
-        "Forsterkning på omtrent 1027, RC-lavpassfilter på 1,61 Hz og midling over 100 prøver.",
-        "Avvik fra forventet temperatur på 0,10, 0,61 og 0,09 °C i tre testpunkter, altså under 1 °C i området 0 til 40 °C.",
-        "Begrensning: ADC-en brukes single-ended, så systemet kan ikke måle lavere enn referansetemperaturen."
+        "OP07 med 1 MΩ og 1 kΩ gir forsterkningen",
+        "RC-filter på 1,61 Hz tar bort støy, siden temperatur endrer seg sakte",
+        "Mikrokontrolleren tar snittet av 100 prøver og trekker fra målte offsetfeil",
+        "Spenningen regnes om med standardkurven for type K og vises på en OLED-skjerm over I2C"
+      ]
+    },
+    {
+      "title": "Test",
+      "paragraphs": [
+        "Jeg testet i isvann, romluft og lunkent vann. Avvikene var 0,10, 0,61 og 0,09 °C."
+      ],
+      "figures": [
+        {
+          "file": "img/maling.webp",
+          "w": 1500,
+          "h": 1125,
+          "caption": "Måling i et vannbad.",
+          "bg": "#9d8b7b",
+          "fit": "cover"
+        }
+      ]
+    },
+    {
+      "title": "Begrensninger",
+      "paragraphs": [
+        "Jeg hadde ikke et kalibrert termometer å sammenligne med, så fasiten er anslått. Referansepunktet lå i isvann og ble satt til 8 °C, og termometeret kan ikke måle kaldere enn det."
       ]
     }
   ],
@@ -28,24 +67,7 @@
     "bg": "#3b2f31",
     "fit": "contain"
   },
-  "figures": [
-    {
-      "file": "img/blokkskjema.webp",
-      "w": 1500,
-      "h": 230,
-      "caption": "Blokkskjema fra transduser til display.",
-      "bg": "#ffffff",
-      "fit": "contain"
-    },
-    {
-      "file": "img/maling.webp",
-      "w": 1500,
-      "h": 1125,
-      "caption": "Måling i et vannbad.",
-      "bg": "#9d8b7b",
-      "fit": "cover"
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "DP5 Digital thermometer",
     "shortDescription": "Thermometer with a K-type thermocouple, analog amplifier, 10-bit ADC on the AVR128DB48 and an OLED display.",
@@ -57,11 +79,30 @@
     ],
     "sections": [
       {
-        "title": "Result",
+        "title": "The challenge",
+        "paragraphs": [
+          "A thermocouple gives only a few millivolts. At 80 °C the signal is 3.3 mV, and it has to be read by an ADC that goes to 3.3 V. Almost all the work lies in amplifying the signal a thousand times without amplifying the noise just as much."
+        ]
+      },
+      {
+        "title": "The solution",
         "bullets": [
-          "Gain of about 1027, an RC low-pass filter at 1.61 Hz and averaging over 100 samples.",
-          "Deviation from the expected temperature of 0.10, 0.61 and 0.09 °C at three test points, so under 1 °C in the range 0 to 40 °C.",
-          "Limitation: the ADC is used single-ended, so the system cannot measure below the reference temperature."
+          "OP07 with 1 MΩ and 1 kΩ sets the gain",
+          "An RC filter at 1.61 Hz removes noise, since temperature changes slowly",
+          "The microcontroller averages 100 samples and subtracts measured offset errors",
+          "The voltage is converted with the standard type K curve and shown on an OLED display over I2C"
+        ]
+      },
+      {
+        "title": "Test",
+        "paragraphs": [
+          "I tested in ice water, room air and lukewarm water. The errors were 0.10, 0.61 and 0.09 °C."
+        ]
+      },
+      {
+        "title": "Limitations",
+        "paragraphs": [
+          "I had no calibrated thermometer to compare with, so the reference values are estimates. The reference junction was in ice water and set to 8 °C, and the thermometer cannot measure colder than that."
         ]
       }
     ],
@@ -70,7 +111,48 @@
       "img/blokkskjema.webp": "Block diagram from transducer to display.",
       "img/maling.webp": "Measurement in a water bath."
     },
-    "label": "DP5 Thermometer"
+    "label": "DP5 Thermometer",
+    "facts": [
+      [
+        "Error",
+        "0.09 to 0.61 °C"
+      ],
+      [
+        "Gain",
+        "1027 times"
+      ],
+      [
+        "Filter",
+        "1.61 Hz low-pass, mean of 100 samples"
+      ],
+      [
+        "Hardware",
+        "OP07, AVR128DB48, OLED"
+      ]
+    ]
   },
-  "label": "DP5 Termometer"
+  "label": "DP5 Termometer",
+  "types": [
+    "krets",
+    "kode"
+  ],
+  "series": "dp",
+  "facts": [
+    [
+      "Avvik",
+      "0,09 til 0,61 °C"
+    ],
+    [
+      "Forsterkning",
+      "1027 ganger"
+    ],
+    [
+      "Filter",
+      "1,61 Hz lavpass, snitt av 100 prøver"
+    ],
+    [
+      "Maskinvare",
+      "OP07, AVR128DB48, OLED"
+    ]
+  ]
 }

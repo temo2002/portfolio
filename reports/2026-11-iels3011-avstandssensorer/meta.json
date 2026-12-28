@@ -19,6 +19,32 @@
       "title": "Oppsettet",
       "paragraphs": [
         "En infrarød Sharp GP2Y0A02YK0F og en ultralydsensor, Maxbotix LV-EZ0, ble koblet til en NI myDAQ. Vi laget et LabVIEW-program som kalibrerer, filtrerer og lagrer målingene, og målte fra 20 til 100 cm."
+      ],
+      "figures": [
+        {
+          "file": "img/oppsett.webp",
+          "w": 965,
+          "h": 1500,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Begge sensorene koblet til NI myDAQ."
+        },
+        {
+          "file": "img/labview.webp",
+          "w": 1087,
+          "h": 917,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "LabVIEW-programmet med alarm under 40 cm."
+        },
+        {
+          "file": "img/multimeter.webp",
+          "w": 1500,
+          "h": 1289,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Kontroll av sensorspenningen med multimeter."
+        }
       ]
     },
     {
@@ -28,6 +54,32 @@
         "Infrarød er kraftig ulineær (23,4 %), men sonen er bare rundt 2 cm bred",
         "Vanlig rombelysning påvirket ingen av dem målbart",
         "Ingen av dem ga tolkbare målinger mot en svart flaske"
+      ],
+      "figures": [
+        {
+          "file": "img/stralemonster.webp",
+          "w": 1254,
+          "h": 1187,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Hvor bredt sensorene ser. Infrarød i blått, ultralyd i rødt."
+        },
+        {
+          "file": "img/sharp.webp",
+          "w": 950,
+          "h": 827,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Målt kurve for den infrarøde sensoren."
+        },
+        {
+          "file": "img/maxbotix.webp",
+          "w": 950,
+          "h": 827,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Målt kurve for ultralydsensoren."
+        }
       ]
     },
     {
@@ -37,56 +89,7 @@
       ]
     }
   ],
-  "figures": [
-    {
-      "file": "img/oppsett.webp",
-      "w": 965,
-      "h": 1500,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Begge sensorene koblet til NI myDAQ."
-    },
-    {
-      "file": "img/stralemonster.webp",
-      "w": 1254,
-      "h": 1187,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Hvor bredt sensorene ser. Infrarød i blått, ultralyd i rødt."
-    },
-    {
-      "file": "img/sharp.webp",
-      "w": 950,
-      "h": 827,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Målt kurve for den infrarøde sensoren."
-    },
-    {
-      "file": "img/maxbotix.webp",
-      "w": 950,
-      "h": 827,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Målt kurve for ultralydsensoren."
-    },
-    {
-      "file": "img/labview.webp",
-      "w": 1087,
-      "h": 917,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "LabVIEW-programmet med alarm under 40 cm."
-    },
-    {
-      "file": "img/multimeter.webp",
-      "w": 1500,
-      "h": 1289,
-      "bg": "#ffffff",
-      "fit": "contain",
-      "caption": "Kontroll av sensorspenningen med multimeter."
-    }
-  ],
+  "figures": [],
   "noPdf": true,
   "en": {
     "title": "IELS3011 Infrared versus ultrasound",
@@ -130,6 +133,46 @@
       "img/maxbotix.webp": "Measured curve for the ultrasonic sensor.",
       "img/labview.webp": "The LabVIEW program with an alarm below 40 cm.",
       "img/multimeter.webp": "Checking the sensor voltage with a multimeter."
-    }
-  }
+    },
+    "facts": [
+      [
+        "Infrared",
+        "Sharp, 2 cm wide zone, nonlinear"
+      ],
+      [
+        "Ultrasound",
+        "Maxbotix, steps of 2.54 cm"
+      ],
+      [
+        "Range",
+        "20 to 100 cm"
+      ],
+      [
+        "Group",
+        "Two students"
+      ]
+    ]
+  },
+  "types": [
+    "krets",
+    "signal"
+  ],
+  "facts": [
+    [
+      "Infrarød",
+      "Sharp, 2 cm bred sone, ulineær"
+    ],
+    [
+      "Ultralyd",
+      "Maxbotix, trinn på 2,54 cm"
+    ],
+    [
+      "Måleområde",
+      "20 til 100 cm"
+    ],
+    [
+      "Gruppe",
+      "To studenter"
+    ]
+  ]
 }

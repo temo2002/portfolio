@@ -67,7 +67,7 @@
         </div>
       </article>
       <article class="project">
-        <img class="thumb" src="{{root}}reports/2026-02-iels2031-buck-converter/img/layout-rev2.webp" alt="{{p3_alt}}" width="964" height="771" loading="lazy">
+        <img class="thumb whole" src="{{root}}reports/2026-02-iels2031-buck-converter/img/kort-rev2.webp" alt="{{p3_alt}}" width="863" height="684" loading="lazy">
         <div>
           <h3>{{p3_title}}</h3>
           <p class="status">{{p3_status}}</p>
@@ -139,10 +139,12 @@
 
   <section id="{{id_timeline}}">
     <h2 class="sec">{{sec_timeline}}</h2>
-    <p class="muted tl-intro" id="tlIntro" data-touch="{{tl_intro_touch}}">{{tl_intro}}</p>
-    <div class="tl" id="tl" tabindex="0" role="region" aria-label="{{sec_timeline}}"><div class="tl-inner" id="tlInner"></div></div>
+    <div class="tl-filters" id="tlFilters" role="group" aria-label="{{tl_filter_label}}"></div>
+    <p class="muted tl-hint">{{tl_hint}}</p>
+    <div class="tl-over"><div class="tl-range"><strong id="tlRange"></strong><span id="tlCount"></span></div><div class="tl-map" id="tlMap" role="slider" tabindex="0" aria-label="{{tl_map_label}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div></div>
+    <div class="tl" id="tl"><div class="tl-labels" id="tlLabels" aria-hidden="true"></div><div class="tl-scroll" id="tlScroll" tabindex="0" role="region" aria-label="{{sec_timeline}}"><div class="tl-inner" id="tlInner"></div></div></div>
     <p class="muted" id="tlError" hidden>{{tl_error}}</p>
-    <div class="tip" id="tip" role="tooltip" hidden></div>
+    <div class="tip" id="tip" role="dialog" tabindex="-1" hidden></div>
   </section>
 
   <section id="{{id_about}}">

@@ -11,11 +11,37 @@
   "isProject": true,
   "sections": [
     {
+      "title": "Oppgaven",
+      "paragraphs": [
+        "Lage en terning uten bevegelige deler. Den skal vise et tall fra 1 til 6 med lysdioder i samme mønster som på en vanlig terning, og stoppe når brukeren vil."
+      ]
+    },
+    {
       "title": "Slik fungerer den",
+      "paragraphs": [
+        "En teller går så fort gjennom de seks verdiene at det er umulig å se hvor den er. Når brukeren stopper den, blir tallet i praksis tilfeldig."
+      ],
       "bullets": [
-        "Teller, to multiplexere, register og dekoder styrer hvilket tall som vises.",
-        "Resultatet vises på syv lysdioder (fire gule, to grønne og en rød), hver med 120 Ω i serie fra 3,3 V.",
-        "Rapporten inkluderer effektberegning for lysdiodene."
+        "En prescaler deler ned klokka",
+        "Adderer og register danner en 3-bits teller fra 000 til 101",
+        "To multipleksere velger om telleren skal gå videre, stå stille eller starte på nytt",
+        "En dekoder gjør tallet om til mønsteret på de sju lysdiodene"
+      ],
+      "figures": [
+        {
+          "file": "img/icestudio.webp",
+          "w": 1140,
+          "h": 916,
+          "caption": "Kretsen tegnet i IceStudio.",
+          "bg": "#ffffff",
+          "fit": "contain"
+        }
+      ]
+    },
+    {
+      "title": "Effekt",
+      "paragraphs": [
+        "Jeg regnet ut effekten for hvert terningkast. Ett øye bruker 41 mW og seks øyne 203 mW. Snittet over mange kast er 122 mW."
       ]
     }
   ],
@@ -27,16 +53,7 @@
     "bg": "#040203",
     "fit": "cover"
   },
-  "figures": [
-    {
-      "file": "img/icestudio.webp",
-      "w": 1140,
-      "h": 916,
-      "caption": "Kretsen tegnet i IceStudio.",
-      "bg": "#ffffff",
-      "fit": "contain"
-    }
-  ],
+  "figures": [],
   "en": {
     "title": "DP3 Electronic die",
     "shortDescription": "Digital die showing numbers from 1 to 6, built as digital logic in an FPGA with IceStudio.",
@@ -47,11 +64,27 @@
     ],
     "sections": [
       {
+        "title": "The task",
+        "paragraphs": [
+          "Make a die without moving parts. It should show a number from 1 to 6 with LEDs in the same pattern as an ordinary die, and stop when the user wants."
+        ]
+      },
+      {
         "title": "How it works",
+        "paragraphs": [
+          "A counter runs through the six values so fast that it is impossible to see where it is. When the user stops it, the number is random in practice."
+        ],
         "bullets": [
-          "A counter, two multiplexers, a register and a decoder control which number is shown.",
-          "The result is shown on seven LEDs (four yellow, two green and one red), each with 120 Ω in series from 3.3 V.",
-          "The report includes a power calculation for the LEDs."
+          "A prescaler divides the clock",
+          "An adder and a register form a 3-bit counter from 000 to 101",
+          "Two multiplexers choose whether the counter should go on, hold or restart",
+          "A decoder turns the number into the pattern on the seven LEDs"
+        ]
+      },
+      {
+        "title": "Power",
+        "paragraphs": [
+          "I calculated the power for each throw. One pip uses 41 mW and six pips 203 mW. The average over many throws is 122 mW."
         ]
       }
     ],
@@ -59,7 +92,47 @@
       "img/brodbrett.webp": "The die built on a breadboard with LEDs and a seven-segment display.",
       "img/icestudio.webp": "The circuit drawn in IceStudio."
     },
-    "label": "DP3 Die"
+    "label": "DP3 Die",
+    "facts": [
+      [
+        "Built in",
+        "FPGA with IceStudio"
+      ],
+      [
+        "Output",
+        "7 LEDs, 120 Ω each"
+      ],
+      [
+        "Max power",
+        "244.7 mW"
+      ],
+      [
+        "Average",
+        "122.4 mW"
+      ]
+    ]
   },
-  "label": "DP3 Terning"
+  "label": "DP3 Terning",
+  "types": [
+    "fpga"
+  ],
+  "series": "dp",
+  "facts": [
+    [
+      "Realisert i",
+      "FPGA med IceStudio"
+    ],
+    [
+      "Utgang",
+      "7 lysdioder, 120 Ω på hver"
+    ],
+    [
+      "Maks effekt",
+      "244,7 mW"
+    ],
+    [
+      "Snitt",
+      "122,4 mW"
+    ]
+  ]
 }

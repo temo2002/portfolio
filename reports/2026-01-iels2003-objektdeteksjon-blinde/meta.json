@@ -276,7 +276,47 @@
       "img/kapsling-lokk.webp": "Lid with camera mount.",
       "img/teststrategi.webp": "Test strategy: component testing before integration testing."
     },
-    "label": "IELS2003 Object detection"
+    "label": "IELS2003 Object detection",
+    "facts": [
+      [
+        "Detection",
+        "YOLOv8n on Raspberry Pi 5"
+      ],
+      [
+        "Direction",
+        "Seven vibration motors in a belt"
+      ],
+      [
+        "Speech",
+        "Piper and Whisper in Norwegian"
+      ],
+      [
+        "My part",
+        "Software and integration"
+      ]
+    ]
   },
-  "label": "IELS2003 Objektdeteksjon"
+  "label": "IELS2003 Objektdeteksjon",
+  "types": [
+    "kode"
+  ],
+  "facts": [
+    [
+      "Deteksjon",
+      "YOLOv8n på Raspberry Pi 5"
+    ],
+    [
+      "Retning",
+      "Sju vibrasjonsmotorer i belte"
+    ],
+    [
+      "Tale",
+      "Piper og Whisper på norsk"
+    ],
+    [
+      "Min del",
+      "Programvare og integrasjon"
+    ]
+  ],
+  "figures": []
 }
