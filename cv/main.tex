@@ -5,7 +5,7 @@
 % The phone number is deliberately left out of this public repo.
 %------------------------------------------------------------
 
-\documentclass[a4paper,10pt]{article}
+\documentclass[a4paper,11pt]{article}
 
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
@@ -23,7 +23,7 @@
 \usepackage[utf8]{inputenc}
 \input{glyphtounicode}
 
-\usepackage[a4paper,top=0.7cm,bottom=0.6cm,left=1.4cm,right=1.4cm]{geometry}
+\usepackage[a4paper,top=1.3cm,bottom=1.2cm,left=1.5cm,right=1.5cm]{geometry}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -92,13 +92,25 @@
       \resumeItemListStart
         \resumeItem{Grade A in all four engineering project courses}
         \resumeItem{Completed: Electronics Design, Electronic Systems Design and Implementation I--III, Computer Networks}
-        \resumeItem{Third year: Embedded Systems, Advanced Sensor Systems, Radio Communication (Nordic nRF54L15), bachelor's thesis}
-        \resumeItem{Ongoing online courses (Phil's Lab): Mixed-Signal Hardware Design with KiCad, Advanced Digital Hardware Design}
+        \resumeItem{Third year: Embedded Systems, Advanced Sensor Systems, Radio Communication (Nordic nRF54L15), thesis}
+        \resumeItem{In progress (Phil's Lab): Mixed-Signal Hardware Design with KiCad, Advanced Digital Hardware Design}
       \resumeItemListEnd
     \resumeSubheading
       {Vest-Lofoten Upper Secondary School}{Leknes, Norway}
       {Sports and Physical Education}{Aug 2018 -- Jun 2021}
   \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Programming}{: C, C++, VHDL, Python, JavaScript, MATLAB, \LaTeX} \\
+     \textbf{Hardware}{: ESP32, STM32, AVR, Raspberry Pi, FPGA (MAX 10), FreeRTOS, analog circuits, PCB layout} \\
+     \textbf{Interfaces}{: I\textsuperscript{2}C, SPI, I\textsuperscript{2}S, UART, PWM, UDP, WebSocket, Wi-Fi} \\
+     \textbf{Tools}{: KiCad, LTspice, Quartus, STM32CubeIDE, LabVIEW, Git, Linux, Docker, oscilloscope, signal generator} \\
+     \textbf{Languages}{: Norwegian (native), English (fluent), Arabic}
+    }}
+ \end{itemize}
 
 %-----------PROJECTS-----------
 \section{Projects}
@@ -110,6 +122,7 @@
         \resumeItem{Led software in a team of three; real-time YOLOv8n object detection on a Raspberry Pi 5 at 6--8 FPS}
         \resumeItem{Mapped object position to seven zones, sent over UDP to an ESP32-C3 driving a haptic belt in under 100\,ms}
         \resumeItem{Added offline Norwegian speech output (Piper) and speech recognition (Whisper) in multithreaded Python}
+        \resumeItem{Learned to talk to experts before building. It made us drop our first idea, a pair of glasses}
       \resumeItemListEnd
 
     \resumeProjectHeading
@@ -117,6 +130,7 @@
       \resumeItemListStart
         \resumeItem{Responsible for the TX and RX modules and for test and verification on the board, in a team of two}
         \resumeItem{11 baud rates up to 1\,Mbit/s with 8x oversampling; no errors in tests against an ESP32}
+        \resumeItem{Learned to test with continuous data. Our first receiver worked until characters came back to back}
       \resumeItemListEnd
 
     \resumeProjectHeading
@@ -124,10 +138,11 @@
       \resumeItemListStart
         \resumeItem{Did the PCB layout in a team of two; traced a MOSFET wiring fault in revision 1 and corrected it in revision 2}
         \resumeItem{Revision 2 holds the output within $\pm$30\,mV for loads up to 2\,A, with 85.4\,\% peak measured efficiency}
+        \resumeItem{Learned how much a layout mistake can ruin, even when the calculations are right}
       \resumeItemListEnd
 
     \resumeProjectHeading
-      {\textbf{\href{https://github.com/temo2002/stm32f411-bare-metal-drivers}{Bare-Metal Peripheral Drivers for STM32F411}} $|$ \emph{C, ARM Cortex-M4, STM32CubeIDE}}{Aug 2025 -- Oct 2025}
+      {\textbf{\href{https://github.com/temo2002/stm32f411-bare-metal-drivers}{Bare-Metal Peripheral Drivers for STM32F411}} $|$ \emph{C, ARM Cortex-M4}}{Aug 2025 -- Oct 2025}
       \resumeItemListStart
         \resumeItem{Wrote register-level drivers for GPIO, I\textsuperscript{2}C, SPI, USART and clock setup without HAL, about 4\,700 lines of C}
         \resumeItem{Implemented blocking and interrupt-driven transfers with NVIC configuration and callback events}
@@ -136,30 +151,20 @@
     \resumeProjectHeading
       {\textbf{ECG Measurement System} $|$ \emph{LTspice, ESP32, C++, JavaScript}}{Aug 2025 -- Nov 2025}
       \resumeItemListStart
-        \resumeItem{Designed an analog front end with 1000\,V/V gain and 0.03--16\,Hz bandwidth; verified in LTspice and on prototype}
-        \resumeItem{R-peak detection on an ESP32, heart rate within 1--3 BPM of a reference, live view in the browser over WebSocket}
+        \resumeItem{Designed an analog front end with 1000\,V/V gain and 0.03--16\,Hz bandwidth; verified on a prototype}
+        \resumeItem{R-peak detection on an ESP32, heart rate within 1--3 BPM of a reference, live view over WebSocket}
+        \resumeItem{Learned that a working prototype is no guarantee. Our PCB had an offset fault and was never used for logging}
       \resumeItemListEnd
 
     \resumeProjectHeading
       {\textbf{Offline Voice Assistant for Smart Homes} $|$ \emph{ESP32, Python, Docker, Home Assistant}}{Jan 2025 -- Jun 2025}
       \resumeItemListStart
-        \resumeItem{Local speech-to-text from an ESP32 microphone controls Home Assistant without cloud services; up to 90\,\% accuracy}
+        \resumeItem{Local speech-to-text from an ESP32 microphone controls Home Assistant offline; up to 90\,\% accuracy}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
 
-%-----------SKILLS-----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Programming}{: C, C++, VHDL, Python, JavaScript, MATLAB, \LaTeX} \\
-     \textbf{Hardware}{: ESP32, STM32, AVR, Raspberry Pi, FPGA (MAX 10), FreeRTOS, analog filters and amplifiers, PCB layout} \\
-     \textbf{Interfaces}{: I\textsuperscript{2}C, SPI, I\textsuperscript{2}S, UART, PWM, UDP, WebSocket, Wi-Fi} \\
-     \textbf{Tools}{: KiCad, LTspice, Quartus, LabVIEW, Git, Linux, Docker, oscilloscope, signal generator} \\
-     \textbf{Languages}{: Norwegian (native), English (fluent), Arabic}
-    }}
- \end{itemize}
-
+\newpage
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
@@ -170,6 +175,7 @@
       \resumeItemListStart
         \resumeItem{Supervise lab and project work in Electronic System Design and Implementation I and II}
         \resumeItem{Planned and taught crash courses in C programming and analog filter design for about 17 students}
+        \resumeItem{Learned to explain the same thing in several ways until it makes sense}
       \resumeItemListEnd
 
     \resumeSubheading
@@ -180,7 +186,9 @@
       {Conscript Service, Signal Horn Player}{Sep 2021 -- Sep 2022}
       {His Majesty the King's Guard, 3rd Company (Band and Drill)}{Oslo, Norway}
       \resumeItemListStart
-        \resumeItem{Performed at the Platinum Jubilee in Windsor, on a Balkan tour, at tattoos in Basel and Oslo, and for heads of state}
+        \resumeItem{Performed at the Platinum Jubilee in Windsor and at tattoos in Basel and Oslo}
+        \resumeItem{Took part in a Balkan tour and performed for heads of state}
+        \resumeItem{Learned to show up prepared and get the details right every time}
       \resumeItemListEnd
 
     \resumeSubheading
