@@ -63,7 +63,6 @@ h2.sec { font-size: 28px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 
 .project { position: relative; display: grid; grid-template-columns: 320px 1fr; gap: 40px; padding: 32px 0; border-bottom: 1px solid var(--line); }
 .project .thumb { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--soft); }
 .project .thumb.whole { object-fit: contain; background: none; }
-.project pre.thumb { margin: 0; padding: 0 20px; display: flex; align-items: center; font: 12px/1.7 var(--mono); color: var(--body); overflow: hidden; }
 .project h3 { font-size: 20px; font-weight: 600; margin: 0 0 2px; }
 .status { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
 .project p { max-width: 38em; }

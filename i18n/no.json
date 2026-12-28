@@ -163,5 +163,7 @@
   "cf3_t": "Studiested",
   "cf3_d": "Trondheim",
   "cf4_t": "Prosjektfag",
-  "cf4_d": "A i alle fire"
+  "cf4_d": "A i alle fire",
+  "p4_img": "i2c-signal.webp",
+  "p4_alt": "Tegning av I2C-signalet når driveren sender adressen 0x68 med skrivebit og får ACK"
 }

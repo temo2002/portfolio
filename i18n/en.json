@@ -163,5 +163,7 @@
   "cf3_t": "Place of study",
   "cf3_d": "Trondheim",
   "cf4_t": "Project courses",
-  "cf4_d": "Grade A in all four"
+  "cf4_d": "Grade A in all four",
+  "p4_img": "i2c-signal-en.webp",
+  "p4_alt": "Drawing of the I2C signal when the driver sends address 0x68 with the write bit and gets an ACK"
 }
