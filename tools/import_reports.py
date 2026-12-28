@@ -289,7 +289,9 @@ def fig_html(e, f, esc, up, hero=False):
 
 
 def fig_grid(e, figs, esc, up):
-    return '<div class="gallery">' + "".join(fig_html(e, f, esc, up) for f in figs) + "</div>" if figs else ""
+    # Bare stående bilder: høye ruter, så ingen blir kuttet
+    tall = bool(figs) and all(f.get("fit") == "cover" and (f.get("h") or 0) > (f.get("w") or 1) for f in figs)
+    return f'<div class="gallery{" tall" if tall else ""}">' + "".join(fig_html(e, f, esc, up) for f in figs) + "</div>" if figs else ""
 
 
 def render_sections(e, esc, pdf_rel, up, ui):

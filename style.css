@@ -238,6 +238,8 @@ main > .back:last-child { display: inline-block; margin-top: 56px; }
 .tile img { display: block; width: 100%; height: 100%; object-fit: var(--fit, contain); }
 .tile:hover { border-color: var(--text); }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px 20px; margin: 22px 0 4px; }
+.gallery.tall { grid-template-columns: repeat(3, 1fr); }
+.gallery.tall .tile { aspect-ratio: 3 / 4; }
 .fig-hero { margin: 32px 0 0; }
 .fig-hero .tile { aspect-ratio: auto; border: 0; background: none !important; width: fit-content; max-width: 100%; }
 .fig-hero .tile img { width: auto; max-width: 100%; height: auto; max-height: 620px; }
@@ -290,7 +292,7 @@ body.lb-open { overflow: hidden; }
   .tl-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -24px 20px; padding: 0 24px; }
   .tl-filters button { flex: none; height: 40px; border-radius: 20px; }
   .tip { left: 12px !important; right: 12px; top: auto !important; bottom: 12px; width: auto; max-height: 72vh; z-index: 130; }
-  .gallery { grid-template-columns: 1fr; }
+  .gallery, .gallery.tall { grid-template-columns: 1fr; }
   .tile { aspect-ratio: auto; }
   .tile img { height: auto; }
   .lb { padding: 56px 12px 72px; }

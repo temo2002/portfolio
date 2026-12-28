@@ -29,6 +29,32 @@
         "Jeg tjenestegjorde i musikktroppen og spilte signalhorn.",
         "Blant oppdragene jeg var med på, var oppvisning i forbindelse med dronning Elizabeths platinajubileum i Windsor, en turné på Balkan og militære tattoos i Basel og Oslo. Jeg var også med på flere oppdrag for statsoverhoder.",
         "Slike oppdrag stiller store krav til forberedelse, punktlighet og samspill, ofte i en annen setting og med lite rom for feil."
+      ],
+      "figures": [
+        {
+          "file": "img/trompet.webp",
+          "w": 1244,
+          "h": 1800,
+          "bg": "#ffffff",
+          "fit": "cover",
+          "caption": "Med trompeten, foran notestativene til kompaniet."
+        },
+        {
+          "file": "img/uniform.webp",
+          "w": 1350,
+          "h": 1800,
+          "bg": "#ffffff",
+          "fit": "cover",
+          "caption": "I gardeuniform ved sjøen."
+        },
+        {
+          "file": "img/vinter.webp",
+          "w": 1350,
+          "h": 1800,
+          "bg": "#ffffff",
+          "fit": "cover",
+          "caption": "Vinteruniform i snøvær."
+        }
       ]
     },
     {
@@ -97,8 +123,21 @@
       "Store norske leksikon (Norwegian encyclopedia)",
       "3rd Company Band & Drill"
     ],
-    "captions": {},
+    "captions": {
+      "img/marsj.webp": "The 3rd Company on the march, June 2022.",
+      "img/trompet.webp": "With the trumpet, in front of the company's music stands.",
+      "img/uniform.webp": "In the Guard's uniform by the sea.",
+      "img/vinter.webp": "Winter uniform in the snow."
+    },
     "label": "King's Guard"
   },
-  "label": "Kongens Garde"
+  "label": "Kongens Garde",
+  "hero": {
+    "file": "img/marsj.webp",
+    "w": 1800,
+    "h": 1200,
+    "bg": "#ffffff",
+    "fit": "contain",
+    "caption": "3. gardekompani på marsj, juni 2022."
+  }
 }
