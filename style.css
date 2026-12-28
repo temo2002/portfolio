@@ -104,17 +104,13 @@ h2.sec { font-size: 28px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 
 .also { margin: 44px 0 0; padding-top: 20px; border-top: 1px solid var(--line); color: var(--body); }
 .also strong { font-weight: 600; color: var(--text); }
 
-.contact { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: center; background: var(--text); color: #fff; padding: 56px; border-radius: 4px; }
-.contact .lead { color: #d5d9de; margin: 0 0 28px; }
+.contact { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: center; background: var(--soft); padding: 56px; border-radius: 4px; }
+.contact .lead { color: var(--body); margin: 0 0 28px; }
 .contact .links { display: flex; gap: 14px 26px; flex-wrap: wrap; align-items: center; margin: 0; }
-.contact .btn { background: #fff; color: var(--text); border-color: #fff; }
-.contact .btn:hover { background: #e4e7ea; border-color: #e4e7ea; }
-.contact .link:hover { color: #fff; text-decoration-color: #fff; }
-.contact a:focus-visible { outline-color: #fff; }
 .contact dl { margin: 0; }
-.contact dl div { padding: 12px 0; border-bottom: 1px solid #3a4049; }
+.contact dl div { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .contact dl div:last-child { border: 0; }
-.contact dt { font-size: 14px; color: #a9b0b9; }
+.contact dt { font-size: 14px; color: var(--muted); }
 .contact dd { margin: 0; }
 
 footer { width: min(1080px, calc(100% - 48px)); margin: 96px auto 0; padding: 24px 0 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
