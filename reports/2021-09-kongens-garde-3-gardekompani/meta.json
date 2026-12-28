@@ -37,7 +37,7 @@
           "h": 1800,
           "bg": "#ffffff",
           "fit": "cover",
-          "caption": "Med trompeten, foran notestativene til kompaniet."
+          "caption": "Med trompeten i Nidarosdomen."
         },
         {
           "file": "img/uniform.webp",
@@ -125,7 +125,7 @@
     ],
     "captions": {
       "img/marsj.webp": "The 3rd Company marching in Tirana, Albania, on the Balkan tour in June 2022. Photo: Harald Berger / Norwegian Armed Forces",
-      "img/trompet.webp": "With the trumpet, in front of the company's music stands.",
+      "img/trompet.webp": "With the trumpet in Nidaros Cathedral, Trondheim.",
       "img/uniform.webp": "In the Guard's uniform by the sea.",
       "img/vinter.webp": "Winter uniform in the snow."
     },
