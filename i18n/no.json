@@ -44,7 +44,7 @@
   "about_p2": "Før jeg begynte på studiet gikk jeg idrettsfag på videregående, var i førstegangstjeneste i Kongens Garde, jobbet et halvt år som vikar og tok forkurs i realfag. Nå tar jeg bachelor i elektronisk systemdesign på NTNU. Ved siden av studiene har jeg vært tillitsvalgt og sittet i referansegrupper. Jeg liker å få ting til å gå rundt for andre, enten det er et kurs eller en treningsleir i Spania for 40 stykker.",
   "about_p3": "Jeg snakker norsk, engelsk og arabisk.",
   "sec_tools": "Ferdigheter",
-  "contact_text": "Jeg ser etter sommerjobb innen elektronikk og innebygde systemer. Send gjerne en e-post, også om du bare lurer på noe om et av prosjektene.",
+  "contact_text": "Jeg ser etter sommerjobb innen elektronikk og innebygde systemer. Det jeg har likt best så langt, er å tegne kretskort og være med hele veien til et ferdig produkt. Jeg vil helst ha en jobb der jeg får jobbe teknisk og samtidig snakke med folk.",
   "lang": "nb",
   "root": "",
   "id_work": "arbeid",
@@ -176,5 +176,6 @@
   "now2_d": "Tar kurset Mixed-Signal Hardware Design with KiCad av Philip Salmony (Phil’s Lab), fra idé til kort som er klart for produksjon.",
   "now3_t": "Avansert digital maskinvare",
   "now3_d": "Tar også Advanced Digital Hardware Design av samme kursholder, om kort med FPGA, DDR3-minne og raske grensesnitt.",
-  "video_link": "Se video ↗"
+  "video_link": "Se video ↗",
+  "contact_mail": "Send gjerne en e-post, også om du bare lurer på noe om et av prosjektene."
 }

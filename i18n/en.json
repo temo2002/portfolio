@@ -55,7 +55,7 @@
   "about_p2": "Before my degree I did sports studies in upper secondary school, served in the King's Guard, worked six months as a substitute teacher and took a preparatory science course. Now I am doing a bachelor in electronic systems design at NTNU. Alongside my studies I have been a class representative and sat on reference groups. I like making things run smoothly for others, whether it is a course or a training camp in Spain for 40 people.",
   "about_p3": "I speak Norwegian, English and Arabic.",
   "sec_tools": "Skills",
-  "contact_text": "I am looking for a summer job in electronics and embedded systems. Feel free to send an email, also if you just wonder about one of the projects.",
+  "contact_text": "I am looking for a summer job in electronics and embedded systems. What I have enjoyed most so far is designing circuit boards and following them all the way to a finished product. I would like a job where I get to do technical work and also talk to people.",
   "sec_featured": "Selected work",
   "proj_prefix": "en/projects/",
   "more": "Read more",
@@ -176,5 +176,6 @@
   "now2_d": "Taking the course Mixed-Signal Hardware Design with KiCad by Philip Salmony (Phil’s Lab), from idea to a board ready for manufacturing.",
   "now3_t": "Advanced digital hardware",
   "now3_d": "Also taking Advanced Digital Hardware Design by the same instructor, on boards with FPGAs, DDR3 memory and high-speed interfaces.",
-  "video_link": "Watch video ↗"
+  "video_link": "Watch video ↗",
+  "contact_mail": "Feel free to send an email, also if you just wonder about one of the projects."
 }
