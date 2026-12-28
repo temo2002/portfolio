@@ -276,7 +276,7 @@ def fig_html(e, f, esc, up, hero=False):
     w, h = f.get("w"), f.get("h")
     dims = f' width="{w}" height="{h}"' if w and h else ""
     fit = "contain" if hero else f.get("fit", "contain")
-    bg = f.get("bg", "#f3f4f5")
+    bg = f.get("bg", "#ffffff")
     cap_txt = f.get("caption", "")
     cap = f'<figcaption>{esc(cap_txt)}</figcaption>' if cap_txt else ""
     lazy = "" if hero else ' loading="lazy"'
@@ -355,7 +355,7 @@ def render_page(e0, lang="no", near=()):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(e["title"])} · Temmam Nabil Altaie</title>
 <meta name="description" content="{esc(e["shortDescription"])}">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f3f5f7">
 <link rel="icon" href="{up}icon.png">
 <link rel="preload" href="{up}fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}style.css?v={asset_v("style.css")}">
