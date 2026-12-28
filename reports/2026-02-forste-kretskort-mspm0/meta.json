@@ -31,9 +31,9 @@
       ],
       "figures": [
         {
-          "file": "img/underside.webp",
-          "w": 1500,
-          "h": 796,
+          "file": "img/3d-underside.webp",
+          "w": 1800,
+          "h": 1008,
           "bg": "#ffffff",
           "fit": "contain",
           "caption": "Undersiden er nesten bare jordplan."
@@ -48,12 +48,12 @@
     }
   ],
   "hero": {
-    "file": "img/overside.webp",
-    "w": 1500,
-    "h": 796,
+    "file": "img/3d-overside.webp",
+    "w": 1800,
+    "h": 1008,
     "bg": "#ffffff",
     "fit": "contain",
-    "caption": "Oversiden, tegnet ut fra produksjonsfilene (Gerber)."
+    "caption": "Oversiden med alle komponentene på plass, som 3D-render. Tag-Connect til høyre skal stå tomt."
   },
   "figures": [],
   "noPdf": true,
@@ -93,8 +93,8 @@
       }
     ],
     "captions": {
-      "img/overside.webp": "Top side, rendered from the production files (Gerber).",
-      "img/underside.webp": "The bottom side is almost all ground plane."
+      "img/3d-overside.webp": "The top side with all components in place, as a 3D render. The Tag-Connect footprint on the right is meant to be empty.",
+      "img/3d-underside.webp": "The bottom side is almost all ground plane."
     },
     "facts": [
       [
