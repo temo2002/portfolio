@@ -42,7 +42,7 @@
     {
       "title": "Revisjon 2",
       "paragraphs": [
-        "Layouten ble tegnet om i KiCad med riktig kobling, kompakt hot loop og bedre returstrømmer. Komponentverdiene ble også justert for større margin: spole 4,7 µH, utgangskondensator 220 µF og sensemotstand 4 mΩ."
+        "Jeg tegnet layouten om i KiCad med riktig kobling, kompakt hot loop og bedre returstrømmer. Komponentverdiene ble også justert for større margin: spole 4,7 µH, utgangskondensator 220 µF og sensemotstand 4 mΩ."
       ],
       "bullets": [
         "Alle fire laster oppfyller både spenningskravet og ripplekravet",
@@ -146,7 +146,7 @@
       {
         "title": "Revision 2",
         "paragraphs": [
-          "The layout was redrawn in KiCad with the correct wiring, a compact hot loop and better return currents. Component values were also adjusted for more margin: inductor 4.7 µH, output capacitor 220 µF and sense resistor 4 mΩ."
+          "I redrew the layout in KiCad with the correct wiring, a compact hot loop and better return currents. Component values were also adjusted for more margin: inductor 4.7 µH, output capacitor 220 µF and sense resistor 4 mΩ."
         ],
         "bullets": [
           "All four loads meet both the voltage requirement and the ripple requirement",

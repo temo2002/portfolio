@@ -93,7 +93,7 @@
   "p2_t4": "JavaScript",
   "p3_status": "Group project of two, 2026",
   "p3_title": "Buck converter, 5 V to 1 V",
-  "p3_text": "Synchronous buck converter with the LTC3807 holding the output within ±30 mV. Two PCB revisions, where the first failed because of a wiring error.",
+  "p3_text": "Synchronous buck converter with the LTC3807. I drew the circuit board in KiCad. The first revision failed because of a wiring error, while revision two keeps the output within ±30 mV.",
   "p3_t1": "LTC3807",
   "p3_t2": "KiCad",
   "p3_t3": "LTspice",
