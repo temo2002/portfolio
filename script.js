@@ -18,6 +18,28 @@ burger.addEventListener("click", () => {
 });
 menu.addEventListener("click", (e) => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
 
+// ---------- Hvor på siden er vi ----------
+// Linjen under menyen viser hvor langt man har rullet, og menyvalget for delen man er i blir markert.
+const spots = [...menu.querySelectorAll('a[href^="#"]')].map((a) => ({ a, sec: $(a.hash.slice(1)) })).filter((s) => s.sec);
+let spot = null, spotWait = 0;
+function markSpot() {
+  spotWait = 0;
+  const max = document.documentElement.scrollHeight - innerHeight, at = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+  $("progress").style.transform = `scaleX(${at})`;
+  const line = innerHeight * 0.4;
+  const now = scrollY >= max - 2 && max > 0 ? spots[spots.length - 1] : spots.filter((s) => s.sec.getBoundingClientRect().top <= line).pop() || null;
+  if (now === spot) return;
+  if (spot) spot.a.removeAttribute("aria-current");
+  if (now) now.a.setAttribute("aria-current", "true");
+  $("navNow").textContent = now ? now.a.textContent : "";
+  spot = now;
+}
+const queueSpot = () => { if (!spotWait) spotWait = requestAnimationFrame(markSpot); };
+addEventListener("scroll", queueSpot, { passive: true });
+addEventListener("resize", queueSpot);
+new ResizeObserver(queueSpot).observe(document.body); // høyden endres når bilder og tidslinje lastes
+markSpot();
+
 // ---------- Tidslinje ----------
 // Oversikt øverst, et utsnitt man kan dra under, og en boks med detaljer når man trykker på noe.
 const EARLY = 2018; // årene før dette deler én kolonne
