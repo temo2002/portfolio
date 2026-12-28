@@ -2,7 +2,7 @@
   "id": "2026-12-egen-drone",
   "label": "Egen drone",
   "title": "Drone fra bunnen av",
-  "shortDescription": "Jeg skal lage min egen drone, med egen flight controller og egne motorstyringer (ESC). Kretskortene tegner jeg selv.",
+  "shortDescription": "Jeg skal lage min egen drone, med egen flight controller og egne motorstyringer (ESC). Kretskortene designer jeg selv.",
   "tags": [
     "KiCad",
     "flight controller",

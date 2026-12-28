@@ -2,7 +2,7 @@
   "id": "2026-12-mixed-signal-kort",
   "label": "Mixed-signal-kort",
   "title": "Mixed-signal-kort i KiCad",
-  "shortDescription": "Jeg tegner et mixed-signal-kort mens jeg tar kurset Mixed-Signal Hardware Design with KiCad av Philip Salmony (Phil’s Lab).",
+  "shortDescription": "Jeg designer et mixed-signal-kort mens jeg tar kurset Mixed-Signal Hardware Design with KiCad av Philip Salmony (Phil’s Lab).",
   "tags": [
     "KiCad",
     "mixed-signal",

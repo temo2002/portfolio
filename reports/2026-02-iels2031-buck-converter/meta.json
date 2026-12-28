@@ -15,7 +15,7 @@
     "PCB"
   ],
   "noPdf": true,
-  "lede": "Det første kortet kollapset til 0,4 V ved full last. Vi fant en koblingsfeil i layouten, og jeg tegnet kortet på nytt. Det andre holder 1 V innenfor ±30 mV opp til 2 A. Gruppeprosjekt på to.",
+  "lede": "Det første kortet kollapset til 0,4 V ved full last. Vi fant en koblingsfeil i layouten, og jeg designet kortet på nytt. Det andre holder 1 V innenfor ±30 mV opp til 2 A. Gruppeprosjekt på to.",
   "hero": {
     "file": "img/kort-rev2.webp",
     "w": 863,
@@ -78,7 +78,7 @@
     {
       "title": "Revisjon 2",
       "paragraphs": [
-        "Jeg tegnet layouten om i KiCad med riktig kobling, kompakt hot loop og bedre returstrømmer. Komponentverdiene ble også justert for større margin: spole 4,7 µH, utgangskondensator 220 µF og sensemotstand 4 mΩ."
+        "Jeg designet layouten på nytt i KiCad med riktig kobling, kompakt hot loop og bedre returstrømmer. Komponentverdiene ble også justert for større margin: spole 4,7 µH, utgangskondensator 220 µF og sensemotstand 4 mΩ."
       ],
       "bullets": [
         "Alle fire laster oppfyller både spenningskravet og ripplekravet",
@@ -149,7 +149,7 @@
       "LTspice",
       "PCB"
     ],
-    "lede": "The first board collapsed to 0.4 V at full load. We found a wiring error in the layout, and I redrew the board. The second one holds 1 V within ±30 mV up to 2 A. Group project of two.",
+    "lede": "The first board collapsed to 0.4 V at full load. We found a wiring error in the layout, and I redesigned the board. The second one holds 1 V within ±30 mV up to 2 A. Group project of two.",
     "sections": [
       {
         "title": "The task",
@@ -168,7 +168,7 @@
       {
         "title": "Revision 2",
         "paragraphs": [
-          "I redrew the layout in KiCad with the correct wiring, a compact hot loop and better return currents. Component values were also adjusted for more margin: inductor 4.7 µH, output capacitor 220 µF and sense resistor 4 mΩ."
+          "I redesigned the layout in KiCad with the correct wiring, a compact hot loop and better return currents. Component values were also adjusted for more margin: inductor 4.7 µH, output capacitor 220 µF and sense resistor 4 mΩ."
         ],
         "bullets": [
           "All four loads meet both the voltage requirement and the ripple requirement",
@@ -232,7 +232,7 @@
   "facts": [
     [
       "Min rolle",
-      "Tegnet kretskortet i KiCad"
+      "Designet kretskortet i KiCad"
     ],
     [
       "Ut",
