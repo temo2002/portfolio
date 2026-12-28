@@ -180,7 +180,7 @@ main > .back:last-child { display: inline-block; margin-top: 56px; }
 .tile:hover { border-color: var(--text); }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px 20px; margin: 22px 0 4px; }
 .fig-hero { margin: 32px 0 0; }
-.fig-hero .tile { aspect-ratio: auto; border: 0; }
+.fig-hero .tile { aspect-ratio: auto; border: 0; width: fit-content; max-width: 100%; }
 .fig-hero .tile img { width: auto; max-width: 100%; height: auto; max-height: 620px; }
 .fig.wide { grid-column: 1 / -1; }
 .fig.wide .tile { aspect-ratio: auto; }
