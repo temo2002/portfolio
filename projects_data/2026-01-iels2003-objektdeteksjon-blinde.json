@@ -4,7 +4,7 @@
   "category": "school",
   "isProject": true,
   "start": "2026-01",
-  "shortDescription": "Bærbart hjelpemiddel som finner frukt med kamerabasert objektdeteksjon og viser retningen med et vibrasjonsbelte og norsk tale. Gruppeprosjekt på tre.",
+  "shortDescription": "Bærbart hjelpemiddel som identifiserer frukt med kamerabasert objektdeteksjon og viser retningen med et vibrasjonsbelte og norsk tale. Gruppeprosjekt på tre.",
   "tags": [
     "YOLOv8",
     "Raspberry Pi 5",
@@ -24,7 +24,7 @@
   "en": {
     "title": "Object detection for the blind and visually impaired",
     "label": "Object detection",
-    "shortDescription": "Wearable aid that finds fruit with camera-based object detection and shows the direction with a vibration belt and Norwegian speech. Group project of three.",
+    "shortDescription": "Wearable aid that identifies fruit with camera-based object detection and shows the direction with a vibration belt and Norwegian speech. Group project of three.",
     "tags": [
       "YOLOv8",
       "Raspberry Pi 5",
