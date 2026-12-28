@@ -149,32 +149,121 @@
 
   <section id="{{id_about}}">
     <h2 class="sec">{{sec_about}}</h2>
-        <div class="about-text">
-        <p>{{about_p1}}</p>
+    <div class="about">
+      <div class="about-text">
+        <p class="lead">{{about_p1}}</p>
         <p>{{about_p2}}</p>
         <p>{{about_p3}}</p>
+      </div>
+      <div class="about-points">
+        <div>
+          <h3>{{ab1_t}}</h3>
+          <p>{{ab1_d}}</p>
+          <a class="link" href="{{root}}{{proj_prefix}}2008-nysgjerrighet.html">{{ab1_l}}</a>
+        </div>
+        <div>
+          <h3>{{ab2_t}}</h3>
+          <p>{{ab2_d}}</p>
+        </div>
+        <div>
+          <h3>{{ab3_t}}</h3>
+          <p>{{ab3_d}}</p>
+          <a class="link" href="{{root}}{{proj_prefix}}2021-09-kongens-garde-3-gardekompani.html">{{ab3_l}}</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="{{id_tools}}">
     <h2 class="sec">{{sec_tools}}</h2>
-    <dl class="tools">
-      <dt>{{step1_t}}</dt><dd>{{step1_d}}</dd>
-      <dt>{{step2_t}}</dt><dd>{{step2_d}}</dd>
-      <dt>{{step3_t}}</dt><dd>{{step3_d}}</dd>
-      <dt>{{step4_t}}</dt><dd>{{step4_d}}</dd>
-    </dl>
+    <div class="skills">
+      <article class="skill">
+        <img src="{{root}}reports/2026-02-forste-kretskort-mspm0/img/overside.webp" alt="{{sk_pcb_alt}}" width="1500" height="796" style="object-position: 50% 50%" loading="lazy">
+        <h3>{{sk_pcb_t}}</h3>
+        <p>{{sk_pcb_d}}</p>
+        <p class="skill-tools">{{sk_pcb_v}}</p>
+        <ul>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2026-02-iels2031-buck-converter.html">{{sk_pcb_l1}}</a></li>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2026-02-forste-kretskort-mspm0.html">{{sk_pcb_l2}}</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="{{root}}reports/2025-11-dp8-aliasfilter/img/brodbrett.webp" alt="{{sk_ana_alt}}" width="556" height="196" style="object-position: 62% 50%" loading="lazy">
+        <h3>{{sk_ana_t}}</h3>
+        <p>{{sk_ana_d}}</p>
+        <p class="skill-tools">{{sk_ana_v}}</p>
+        <ul>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2025-08-iels2002-ekg-malesystem.html">{{sk_ana_l1}}</a></li>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2025-11-dp8-aliasfilter.html">{{sk_ana_l2}}</a></li>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2025-01-dp1-signalnivaaregulator.html">{{sk_ana_l3}}</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="{{root}}reports/2025-09-dp6-reaksjonstrener/img/brodbrett.webp" alt="{{sk_emb_alt}}" width="1400" height="638" style="object-position: 50% 50%" loading="lazy">
+        <h3>{{sk_emb_t}}</h3>
+        <p>{{sk_emb_d}}</p>
+        <p class="skill-tools">{{sk_emb_v}}</p>
+        <ul>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2025-08-stm32f411-drivere.html">{{sk_emb_l1}}</a></li>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2025-09-dp6-reaksjonstrener.html">{{sk_emb_l2}}</a></li>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2026-01-iels2003-objektdeteksjon-blinde.html">{{sk_emb_l3}}</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="{{root}}reports/2026-11-iels3012-safe/img/kort.webp" alt="{{sk_fpga_alt}}" width="685" height="528" style="object-position: 50% 100%" loading="lazy">
+        <h3>{{sk_fpga_t}}</h3>
+        <p>{{sk_fpga_d}}</p>
+        <p class="skill-tools">{{sk_fpga_v}}</p>
+        <ul>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2026-11-iels3012-uart-fpga.html">{{sk_fpga_l1}}</a></li>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2026-11-iels3012-safe.html">{{sk_fpga_l2}}</a></li>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2026-09-iels3012-alu.html">{{sk_fpga_l3}}</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="{{root}}reports/2026-04-dp12-artikulasjonstrener/img/oled.webp" alt="{{sk_dsp_alt}}" width="342" height="637" style="object-position: 50% 72%" loading="lazy">
+        <h3>{{sk_dsp_t}}</h3>
+        <p>{{sk_dsp_d}}</p>
+        <p class="skill-tools">{{sk_dsp_v}}</p>
+        <ul>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2026-06-dp10-fsk-demodulator.html">{{sk_dsp_l1}}</a></li>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2026-06-dp11-iir-notch-filter.html">{{sk_dsp_l2}}</a></li>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2025-05-dp4-kunstig-romklang.html">{{sk_dsp_l3}}</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="{{root}}reports/2026-11-iels3011-avstandssensorer/img/multimeter.webp" alt="{{sk_mea_alt}}" width="1500" height="1289" style="object-position: 50% 50%" loading="lazy">
+        <h3>{{sk_mea_t}}</h3>
+        <p>{{sk_mea_d}}</p>
+        <p class="skill-tools">{{sk_mea_v}}</p>
+        <ul>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2026-11-iels3011-avstandssensorer.html">{{sk_mea_l1}}</a></li>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2026-12-iels3011-fargesensor.html">{{sk_mea_l2}}</a></li>
+          <li><a class="link" href="{{root}}{{proj_prefix}}2026-10-iels3011-gronn-te.html">{{sk_mea_l3}}</a></li>
+        </ul>
+      </article>
+    </div>
+    <p class="also"><strong>{{also_t}}</strong> {{also_d}}</p>
   </section>
 
   <section id="{{id_contact}}">
-    <h2 class="sec">{{sec_contact}}</h2>
     <div class="contact">
-      <p>{{contact_text}}</p>
-      <p class="links">
-        <a class="btn primary" href="mailto:temmam.nabil@gmail.com">temmam.nabil@gmail.com</a>
-        <a class="link" href="https://github.com/temo2002">GitHub ↗</a>
-        <a class="link" href="https://www.linkedin.com/in/temmam-altaie-23918329b/">LinkedIn ↗</a>
-      </p>
+      <div>
+        <h2 class="sec">{{contact_title}}</h2>
+        <p class="lead">{{contact_text}}</p>
+        <p class="links">
+          <a class="btn" href="mailto:temmam.nabil@gmail.com">temmam.nabil@gmail.com</a>
+          <a class="link" href="{{cv_href}}" target="_blank" rel="noopener">{{btn_cv}}</a>
+          <a class="link" href="https://www.linkedin.com/in/temmam-altaie-23918329b/">LinkedIn ↗</a>
+          <a class="link" href="https://github.com/temo2002">GitHub ↗</a>
+        </p>
+      </div>
+      <dl>
+        <div><dt>{{cf1_t}}</dt><dd>{{cf1_d}}</dd></div>
+        <div><dt>{{cf2_t}}</dt><dd>{{cf2_d}}</dd></div>
+        <div><dt>{{cf3_t}}</dt><dd>{{cf3_d}}</dd></div>
+        <div><dt>{{cf4_t}}</dt><dd>{{cf4_d}}</dd></div>
+      </dl>
     </div>
   </section>
 </main>

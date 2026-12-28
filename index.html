@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon.png">
 <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=74bc1a0c">
+<link rel="stylesheet" href="style.css?v=88d521f0">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/">
@@ -35,7 +35,7 @@
     <a href="#arbeid">Arbeid</a>
     <a href="#tidslinje">Tidslinje</a>
     <a href="#om">Om meg</a>
-    <a href="#verktoy">Verktøy</a>
+    <a href="#verktoy">Ferdigheter</a>
     <a href="#kontakt">Kontakt</a>
     <a href="cv/Temmam_Altaie_CV.pdf" target="_blank" rel="noopener">CV</a>
     <a class="lang-switch" href="en/" hreflang="en" lang="en" title="English version">EN</a>
@@ -146,32 +146,121 @@
 
   <section id="om">
     <h2 class="sec">Om meg</h2>
-        <div class="about-text">
-        <p>Jeg vokste opp i Lofoten, og interessen for elektronikk startet tidlig, med pappa som største inspirasjonskilde. Veien hit ble likevel litt krokete: idrettsfag på videregående, militæret (førstegangstjeneste i Kongens Garde), et halvt år som vikar, så realfag-forkurs, så bachelor i elektronisk systemdesign på NTNU. Jeg tror den veien er grunnen til at jeg er god til å forklare. Jeg husker godt hvordan det er å ikke forstå det ennå. Tiden i militæret, i 3. gardekompani, lærte meg disiplin, orden og presisjon, som jeg tar med meg inn i ingeniørarbeidet.</p>
-        <p>Ved siden av studiene har jeg vært tillitsvalgt, sittet i referansegrupper og tatt lederroller. Jeg liker å få ting til å gå rundt for andre, enten det er et kurs eller en treningsgruppe.</p>
+    <div class="about">
+      <div class="about-text">
+        <p class="lead">Jeg vokste opp i Lofoten, og interessen for elektronikk startet tidlig, med pappa som største inspirasjonskilde.</p>
+        <p>Veien hit ble likevel litt krokete: idrettsfag på videregående, førstegangstjeneste i Kongens Garde, et halvt år som vikar, realfag-forkurs og så bachelor i elektronisk systemdesign på NTNU. Ved siden av studiene har jeg vært tillitsvalgt og sittet i referansegrupper. Jeg liker å få ting til å gå rundt for andre, enten det er et kurs eller en treningsleir i Spania for 40 stykker.</p>
         <p>Jeg snakker norsk, engelsk og arabisk, og har tilknytning til arabisk språk og irakisk kultur.</p>
+      </div>
+      <div class="about-points">
+        <div>
+          <h3>Måtte alltid se hva som var inni</h3>
+          <p>Radiobilene mine ble åpnet for å se hvordan de var laget. Som 13-åring bygde jeg en egen RC-bil med Arduino sammen med pappa.</p>
+          <a class="link" href="projects/2008-nysgjerrighet.html">Slik startet det</a>
+        </div>
+        <div>
+          <h3>Liker å forklare</h3>
+          <p>Jeg husker godt hvordan det er å ikke forstå det ennå. Det har jeg med meg som læringsassistent i to fag, og da jeg holdt lynkurs i C og analog filterdesign for rundt 17 studenter.</p>
+        </div>
+        <div>
+          <h3>Vant til at det må sitte</h3>
+          <p>I 3. gardekompani spilte jeg signalhorn, blant annet på dronning Elizabeths platinajubileum i Windsor. Der lærte jeg disiplin, orden og presisjon, og det tar jeg med meg inn i ingeniørarbeidet.</p>
+          <a class="link" href="projects/2021-09-kongens-garde-3-gardekompani.html">Om året i Garden</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="verktoy">
-    <h2 class="sec">Verktøy</h2>
-    <dl class="tools">
-      <dt>Måle</dt><dd>Oscilloskop, signalgenerator og multimeter</dd>
-      <dt>Designe</dt><dd>Analog elektronikk, filterdesign, radiokommunikasjon</dd>
-      <dt>Programmere</dt><dd>C og innebygde systemer</dd>
-      <dt>Dokumentere</dt><dd>LaTeX og Overleaf</dd>
-    </dl>
+    <h2 class="sec">Ferdigheter</h2>
+    <div class="skills">
+      <article class="skill">
+        <img src="reports/2026-02-forste-kretskort-mspm0/img/overside.webp" alt="3D-visning av mitt første kretskort med MSPM0" width="1500" height="796" style="object-position: 50% 50%" loading="lazy">
+        <h3>Kretskort</h3>
+        <p>Jeg tegnet utlegget til buck-kortet. Første revisjon feilet, og den andre holder 1 V innenfor ±30 mV.</p>
+        <p class="skill-tools">KiCad, LTspice</p>
+        <ul>
+          <li><a class="link" href="projects/2026-02-iels2031-buck-converter.html">Buck converter</a></li>
+          <li><a class="link" href="projects/2026-02-forste-kretskort-mspm0.html">Første kretskort</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="reports/2025-11-dp8-aliasfilter/img/brodbrett.webp" alt="Fjerde ordens aliasfilter på brødbrett" width="556" height="196" style="object-position: 62% 50%" loading="lazy">
+        <h3>Analog elektronikk</h3>
+        <p>Forsterkere og aktive filtre, fra utregning og simulering til målt krets. EKG-forsterkeren har rundt 1000 ganger forsterkning.</p>
+        <p class="skill-tools">Operasjonsforsterkere, Sallen-Key, LTspice</p>
+        <ul>
+          <li><a class="link" href="projects/2025-08-iels2002-ekg-malesystem.html">EKG-målesystem</a></li>
+          <li><a class="link" href="projects/2025-11-dp8-aliasfilter.html">Aliasfilter</a></li>
+          <li><a class="link" href="projects/2025-01-dp1-signalnivaaregulator.html">Signalnivåregulator</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="reports/2025-09-dp6-reaksjonstrener/img/brodbrett.webp" alt="Reaksjonstrener med ESP32, knapper og lysdioder på brødbrett" width="1400" height="638" style="object-position: 50% 50%" loading="lazy">
+        <h3>Innebygd programvare</h3>
+        <p>Fra drivere på registernivå, uten HAL, til sanntidsoppgaver i FreeRTOS og kommunikasjon mellom flere enheter.</p>
+        <p class="skill-tools">C, C++, STM32, ESP32, AVR, FreeRTOS</p>
+        <ul>
+          <li><a class="link" href="projects/2025-08-stm32f411-drivere.html">STM32-drivere</a></li>
+          <li><a class="link" href="projects/2025-09-dp6-reaksjonstrener.html">Reaksjonstrener</a></li>
+          <li><a class="link" href="projects/2026-01-iels2003-objektdeteksjon-blinde.html">Objektdeteksjon</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="reports/2026-11-iels3012-safe/img/kort.webp" alt="DE10-Lite-kort som viser koden 4321 på sjusegmentdisplayet" width="685" height="528" style="object-position: 50% 100%" loading="lazy">
+        <h3>FPGA og digital logikk</h3>
+        <p>UART i VHDL, testet mot en ESP32 uten feil på 11 baudrater, opp til 1 Mbit/s.</p>
+        <p class="skill-tools">VHDL, Quartus, DE10-Lite</p>
+        <ul>
+          <li><a class="link" href="projects/2026-11-iels3012-uart-fpga.html">UART på FPGA</a></li>
+          <li><a class="link" href="projects/2026-11-iels3012-safe.html">Safe</a></li>
+          <li><a class="link" href="projects/2026-09-iels3012-alu.html">ALU</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="reports/2026-04-dp12-artikulasjonstrener/img/oled.webp" alt="Frekvensspektrum vist på en liten OLED-skjerm" width="342" height="637" style="object-position: 50% 72%" loading="lazy">
+        <h3>Signalbehandling</h3>
+        <p>Digitale filtre og FFT på små mikrokontrollere med fastpunktregning. Notch-filteret demper en forstyrrende tone med rundt 45 dB i MATLAB.</p>
+        <p class="skill-tools">FIR, IIR, FFT, Q15, MATLAB</p>
+        <ul>
+          <li><a class="link" href="projects/2026-06-dp10-fsk-demodulator.html">FSK-demodulator</a></li>
+          <li><a class="link" href="projects/2026-06-dp11-iir-notch-filter.html">Notch-filter</a></li>
+          <li><a class="link" href="projects/2025-05-dp4-kunstig-romklang.html">Kunstig romklang</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="reports/2026-11-iels3011-avstandssensorer/img/multimeter.webp" alt="Kontroll av spenningen fra en avstandssensor med multimeter" width="1500" height="1289" style="object-position: 50% 50%" loading="lazy">
+        <h3>Måling og sensorer</h3>
+        <p>Jeg kalibrerer sensorer, logger data og finner ut hvor målingen slutter å stemme. Fargesensoren traff fem farger innenfor 3°, men bommet på lilla.</p>
+        <p class="skill-tools">Oscilloskop, signalgenerator, multimeter, LabVIEW, NI myDAQ</p>
+        <ul>
+          <li><a class="link" href="projects/2026-11-iels3011-avstandssensorer.html">Avstandssensorer</a></li>
+          <li><a class="link" href="projects/2026-12-iels3011-fargesensor.html">Fargesensor</a></li>
+          <li><a class="link" href="projects/2026-10-iels3011-gronn-te.html">Grønn te</a></li>
+        </ul>
+      </article>
+    </div>
+    <p class="also"><strong>Bruker også:</strong> Python, JavaScript, Raspberry Pi, Linux, Docker, Git og LaTeX. Har radiokommunikasjon som fag.</p>
   </section>
 
   <section id="kontakt">
-    <h2 class="sec">Kontakt</h2>
     <div class="contact">
-      <p>Jeg ser etter sommerjobb i 2027 innen elektronikk og innebygde systemer. Si gjerne fra om du har noe på hjertet.</p>
-      <p class="links">
-        <a class="btn primary" href="mailto:temmam.nabil@gmail.com">temmam.nabil@gmail.com</a>
-        <a class="link" href="https://github.com/temo2002">GitHub ↗</a>
-        <a class="link" href="https://www.linkedin.com/in/temmam-altaie-23918329b/">LinkedIn ↗</a>
-      </p>
+      <div>
+        <h2 class="sec">Ser du etter en sommerstudent i 2027?</h2>
+        <p class="lead">Jeg ser etter sommerjobb innen elektronikk og innebygde systemer. Send gjerne en e-post, også om du bare lurer på noe om et av prosjektene.</p>
+        <p class="links">
+          <a class="btn" href="mailto:temmam.nabil@gmail.com">temmam.nabil@gmail.com</a>
+          <a class="link" href="cv/Temmam_Altaie_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+          <a class="link" href="https://www.linkedin.com/in/temmam-altaie-23918329b/">LinkedIn ↗</a>
+          <a class="link" href="https://github.com/temo2002">GitHub ↗</a>
+        </p>
+      </div>
+      <dl>
+        <div><dt>Studerer</dt><dd>Elektronisk systemdesign, NTNU</dd></div>
+        <div><dt>Ferdig</dt><dd>Juni 2027</dd></div>
+        <div><dt>Studiested</dt><dd>Trondheim</dd></div>
+        <div><dt>Prosjektfag</dt><dd>A i alle fire</dd></div>
+      </dl>
     </div>
   </section>
 </main>

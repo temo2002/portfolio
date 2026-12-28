@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=74bc1a0c">
+<link rel="stylesheet" href="../style.css?v=88d521f0">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/">
@@ -35,7 +35,7 @@
     <a href="#work">Work</a>
     <a href="#timeline">Timeline</a>
     <a href="#about">About</a>
-    <a href="#tools">Tools</a>
+    <a href="#tools">Skills</a>
     <a href="#contact">Contact</a>
     <a href="../cv/Temmam_Altaie_CV.pdf" target="_blank" rel="noopener">CV</a>
     <a class="lang-switch" href="../" hreflang="nb" lang="nb" title="Norsk versjon">NO</a>
@@ -146,32 +146,121 @@
 
   <section id="about">
     <h2 class="sec">About me</h2>
-        <div class="about-text">
-        <p>I grew up in Lofoten, and my interest in electronics started early, with my dad as the biggest source of inspiration. The road here was still a bit winding: sports studies in upper secondary school, military service in the King's Guard, six months as a substitute teacher, then a preparatory science course, then a bachelor in electronic systems design at NTNU. I think that road is why I am good at explaining. I remember well what it is like not to understand it yet. My time in the military, in the King's Guard 3rd Company, taught me discipline, order and precision, which I bring into my engineering work.</p>
-        <p>Alongside my studies I have been a class representative, sat on reference groups and taken on leadership roles. I like making things run smoothly for others, whether it is a course or a training group.</p>
+    <div class="about">
+      <div class="about-text">
+        <p class="lead">I grew up in Lofoten, and my interest in electronics started early, with my dad as the biggest source of inspiration.</p>
+        <p>The road here was still a bit winding: sports studies in upper secondary school, military service in the King's Guard, six months as a substitute teacher, a preparatory science course and then a bachelor in electronic systems design at NTNU. Alongside my studies I have been a class representative and sat on reference groups. I like making things run smoothly for others, whether it is a course or a training camp in Spain for 40 people.</p>
         <p>I speak Norwegian, English and Arabic, and have a connection to the Arabic language and Iraqi culture.</p>
+      </div>
+      <div class="about-points">
+        <div>
+          <h3>Always had to see what was inside</h3>
+          <p>My radio-controlled cars got opened up to see how they were made. At 13 I built my own RC car with an Arduino together with my dad.</p>
+          <a class="link" href="../en/projects/2008-nysgjerrighet.html">How it started</a>
+        </div>
+        <div>
+          <h3>Likes to explain</h3>
+          <p>I remember well what it is like not to understand it yet. I bring that with me as a learning assistant in two courses, and when I held crash courses in C and analog filter design for about 17 students.</p>
+        </div>
+        <div>
+          <h3>Used to getting it right</h3>
+          <p>In the King's Guard 3rd Company I played the signal horn, among other places at Queen Elizabeth's Platinum Jubilee in Windsor. It taught me discipline, order and precision, which I bring into my engineering work.</p>
+          <a class="link" href="../en/projects/2021-09-kongens-garde-3-gardekompani.html">My year in the Guard</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="tools">
-    <h2 class="sec">Tools</h2>
-    <dl class="tools">
-      <dt>Measure</dt><dd>Oscilloscope, signal generator and multimeter</dd>
-      <dt>Design</dt><dd>Analog electronics, filter design, radio communication</dd>
-      <dt>Program</dt><dd>C and embedded systems</dd>
-      <dt>Document</dt><dd>LaTeX and Overleaf</dd>
-    </dl>
+    <h2 class="sec">Skills</h2>
+    <div class="skills">
+      <article class="skill">
+        <img src="../reports/2026-02-forste-kretskort-mspm0/img/overside.webp" alt="3D view of my first circuit board, with an MSPM0" width="1500" height="796" style="object-position: 50% 50%" loading="lazy">
+        <h3>Circuit boards</h3>
+        <p>I did the layout of the buck board. The first revision failed, and the second holds 1 V within ±30 mV.</p>
+        <p class="skill-tools">KiCad, LTspice</p>
+        <ul>
+          <li><a class="link" href="../en/projects/2026-02-iels2031-buck-converter.html">Buck converter</a></li>
+          <li><a class="link" href="../en/projects/2026-02-forste-kretskort-mspm0.html">First circuit board</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="../reports/2025-11-dp8-aliasfilter/img/brodbrett.webp" alt="Fourth-order anti-aliasing filter on a breadboard" width="556" height="196" style="object-position: 62% 50%" loading="lazy">
+        <h3>Analog electronics</h3>
+        <p>Amplifiers and active filters, from calculation and simulation to a measured circuit. The ECG amplifier has a gain of about 1000.</p>
+        <p class="skill-tools">Op-amps, Sallen-Key, LTspice</p>
+        <ul>
+          <li><a class="link" href="../en/projects/2025-08-iels2002-ekg-malesystem.html">ECG system</a></li>
+          <li><a class="link" href="../en/projects/2025-11-dp8-aliasfilter.html">Anti-aliasing filter</a></li>
+          <li><a class="link" href="../en/projects/2025-01-dp1-signalnivaaregulator.html">Signal level regulator</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="../reports/2025-09-dp6-reaksjonstrener/img/brodbrett.webp" alt="Reaction trainer with an ESP32, buttons and LEDs on a breadboard" width="1400" height="638" style="object-position: 50% 50%" loading="lazy">
+        <h3>Embedded software</h3>
+        <p>From register-level drivers without HAL to real-time tasks in FreeRTOS and communication between several devices.</p>
+        <p class="skill-tools">C, C++, STM32, ESP32, AVR, FreeRTOS</p>
+        <ul>
+          <li><a class="link" href="../en/projects/2025-08-stm32f411-drivere.html">STM32 drivers</a></li>
+          <li><a class="link" href="../en/projects/2025-09-dp6-reaksjonstrener.html">Reaction trainer</a></li>
+          <li><a class="link" href="../en/projects/2026-01-iels2003-objektdeteksjon-blinde.html">Object detection</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="../reports/2026-11-iels3012-safe/img/kort.webp" alt="DE10-Lite board showing the code 4321 on its seven-segment display" width="685" height="528" style="object-position: 50% 100%" loading="lazy">
+        <h3>FPGA and digital logic</h3>
+        <p>A UART in VHDL, tested against an ESP32 without errors at 11 baud rates, up to 1 Mbit/s.</p>
+        <p class="skill-tools">VHDL, Quartus, DE10-Lite</p>
+        <ul>
+          <li><a class="link" href="../en/projects/2026-11-iels3012-uart-fpga.html">UART on FPGA</a></li>
+          <li><a class="link" href="../en/projects/2026-11-iels3012-safe.html">Safe</a></li>
+          <li><a class="link" href="../en/projects/2026-09-iels3012-alu.html">ALU</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="../reports/2026-04-dp12-artikulasjonstrener/img/oled.webp" alt="Frequency spectrum shown on a small OLED display" width="342" height="637" style="object-position: 50% 72%" loading="lazy">
+        <h3>Signal processing</h3>
+        <p>Digital filters and FFT on small microcontrollers with fixed-point arithmetic. The notch filter attenuates an interfering tone by about 45 dB in MATLAB.</p>
+        <p class="skill-tools">FIR, IIR, FFT, Q15, MATLAB</p>
+        <ul>
+          <li><a class="link" href="../en/projects/2026-06-dp10-fsk-demodulator.html">FSK demodulator</a></li>
+          <li><a class="link" href="../en/projects/2026-06-dp11-iir-notch-filter.html">Notch filter</a></li>
+          <li><a class="link" href="../en/projects/2025-05-dp4-kunstig-romklang.html">Artificial reverb</a></li>
+        </ul>
+      </article>
+      <article class="skill">
+        <img src="../reports/2026-11-iels3011-avstandssensorer/img/multimeter.webp" alt="Checking the voltage from a distance sensor with a multimeter" width="1500" height="1289" style="object-position: 50% 50%" loading="lazy">
+        <h3>Measurement and sensors</h3>
+        <p>I calibrate sensors, log data and find out where the measurement stops being right. The colour sensor hit five colours within 3°, but missed on purple.</p>
+        <p class="skill-tools">Oscilloscope, signal generator, multimeter, LabVIEW, NI myDAQ</p>
+        <ul>
+          <li><a class="link" href="../en/projects/2026-11-iels3011-avstandssensorer.html">Distance sensors</a></li>
+          <li><a class="link" href="../en/projects/2026-12-iels3011-fargesensor.html">Colour sensor</a></li>
+          <li><a class="link" href="../en/projects/2026-10-iels3011-gronn-te.html">Green tea</a></li>
+        </ul>
+      </article>
+    </div>
+    <p class="also"><strong>Also uses:</strong> Python, JavaScript, Raspberry Pi, Linux, Docker, Git and LaTeX. Taking a course in radio communication.</p>
   </section>
 
   <section id="contact">
-    <h2 class="sec">Contact</h2>
     <div class="contact">
-      <p>I am looking for a summer job in 2027 within electronics and embedded systems. Feel free to reach out if you have something on your mind.</p>
-      <p class="links">
-        <a class="btn primary" href="mailto:temmam.nabil@gmail.com">temmam.nabil@gmail.com</a>
-        <a class="link" href="https://github.com/temo2002">GitHub ↗</a>
-        <a class="link" href="https://www.linkedin.com/in/temmam-altaie-23918329b/">LinkedIn ↗</a>
-      </p>
+      <div>
+        <h2 class="sec">Looking for a summer student in 2027?</h2>
+        <p class="lead">I am looking for a summer job in electronics and embedded systems. Feel free to send an email, also if you just wonder about one of the projects.</p>
+        <p class="links">
+          <a class="btn" href="mailto:temmam.nabil@gmail.com">temmam.nabil@gmail.com</a>
+          <a class="link" href="../cv/Temmam_Altaie_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+          <a class="link" href="https://www.linkedin.com/in/temmam-altaie-23918329b/">LinkedIn ↗</a>
+          <a class="link" href="https://github.com/temo2002">GitHub ↗</a>
+        </p>
+      </div>
+      <dl>
+        <div><dt>Studying</dt><dd>Electronic systems design, NTNU</dd></div>
+        <div><dt>Graduating</dt><dd>June 2027</dd></div>
+        <div><dt>Place of study</dt><dd>Trondheim</dd></div>
+        <div><dt>Project courses</dt><dd>Grade A in all four</dd></div>
+      </dl>
     </div>
   </section>
 </main>
