@@ -1,6 +1,5 @@
 "use strict";
 
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
 const LANG = document.documentElement.lang === "en" ? "en" : "no";
 const ROOT = document.documentElement.dataset.root || "";
@@ -18,32 +17,6 @@ burger.addEventListener("click", () => {
   burger.setAttribute("aria-expanded", open);
 });
 menu.addEventListener("click", (e) => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
-
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-revealed"); io.unobserve(en.target); } });
-}, { threshold: 0.08 });
-// Kun på mobil: hver boks fader inn når den kommer til syne. På PC vises alt med en gang.
-if (!reduceMotion && matchMedia("(max-width: 700px)").matches) {
-  document.querySelectorAll(".card").forEach((el) => { el.classList.add("reveal-card"); io.observe(el); });
-}
-
-// Skrivemaskin: fraser ligger i data-phrases på elementet, så de kan oversettes
-(function typewriter() {
-  const el = $("typed");
-  let phrases;
-  try { phrases = JSON.parse(el.dataset.phrases); } catch (e) { phrases = [el.textContent]; }
-  if (reduceMotion || !phrases.length) return;
-  let i = 0, j = 0, del = false;
-  (function tick() {
-    const full = phrases[i];
-    j += del ? -1 : 1;
-    el.textContent = full.slice(0, j);
-    let wait = del ? 35 : 75;
-    if (!del && j === full.length) { wait = 1600; del = true; }
-    else if (del && j === 0) { del = false; i = (i + 1) % phrases.length; wait = 350; }
-    setTimeout(tick, wait);
-  })();
-})();
 
 // ---------- Tidslinje ----------
 const EARLY_BREAK = 2018, EARLY_W = 340;
@@ -102,7 +75,7 @@ function layout(items, minYear) {
   items.forEach((it) => {
     it.x = xOf(it.startVal, minYear);
     it.title_ = loc(it, "label") || loc(it, "title");
-    const lab = Math.min(240, Math.round(it.title_.length * 7.4 + 6));
+    const lab = Math.min(240, Math.round(it.title_.length * 7.4 + 8));
     if (it.isRange) {
       it.w = Math.max(xOf(it.endVal, minYear) - it.x, 36);
       it.wMin = it.w;
@@ -148,7 +121,7 @@ function renderSwimlane() {
   };
   const early = minYear < EARLY_BREAK;
   const earlyLabel = document.documentElement.lang === "en" ? `before ${EARLY_BREAK}` : `før ${EARLY_BREAK}`;
-  for (let y = minYear; y <= maxYear; y++) {
+  for (let y = minYear; y < maxYear; y++) {
     if (early && y < EARLY_BREAK) { if (y === minYear) addTick(earlyLabel, 0, EARLY_W, false); continue; }
     addTick(y, xOf(y, minYear), PX_PER_YEAR, y === cur);
   }
@@ -178,10 +151,10 @@ function renderSwimlane() {
   // Åpne med dagens dato i synsfeltet, og la tittelen i lange barer følge med når man scroller
   sc.scrollLeft = Math.max(0, xOf(nowYear(), minYear) - sc.clientWidth * 0.7);
   const follow = () => {
-    const edge = sc.scrollLeft - 24;
+    const edge = sc.scrollLeft;
     lane.querySelectorAll(".entry.range").forEach((b) => {
       const x = parseFloat(b.style.left), w = parseFloat(b.lastChild.style.width);
-      b.firstChild.style.marginLeft = Math.min(Math.max(0, edge - x + 4), Math.max(0, w - 110)) + "px";
+      b.firstChild.style.marginLeft = Math.min(Math.max(0, edge - x), Math.max(0, w - 110)) + "px";
     });
   };
   sc.onscroll = follow; follow();
@@ -266,27 +239,6 @@ loadEntries().then((list) => {
     document.addEventListener("click", (ev) => { if (!tip.contains(ev.target)) hideTip(); });
   }
 }).catch((err) => { console.error(err); $("tlError").hidden = false; });
-
-// ---------- Oscilloskop i hero ----------
-const scope = $("scope"), sctx = scope.getContext("2d");
-let t = 0;
-function drawScope() {
-  const w = scope.width, h = scope.height;
-  sctx.clearRect(0, 0, w, h);
-  sctx.strokeStyle = "#1c2447"; sctx.lineWidth = 1;
-  for (let x = 0; x <= w; x += w / 10) { sctx.beginPath(); sctx.moveTo(x, 0); sctx.lineTo(x, h); sctx.stroke(); }
-  for (let y = 0; y <= h; y += h / 4) { sctx.beginPath(); sctx.moveTo(0, y); sctx.lineTo(w, y); sctx.stroke(); }
-  sctx.strokeStyle = "#4fd1c5"; sctx.lineWidth = 2; sctx.beginPath();
-  for (let x = 0; x < w; x++) {
-    const p = (x / w) * Math.PI * 6 + t;
-    const noise = Math.sin(x * 1.7 + t * 9) * 0.07 + Math.sin(x * 0.63 + t * 5) * 0.05;
-    const y = h / 2 - (Math.sin(p) + noise) * h * 0.34;
-    x ? sctx.lineTo(x, y) : sctx.moveTo(x, y);
-  }
-  sctx.stroke();
-  if (!reduceMotion) { t += 0.04; requestAnimationFrame(drawScope); }
-}
-drawScope();
 
 // ---------- RC-lavpassfilter (Bode) ----------
 if ($("bode")) {

@@ -207,13 +207,13 @@ def build_entry(folder):
 
 # ---------- Side ----------
 UI = {
-    "no": {"html": "nb", "back": "← tilbake til tidslinjen", "ids": {"work": "arbeid", "timeline": "tidslinje", "about": "om", "contact": "kontakt"},
+    "no": {"html": "nb", "back": "← Tilbake til tidslinjen", "ids": {"work": "arbeid", "timeline": "tidslinje", "about": "om", "contact": "kontakt"},
            "nav": {"work": "Arbeid", "timeline": "Tidslinje", "about": "Om meg", "contact": "Kontakt"},
            "cats": {"work": "jobb", "school": "skole", "hobby": "hobby"}, "version": "versjon", "report": "Rapporten", "open_pdf": "Åpne PDF",
            "no_pdf": "Nettleseren din viser ikke PDF direkte.", "download": "Last ned rapporten her", "links": "Lenker", "figures": "Figurer",
            "footer": "servert av GitHub Pages", "pdf_aria": "Rapport som PDF", "alt_label": "EN", "alt_title": "English version",
            "locale": "nb"},
-    "en": {"html": "en", "back": "← back to the timeline", "ids": {"work": "work", "timeline": "timeline", "about": "about", "contact": "contact"},
+    "en": {"html": "en", "back": "← Back to the timeline", "ids": {"work": "work", "timeline": "timeline", "about": "about", "contact": "contact"},
            "nav": {"work": "Work", "timeline": "Timeline", "about": "About", "contact": "Contact"},
            "cats": {"work": "work", "school": "school", "hobby": "hobby"}, "version": "version", "report": "The report", "open_pdf": "Open PDF",
            "no_pdf": "Your browser cannot display PDFs directly.", "download": "Download the report here", "links": "Links", "figures": "Figures",
@@ -266,7 +266,7 @@ def fig_html(e, f, esc, up, hero=False):
     w, h = f.get("w"), f.get("h")
     dims = f' width="{w}" height="{h}"' if w and h else ""
     fit = "contain" if hero else f.get("fit", "contain")
-    bg = f.get("bg", "#0b0f20")
+    bg = f.get("bg", "#f3f4f5")
     cap_txt = f.get("caption", "")
     cap = f'<figcaption>{esc(cap_txt)}</figcaption>' if cap_txt else ""
     lazy = "" if hero else ' loading="lazy"'
@@ -333,11 +333,9 @@ def render_page(e0, lang="no"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(e["title"])} · Temmam Nabil Altaie</title>
 <meta name="description" content="{esc(e["shortDescription"])}">
-<meta name="theme-color" content="#0a0d18">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{up}icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="{up}fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}style.css?v={asset_v("style.css")}">
 <!-- seo:start -->
 <!-- seo:end -->
@@ -345,7 +343,7 @@ def render_page(e0, lang="no"):
 <body>
 
 <header class="nav">
-  <a class="logo" href="../#top"><span class="logo-mark">TA</span> <span class="logo-text">temmam.altaie</span></a>
+  <a class="logo" href="../#top">Temmam Altaie</a>
   <nav class="open-static">
     <a href="../#{ids["work"]}">{ui["nav"]["work"]}</a>
     <a href="../#{ids["timeline"]}">{ui["nav"]["timeline"]}</a>
@@ -371,7 +369,6 @@ def render_page(e0, lang="no"):
 
 <footer>
   <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
-  <span>{ui["footer"]}</span>
 </footer>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 <script src="{up}lightbox.js?v={asset_v("lightbox.js")}"></script>

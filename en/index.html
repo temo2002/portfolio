@@ -5,12 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Temmam Nabil Altaie · Electronic Systems Engineering Student</title>
 <meta name="description" content="Temmam Nabil Altaie, electronics student at NTNU, learning assistant, vice president of NTNUI Calisthenics and trumpeter.">
-<meta name="theme-color" content="#0a0d18">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=9091be64">
+<link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=84d900bb">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/">
@@ -31,7 +29,7 @@
 <body>
 
 <header class="nav">
-  <a class="logo" href="#top"><span class="logo-mark">TA</span> <span class="logo-text">temmam.altaie</span></a>
+  <a class="logo" href="#top">Temmam Altaie</a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <nav id="menu">
     <a href="#work">Work</a>
@@ -47,79 +45,93 @@
 <main id="top">
 
   <section class="hero">
-    <div class="hero-text">
+    <div>
       <h1>Temmam Nabil Altaie</h1>
       <p class="lead">Electronics student from Lofoten who builds circuits and programs embedded systems. Plays the trumpet on the side. Interested in both technology and people.</p>
-      <p class="typed-line">Right now I am thinking about <span id="typed" class="typed" data-phrases='["electronics","filter design","explaining things","leadership and teamwork","trumpet","a summer job in 2027"]'>electronics</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="hero-facts">Bachelor in electronic systems design at NTNU in Trondheim, graduating 2027. Looking for a summer job in 2027.</p>
       <div class="cta">
         <a class="btn primary" href="#work">See selected work</a>
-        <a class="btn" href="#contact">Get in touch</a>
+        <a class="link" href="../cv/Temmam_Altaie_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
       </div>
     </div>
-
-    <aside class="card now">
-      <h2 class="card-title">Now</h2>
-      <dl>
-        <dt>Studying</dt><dd>Electronic systems design at NTNU, bachelor 2024 to 2027</dd>
-        <dt>Teaching</dt><dd>Learning assistant in IELS2021 and IELS2022</dd>
-        <dt>Leading</dt><dd>Vice president of NTNUI Calisthenics</dd>
-        <dt>Playing</dt><dd>Trumpet at funerals, weddings and church services</dd>
-        <dt>From</dt><dd>Lofoten, living in Trondheim</dd>
-      </dl>
-      <canvas id="scope" role="img" width="520" height="120" aria-label="Animated signal"></canvas>
-    </aside>
+    <figure class="hero-photo">
+      <img src="../reports/2025-08-iels2002-ekg-malesystem/img/pcb.webp" alt="Green circuit board with an ESP32, ADC and connected battery, with red and green LEDs lit" width="1200" height="900" fetchpriority="high">
+      <figcaption>The circuit board for the ECG measurement system, with ESP32, ADC and battery.</figcaption>
+    </figure>
   </section>
 
   <section id="work">
     <h2 class="sec">Selected work</h2>
-    <div class="grid2">
-      <article class="card project">
-        <h3>Object detection for the blind and visually impaired</h3>
-        <p class="status">Group project of three, 2026</p>
-        <p>A wearable aid that finds fruit with a camera and shows the direction with a vibration belt and Norwegian speech. I was responsible for the software.</p>
-        <ul class="tags"><li>Raspberry Pi 5</li><li>YOLOv8</li><li>ESP32</li><li>Python</li></ul>
-        <p class="more"><a href="../en/projects/2026-01-iels2003-objektdeteksjon-blinde.html">Read more</a><a href="https://github.com/temo2002/IELS2003_BlindeProsjekt" target="_blank" rel="noopener">GitHub ↗</a></p>
+    <div class="work">
+      <article class="project">
+        <img class="thumb" src="../reports/2026-01-iels2003-objektdeteksjon-blinde/img/belte-innside.webp" alt="Inside of the vibration belt with motors and wiring" width="1400" height="1050" loading="lazy">
+        <div>
+          <h3>Object detection for the blind and visually impaired</h3>
+          <p class="status">Group project of three, 2026</p>
+          <p class="desc">A wearable aid that finds fruit with a camera and shows the direction with a vibration belt and Norwegian speech. I was responsible for the software.</p>
+          <ul class="tags"><li>Raspberry Pi 5</li><li>YOLOv8</li><li>ESP32</li><li>Python</li></ul>
+          <p class="more"><a href="../en/projects/2026-01-iels2003-objektdeteksjon-blinde.html">Read more</a><a href="https://github.com/temo2002/IELS2003_BlindeProsjekt" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </div>
       </article>
-      <article class="card project">
-        <h3>ECG measurement system</h3>
-        <p class="status">Group project of two, 2025</p>
-        <p>Analog interface circuit, an ESP32 that computes heart rate and a live view in the browser, from breadboard to a four-layer PCB.</p>
-        <ul class="tags"><li>KiCad</li><li>LTspice</li><li>ESP32</li><li>PCB</li></ul>
-        <p class="more"><a href="../en/projects/2025-08-iels2002-ekg-malesystem.html">Read more</a></p>
+      <article class="project">
+        <img class="thumb" src="../reports/2025-08-iels2002-ekg-malesystem/img/brodbrett.webp" alt="The ECG interface circuit on a breadboard" width="1100" height="710" loading="lazy">
+        <div>
+          <h3>ECG measurement system</h3>
+          <p class="status">Group project of two, 2025</p>
+          <p class="desc">Analog interface circuit, an ESP32 that computes heart rate and a live view in the browser, from breadboard to a four-layer PCB.</p>
+          <ul class="tags"><li>KiCad</li><li>LTspice</li><li>ESP32</li><li>PCB</li></ul>
+          <p class="more"><a href="../en/projects/2025-08-iels2002-ekg-malesystem.html">Read more</a></p>
+        </div>
       </article>
-      <article class="card project">
-        <h3>Buck converter, 5 V to 1 V</h3>
-        <p class="status">Group project of two, 2026</p>
-        <p>Synchronous buck converter with the LTC3807 holding the output within ±30 mV. Two PCB revisions, where the first failed because of a wiring error.</p>
-        <ul class="tags"><li>LTC3807</li><li>KiCad</li><li>LTspice</li><li>PCB</li></ul>
-        <p class="more"><a href="../en/projects/2026-02-iels2031-buck-converter.html">Read more</a></p>
+      <article class="project">
+        <img class="thumb" src="../reports/2026-02-iels2031-buck-converter/img/layout-rev2.webp" alt="PCB layout for the second revision of the converter" width="964" height="771" loading="lazy">
+        <div>
+          <h3>Buck converter, 5 V to 1 V</h3>
+          <p class="status">Group project of two, 2026</p>
+          <p class="desc">Synchronous buck converter with the LTC3807 holding the output within ±30 mV. Two PCB revisions, where the first failed because of a wiring error.</p>
+          <ul class="tags"><li>LTC3807</li><li>KiCad</li><li>LTspice</li><li>PCB</li></ul>
+          <p class="more"><a href="../en/projects/2026-02-iels2031-buck-converter.html">Read more</a></p>
+        </div>
       </article>
-      <article class="card project">
-        <h3>Drivers for the STM32F411RE</h3>
-        <p class="status">Own project, 2025</p>
-        <p>Drivers for GPIO, I2C, SPI and USART written from scratch in C, without HAL, with example programs.</p>
-        <ul class="tags"><li>C</li><li>STM32</li><li>I2C</li><li>SPI</li></ul>
-        <p class="more"><a href="../en/projects/2025-08-stm32f411-drivere.html">Read more</a><a href="https://github.com/temo2002/stm32f411-bare-metal-drivers" target="_blank" rel="noopener">GitHub ↗</a></p>
+      <article class="project">
+        <pre class="thumb"><code>void GPIO_ToggleOutputPin(
+    GPIO_RegDef_t *pGPIOx,
+    uint8_t PinNumber)
+{
+    pGPIOx-&gt;ODR ^= (1 &lt;&lt; PinNumber);
+}</code></pre>
+        <div>
+          <h3>Drivers for the STM32F411RE</h3>
+          <p class="status">Own project, 2025</p>
+          <p class="desc">Drivers for GPIO, I2C, SPI and USART written from scratch in C, without HAL, with example programs.</p>
+          <ul class="tags"><li>C</li><li>STM32</li><li>I2C</li><li>SPI</li></ul>
+          <p class="more"><a href="../en/projects/2025-08-stm32f411-drivere.html">Read more</a><a href="https://github.com/temo2002/stm32f411-bare-metal-drivers" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </div>
       </article>
     </div>
+  </section>
 
-    <h3 class="subhead">Alongside my studies</h3>
-    <div class="card alongside">
-      <div class="al-item">
-        <h3>Learning assistant</h3>
-        <p class="status">2026 to present</p>
-        <p>Guides fellow students in electronics courses at NTNU, in IELS2021 and IELS2022. Has also held own crash courses in C programming and analog electronics with filter design.</p>
-      </div>
-      <div class="al-item">
-        <h3>NTNUI Calisthenics</h3>
-        <p class="status">Vice president since Jan 2026</p>
-        <p>Vice president of a group with over 200 athletes. Coordinates a team of 14 coaches and keeps the community running, from planning to the practical side of the training sessions.</p>
-      </div>
-      <div class="al-item">
-        <h3>Trompet ved Altaie</h3>
-        <p class="status">Own business since 2018</p>
-        <p>Trumpeter for funerals, weddings and church services. Small ceremonies where timing, calm and listening are what count.</p>
-        <p class="more"><a href="../en/projects/2018-trompet-ved-altaie.html">Read more</a></p>
+  <section>
+    <h2 class="sec">Alongside my studies</h2>
+    <div class="alongside">
+      <img src="../reports/2018-trompet-ved-altaie/img/trompet-portrett.webp" alt="Temmam Altaie with a trumpet in front of snowy mountains" width="1600" height="931" loading="lazy">
+      <div>
+        <div class="al-item">
+          <h3>Learning assistant</h3>
+          <p class="status">2026 to present</p>
+          <p>Guides fellow students in electronics courses at NTNU, in IELS2021 and IELS2022. Has also held own crash courses in C programming and analog electronics with filter design.</p>
+        </div>
+        <div class="al-item">
+          <h3>NTNUI Calisthenics</h3>
+          <p class="status">Vice president since Jan 2026</p>
+          <p>Vice president of a group with over 200 athletes. Coordinates a team of 14 coaches and keeps the community running, from planning to the practical side of the training sessions.</p>
+        </div>
+        <div class="al-item">
+          <h3>Trompet ved Altaie</h3>
+          <p class="status">Own business since 2018</p>
+          <p>Trumpeter for funerals, weddings and church services. Small ceremonies where timing, calm and listening are what count.</p>
+          <p class="more"><a href="../en/projects/2018-trompet-ved-altaie.html">Read more</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -149,9 +161,7 @@
         <p>Alongside my studies I have been a class representative, sat on reference groups and taken on leadership roles. I like making things run smoothly for others, whether it is a course or a training group.</p>
         <p>I speak Norwegian, English and Arabic, and have a connection to the Arabic language and Iraqi culture.</p>
       </div>
-      <div class="about-side">
-        <figure class="about-photo"><img src="../img/portrett.webp" alt="Temmam Altaie hiking in Lofoten" width="900" height="1125" loading="lazy"></figure>
-      </div>
+      <figure class="about-photo"><img src="../img/portrett.webp" alt="Temmam Altaie hiking in Lofoten" width="900" height="1125" loading="lazy"></figure>
     </div>
   </section>
 
@@ -171,8 +181,8 @@
       <p>I am looking for a summer job in 2027 within electronics and embedded systems. Feel free to reach out if you have something on your mind.</p>
       <p class="links">
         <a class="btn primary" href="mailto:temmam.nabil@gmail.com">temmam.nabil@gmail.com</a>
-        <a class="btn" href="https://github.com/temo2002">GitHub ↗</a>
-        <a class="btn" href="https://www.linkedin.com/in/temmam-altaie-23918329b/">LinkedIn ↗</a>
+        <a class="link" href="https://github.com/temo2002">GitHub ↗</a>
+        <a class="link" href="https://www.linkedin.com/in/temmam-altaie-23918329b/">LinkedIn ↗</a>
       </p>
     </div>
   </section>
@@ -182,6 +192,6 @@
   <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
 </footer>
 
-<script src="../script.js?v=306e6390"></script>
+<script src="../script.js?v=2bcd271d"></script>
 </body>
 </html>

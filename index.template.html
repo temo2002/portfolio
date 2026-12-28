@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
-<meta name="theme-color" content="#0a0d18">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{{root}}icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="{{root}}fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{root}}style.css?v={{v_css}}">
 <!-- seo:start -->
 <!-- seo:end -->
@@ -17,7 +15,7 @@
 <body>
 
 <header class="nav">
-  <a class="logo" href="#top"><span class="logo-mark">TA</span> <span class="logo-text">temmam.altaie</span></a>
+  <a class="logo" href="#top">Temmam Altaie</a>
   <button class="burger" id="burger" aria-label="{{menu_label}}" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <nav id="menu">
     <a href="#{{id_work}}">{{nav_work}}</a>
@@ -33,79 +31,93 @@
 <main id="top">
 
   <section class="hero">
-    <div class="hero-text">
+    <div>
       <h1>Temmam Nabil Altaie</h1>
       <p class="lead">{{hero_lead}}</p>
-      <p class="typed-line">{{typed_prefix}}<span id="typed" class="typed" data-phrases='{{typed_phrases}}'>{{typed_first}}</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="hero-facts">{{hero_facts}}</p>
       <div class="cta">
         <a class="btn primary" href="#{{id_work}}">{{btn_work}}</a>
-        <a class="btn" href="#{{id_contact}}">{{btn_contact}}</a>
+        <a class="link" href="{{cv_href}}" target="_blank" rel="noopener">{{btn_cv}}</a>
       </div>
     </div>
-
-    <aside class="card now">
-      <h2 class="card-title">{{now_title}}</h2>
-      <dl>
-        <dt>{{now_studying_label}}</dt><dd>{{now_studying}}</dd>
-        <dt>{{now_teaching_label}}</dt><dd>{{now_teaching}}</dd>
-        <dt>{{now_leads_label}}</dt><dd>{{now_leads}}</dd>
-        <dt>{{now_plays_label}}</dt><dd>{{now_plays}}</dd>
-        <dt>{{now_from_label}}</dt><dd>{{now_from}}</dd>
-      </dl>
-      <canvas id="scope" role="img" width="520" height="120" aria-label="{{scope_aria}}"></canvas>
-    </aside>
+    <figure class="hero-photo">
+      <img src="{{root}}reports/2025-08-iels2002-ekg-malesystem/img/pcb.webp" alt="{{hero_photo_alt}}" width="1200" height="900" fetchpriority="high">
+      <figcaption>{{hero_photo_cap}}</figcaption>
+    </figure>
   </section>
 
   <section id="{{id_work}}">
     <h2 class="sec">{{sec_work}}</h2>
-    <div class="grid2">
-      <article class="card project">
-        <h3>{{p1_title}}</h3>
-        <p class="status">{{p1_status}}</p>
-        <p>{{p1_text}}</p>
-        <ul class="tags"><li>{{p1_t1}}</li><li>{{p1_t2}}</li><li>{{p1_t3}}</li><li>{{p1_t4}}</li></ul>
-        <p class="more"><a href="{{root}}{{proj_prefix}}2026-01-iels2003-objektdeteksjon-blinde.html">{{more}}</a><a href="https://github.com/temo2002/IELS2003_BlindeProsjekt" target="_blank" rel="noopener">{{github_link}}</a></p>
+    <div class="work">
+      <article class="project">
+        <img class="thumb" src="{{root}}reports/2026-01-iels2003-objektdeteksjon-blinde/img/belte-innside.webp" alt="{{p1_alt}}" width="1400" height="1050" loading="lazy">
+        <div>
+          <h3>{{p1_title}}</h3>
+          <p class="status">{{p1_status}}</p>
+          <p class="desc">{{p1_text}}</p>
+          <ul class="tags"><li>{{p1_t1}}</li><li>{{p1_t2}}</li><li>{{p1_t3}}</li><li>{{p1_t4}}</li></ul>
+          <p class="more"><a href="{{root}}{{proj_prefix}}2026-01-iels2003-objektdeteksjon-blinde.html">{{more}}</a><a href="https://github.com/temo2002/IELS2003_BlindeProsjekt" target="_blank" rel="noopener">{{github_link}}</a></p>
+        </div>
       </article>
-      <article class="card project">
-        <h3>{{p2_title}}</h3>
-        <p class="status">{{p2_status}}</p>
-        <p>{{p2_text}}</p>
-        <ul class="tags"><li>{{p2_t1}}</li><li>{{p2_t2}}</li><li>{{p2_t3}}</li><li>{{p2_t4}}</li></ul>
-        <p class="more"><a href="{{root}}{{proj_prefix}}2025-08-iels2002-ekg-malesystem.html">{{more}}</a></p>
+      <article class="project">
+        <img class="thumb" src="{{root}}reports/2025-08-iels2002-ekg-malesystem/img/brodbrett.webp" alt="{{p2_alt}}" width="1100" height="710" loading="lazy">
+        <div>
+          <h3>{{p2_title}}</h3>
+          <p class="status">{{p2_status}}</p>
+          <p class="desc">{{p2_text}}</p>
+          <ul class="tags"><li>{{p2_t1}}</li><li>{{p2_t2}}</li><li>{{p2_t3}}</li><li>{{p2_t4}}</li></ul>
+          <p class="more"><a href="{{root}}{{proj_prefix}}2025-08-iels2002-ekg-malesystem.html">{{more}}</a></p>
+        </div>
       </article>
-      <article class="card project">
-        <h3>{{p3_title}}</h3>
-        <p class="status">{{p3_status}}</p>
-        <p>{{p3_text}}</p>
-        <ul class="tags"><li>{{p3_t1}}</li><li>{{p3_t2}}</li><li>{{p3_t3}}</li><li>{{p3_t4}}</li></ul>
-        <p class="more"><a href="{{root}}{{proj_prefix}}2026-02-iels2031-buck-converter.html">{{more}}</a></p>
+      <article class="project">
+        <img class="thumb" src="{{root}}reports/2026-02-iels2031-buck-converter/img/layout-rev2.webp" alt="{{p3_alt}}" width="964" height="771" loading="lazy">
+        <div>
+          <h3>{{p3_title}}</h3>
+          <p class="status">{{p3_status}}</p>
+          <p class="desc">{{p3_text}}</p>
+          <ul class="tags"><li>{{p3_t1}}</li><li>{{p3_t2}}</li><li>{{p3_t3}}</li><li>{{p3_t4}}</li></ul>
+          <p class="more"><a href="{{root}}{{proj_prefix}}2026-02-iels2031-buck-converter.html">{{more}}</a></p>
+        </div>
       </article>
-      <article class="card project">
-        <h3>{{p4_title}}</h3>
-        <p class="status">{{p4_status}}</p>
-        <p>{{p4_text}}</p>
-        <ul class="tags"><li>{{p4_t1}}</li><li>{{p4_t2}}</li><li>{{p4_t3}}</li><li>{{p4_t4}}</li></ul>
-        <p class="more"><a href="{{root}}{{proj_prefix}}2025-08-stm32f411-drivere.html">{{more}}</a><a href="https://github.com/temo2002/stm32f411-bare-metal-drivers" target="_blank" rel="noopener">{{github_link}}</a></p>
+      <article class="project">
+        <pre class="thumb"><code>void GPIO_ToggleOutputPin(
+    GPIO_RegDef_t *pGPIOx,
+    uint8_t PinNumber)
+{
+    pGPIOx-&gt;ODR ^= (1 &lt;&lt; PinNumber);
+}</code></pre>
+        <div>
+          <h3>{{p4_title}}</h3>
+          <p class="status">{{p4_status}}</p>
+          <p class="desc">{{p4_text}}</p>
+          <ul class="tags"><li>{{p4_t1}}</li><li>{{p4_t2}}</li><li>{{p4_t3}}</li><li>{{p4_t4}}</li></ul>
+          <p class="more"><a href="{{root}}{{proj_prefix}}2025-08-stm32f411-drivere.html">{{more}}</a><a href="https://github.com/temo2002/stm32f411-bare-metal-drivers" target="_blank" rel="noopener">{{github_link}}</a></p>
+        </div>
       </article>
     </div>
+  </section>
 
-    <h3 class="subhead">{{sec_alongside}}</h3>
-    <div class="card alongside">
-      <div class="al-item">
-        <h3>{{c1_title}}</h3>
-        <p class="status">{{c1_status}}</p>
-        <p>{{c1_text}}</p>
-      </div>
-      <div class="al-item">
-        <h3>{{c2_title}}</h3>
-        <p class="status">{{c2_status}}</p>
-        <p>{{c2_text}}</p>
-      </div>
-      <div class="al-item">
-        <h3>{{c3_title}}</h3>
-        <p class="status">{{c3_status}}</p>
-        <p>{{c3_text}}</p>
-        <p class="more"><a href="{{root}}{{proj_prefix}}2018-trompet-ved-altaie.html">{{more}}</a></p>
+  <section>
+    <h2 class="sec">{{sec_alongside}}</h2>
+    <div class="alongside">
+      <img src="{{root}}reports/2018-trompet-ved-altaie/img/trompet-portrett.webp" alt="{{trumpet_photo_alt}}" width="1600" height="931" loading="lazy">
+      <div>
+        <div class="al-item">
+          <h3>{{c1_title}}</h3>
+          <p class="status">{{c1_status}}</p>
+          <p>{{c1_text}}</p>
+        </div>
+        <div class="al-item">
+          <h3>{{c2_title}}</h3>
+          <p class="status">{{c2_status}}</p>
+          <p>{{c2_text}}</p>
+        </div>
+        <div class="al-item">
+          <h3>{{c3_title}}</h3>
+          <p class="status">{{c3_status}}</p>
+          <p>{{c3_text}}</p>
+          <p class="more"><a href="{{root}}{{proj_prefix}}2018-trompet-ved-altaie.html">{{more}}</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -113,7 +125,7 @@
   <!-- demo:start -->
   <section id="verktoy-demo">
     <h2 class="sec">{{sec_demo}}</h2>
-    <div class="card demo">
+    <div class="demo">
       <div class="demo-info">
         <h3>{{demo_title}}</h3>
         <p>{{demo_text}}</p>
@@ -152,9 +164,7 @@
         <p>{{about_p2}}</p>
         <p>{{about_p3}}</p>
       </div>
-      <div class="about-side">
-        <figure class="about-photo"><img src="{{root}}img/portrett.webp" alt="{{about_photo_alt}}" width="900" height="1125" loading="lazy"></figure>
-      </div>
+      <figure class="about-photo"><img src="{{root}}img/portrett.webp" alt="{{about_photo_alt}}" width="900" height="1125" loading="lazy"></figure>
     </div>
   </section>
 
@@ -174,8 +184,8 @@
       <p>{{contact_text}}</p>
       <p class="links">
         <a class="btn primary" href="mailto:temmam.nabil@gmail.com">temmam.nabil@gmail.com</a>
-        <a class="btn" href="https://github.com/temo2002">GitHub ↗</a>
-        <a class="btn" href="https://www.linkedin.com/in/temmam-altaie-23918329b/">LinkedIn ↗</a>
+        <a class="link" href="https://github.com/temo2002">GitHub ↗</a>
+        <a class="link" href="https://www.linkedin.com/in/temmam-altaie-23918329b/">LinkedIn ↗</a>
       </p>
     </div>
   </section>
