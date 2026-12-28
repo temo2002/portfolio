@@ -184,18 +184,28 @@ function entryEl(e) {
     ev.preventDefault(); ev.stopPropagation();
     showTip(e, el);
   });
+  // Mus over: en liten beskrivelse. Trykk åpner hele boksen.
+  el.addEventListener("pointerenter", (ev) => {
+    if (ev.pointerType !== "mouse" || drag || (tipFrom && !tipMini)) return;
+    clearTimeout(tipWait);
+    hoverX = ev.clientX;
+    tipWait = setTimeout(() => showTip(e, el, true), tipMini ? 0 : 90);
+  });
+  el.addEventListener("pointermove", (ev) => { hoverX = ev.clientX; });
+  el.addEventListener("pointerleave", () => { clearTimeout(tipWait); if (tipMini) tipWait = setTimeout(hideTip, 60); });
   return el;
 }
 
 // Detaljboksen: ved siden av feltet på PC, som et ark nederst på små skjermer
 const tip = $("tip");
-let tipFrom = null, tipAt = [0, 0];
+let tipFrom = null, tipAt = [0, 0], tipMini = false, tipWait = 0, hoverX = 0;
 const movedAway = () => Math.abs(scrollY - tipAt[0]) + Math.abs(scroller.scrollLeft - tipAt[1]) > 60;
-function showTip(e, el) {
-  if (tipFrom === el) { hideTip(); return; }
+function showTip(e, el, mini = false) {
+  if (tipFrom === el && !tipMini) { hideTip(); return; }
   hideTip();
   const tags = loc(e, "tags") || [];
-  tip.className = `tip cat-${e.category}`;
+  tipMini = mini;
+  tip.className = `tip cat-${e.category}${mini ? " mini" : ""}`;
   tip.setAttribute("aria-label", loc(e, "title"));
   tip.innerHTML = `${e.thumb ? `<img src="${ROOT}${esc(e.thumb)}" alt="">` : ""}<div class="tip-in">
     <span class="tip-kind"><i></i>${TL.kind[e.category]}${e.isProject ? " · " + TL.one : ""}</span>
@@ -208,7 +218,7 @@ function showTip(e, el) {
     <button type="button" class="tip-close" aria-label="${STR.close}">×</button>`;
   tip.hidden = false;
   tip.querySelector(".tip-close").addEventListener("click", () => { hideTip(); el.focus({ preventScroll: true }); });
-  el.classList.add("on");
+  if (!mini) el.classList.add("on");
   tipFrom = el;
   tipAt = [scrollY, scroller.scrollLeft];
   tip.style.left = tip.style.top = "";
@@ -218,13 +228,15 @@ function showTip(e, el) {
     let left = seenR + 12;
     if (left + t.width > W - 12) left = seenL - t.width - 12;
     let top = r.top - 40;
-    if (left < 12) { left = Math.min(Math.max(12, seenL), W - t.width - 12); top = r.top > t.height + 76 ? r.top - t.height - 8 : r.bottom + 8; }
+    if (left < 12) { left = Math.min(Math.max(12, mini ? hoverX - 40 : seenL), W - t.width - 12); top = r.top > t.height + 76 ? r.top - t.height - 8 : r.bottom + 8; }
     tip.style.left = left + "px";
     tip.style.top = Math.max(68, Math.min(top, innerHeight - t.height - 12)) + "px";
   }
-  tip.focus({ preventScroll: true });
+  if (!mini) tip.focus({ preventScroll: true });
 }
 function hideTip() {
+  clearTimeout(tipWait);
+  tipMini = false;
   tip.hidden = true;
   if (tipFrom) tipFrom.classList.remove("on");
   tipFrom = null;
@@ -240,7 +252,7 @@ let drag = null, dragged = false;
 scroller.addEventListener("pointerdown", (ev) => { dragged = false; if (ev.pointerType === "mouse" && ev.button === 0) drag = { x: ev.clientX, left: scroller.scrollLeft }; });
 addEventListener("pointermove", (ev) => {
   if (!drag) return;
-  if (Math.abs(ev.clientX - drag.x) > 4) { dragged = true; scroller.classList.add("dragging"); }
+  if (Math.abs(ev.clientX - drag.x) > 4) { if (!dragged) hideTip(); dragged = true; scroller.classList.add("dragging"); }
   if (dragged) scroller.scrollLeft = drag.left - (ev.clientX - drag.x);
 });
 addEventListener("pointerup", () => { drag = null; scroller.classList.remove("dragging"); });
