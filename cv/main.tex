@@ -91,8 +91,9 @@
       {Bachelor of Engineering, Electronic Systems (after preparatory science course, 2023--2024)}{Aug 2024 -- Jun 2027}
       \resumeItemListStart
         \resumeItem{Grade A in all four engineering project courses}
-        \resumeItem{Completed: Electronics Design, Electronic Systems Design and Implementation I--III, Analog and Digital Electronics, Computer Networks for Instrumentation}
-        \resumeItem{Current: Embedded Systems, Advanced Sensor Systems, Radio Communication (RF analysis with the Nordic nRF54L15 as case), bachelor's thesis}
+        \resumeItem{Completed: Electronics Design, Electronic Systems Design and Implementation I--III, Computer Networks}
+        \resumeItem{Third year: Embedded Systems, Advanced Sensor Systems, Radio Communication (Nordic nRF54L15), bachelor's thesis}
+        \resumeItem{Ongoing online courses (Phil's Lab): Mixed-Signal Hardware Design with KiCad, Advanced Digital Hardware Design}
       \resumeItemListEnd
     \resumeSubheading
       {Vest-Lofoten Upper Secondary School}{Leknes, Norway}
@@ -112,24 +113,37 @@
       \resumeItemListEnd
 
     \resumeProjectHeading
-      {\textbf{Bare-Metal Peripheral Drivers for STM32F411} $|$ \emph{C, ARM Cortex-M4, STM32CubeIDE}}{Aug 2025 -- Oct 2025}
+      {\textbf{\href{https://temmamaltaie.no/en/projects/2026-11-iels3012-uart-fpga.html}{UART on FPGA}} $|$ \emph{VHDL, Quartus, DE10-Lite, ESP32}}{Nov 2026 -- Dec 2026}
       \resumeItemListStart
-        \resumeItem{Wrote register-level drivers for GPIO, I\textsuperscript{2}C, SPI, USART and clock configuration without vendor HAL libraries, about 4\,700 lines of C including a custom device header with register maps}
-        \resumeItem{Implemented both blocking and interrupt-driven transfers with NVIC configuration and callback events; verified with test applications}
+        \resumeItem{Responsible for the TX and RX modules and for test and verification on the board, in a team of two}
+        \resumeItem{11 baud rates up to 1\,Mbit/s with 8x oversampling; no errors in tests against an ESP32}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{\href{https://temmamaltaie.no/en/projects/2026-02-iels2031-buck-converter.html}{Synchronous Buck Converter, 5\,V to 1\,V}} $|$ \emph{LTC3807, KiCad, LTspice}}{Spring 2026}
+      \resumeItemListStart
+        \resumeItem{Did the PCB layout in a team of two; traced a MOSFET wiring fault in revision 1 and corrected it in revision 2}
+        \resumeItem{Revision 2 holds the output within $\pm$30\,mV for loads up to 2\,A, with 85.4\,\% peak measured efficiency}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{\href{https://github.com/temo2002/stm32f411-bare-metal-drivers}{Bare-Metal Peripheral Drivers for STM32F411}} $|$ \emph{C, ARM Cortex-M4, STM32CubeIDE}}{Aug 2025 -- Oct 2025}
+      \resumeItemListStart
+        \resumeItem{Wrote register-level drivers for GPIO, I\textsuperscript{2}C, SPI, USART and clock setup without HAL, about 4\,700 lines of C}
+        \resumeItem{Implemented blocking and interrupt-driven transfers with NVIC configuration and callback events}
       \resumeItemListEnd
 
     \resumeProjectHeading
       {\textbf{ECG Measurement System} $|$ \emph{LTspice, ESP32, C++, JavaScript}}{Aug 2025 -- Nov 2025}
       \resumeItemListStart
         \resumeItem{Designed an analog front end with 1000\,V/V gain and 0.03--16\,Hz bandwidth; verified in LTspice and on prototype}
-        \resumeItem{Implemented R-peak detection on an ESP32 with a 16-bit I\textsuperscript{2}C ADC; heart rate within 1--3 BPM of a reference}
-        \resumeItem{Streamed live data over WebSocket to a web dashboard}
+        \resumeItem{R-peak detection on an ESP32, heart rate within 1--3 BPM of a reference, live view in the browser over WebSocket}
       \resumeItemListEnd
 
     \resumeProjectHeading
       {\textbf{Offline Voice Assistant for Smart Homes} $|$ \emph{ESP32, Python, Docker, Home Assistant}}{Jan 2025 -- Jun 2025}
       \resumeItemListStart
-        \resumeItem{Streamed I\textsuperscript{2}S microphone audio from an ESP32 over WebSocket to local speech-to-text, triggering Home Assistant automations without cloud services; under 5\,s response and up to 90\,\% accuracy}
+        \resumeItem{Local speech-to-text from an ESP32 microphone controls Home Assistant without cloud services; up to 90\,\% accuracy}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -138,10 +152,10 @@
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Programming}{: C, C++, Python, JavaScript, HTML, \LaTeX} \\
-     \textbf{Hardware}{: ESP32, STM32, AVR, Raspberry Pi, analog filter and amplifier design, PCB layout} \\
+     \textbf{Programming}{: C, C++, VHDL, Python, JavaScript, MATLAB, \LaTeX} \\
+     \textbf{Hardware}{: ESP32, STM32, AVR, Raspberry Pi, FPGA (MAX 10), FreeRTOS, analog filters and amplifiers, PCB layout} \\
      \textbf{Interfaces}{: I\textsuperscript{2}C, SPI, I\textsuperscript{2}S, UART, PWM, UDP, WebSocket, Wi-Fi} \\
-     \textbf{Tools}{: KiCad, LTspice, Git, Linux, Docker, oscilloscope, signal generator} \\
+     \textbf{Tools}{: KiCad, LTspice, Quartus, LabVIEW, Git, Linux, Docker, oscilloscope, signal generator} \\
      \textbf{Languages}{: Norwegian (native), English (fluent), Arabic}
     }}
  \end{itemize}
@@ -166,7 +180,7 @@
       {Conscript Service, Signal Horn Player}{Sep 2021 -- Sep 2022}
       {His Majesty the King's Guard, 3rd Company (Band and Drill)}{Oslo, Norway}
       \resumeItemListStart
-        \resumeItem{Signal horn in the music troop of a unit built on discipline, order and precision; assignments included the Platinum Jubilee in Windsor, a Balkan tour, military tattoos in Basel and Oslo, and events for heads of state}
+        \resumeItem{Performed at the Platinum Jubilee in Windsor, on a Balkan tour, at tattoos in Basel and Oslo, and for heads of state}
       \resumeItemListEnd
 
     \resumeSubheading

@@ -42,6 +42,9 @@
           "fit": "contain",
           "caption": "Oppbygningen av mottakeren."
         }
+      ],
+      "paragraphs": [
+        "Jeg hadde ansvaret for sender- og mottakermodulen, og for test og verifisering på kortet."
       ]
     },
     {
@@ -116,6 +119,9 @@
           "16-byte FIFO, and optional parity",
           "Received characters are shown on 7-segment displays and echoed back",
           "Uses 400 of 49,760 logic elements"
+        ],
+        "paragraphs": [
+          "I was responsible for the transmitter and receiver modules, and for test and verification on the board."
         ]
       },
       {

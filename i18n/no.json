@@ -168,7 +168,7 @@
   "p4_alt": "Tegning av I2C-signalet når driveren sender adressen 0x68 med skrivebit og får ACK",
   "p5_title": "UART på FPGA",
   "p5_status": "Gruppeprosjekt på to, 2026",
-  "p5_text": "UART-modul i VHDL med 11 baudrater opp til 1 Mbit/s, testet mot en ESP32 uten feil. Den første mottakeren feilet når tegnene kom tett. Vi fant årsaken med logikkanalysator og bygde den om.",
+  "p5_text": "UART-modul i VHDL med 11 baudrater opp til 1 Mbit/s, testet mot en ESP32 uten feil. Jeg hadde ansvaret for sender, mottaker og testing på kortet. Den første mottakeren feilet når tegnene kom tett. Vi fant årsaken med logikkanalysator og bygde den om.",
   "p5_alt": "DE10-Lite-kort koblet til en ESP32 under test av baudrater",
   "id_now": "naa",
   "sec_now": "Jobber med nå",
