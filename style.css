@@ -141,12 +141,12 @@ footer { width: min(1080px, calc(100% - 48px)); margin: 96px auto 0; padding: 24
 
 .tl { display: grid; grid-template-columns: 116px minmax(0, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .tl-labels { padding-top: 37px; }
-.tl-labels div { padding: 20px 12px 0 0; font-size: 14px; line-height: 1.4; font-weight: 600; }
+.tl-labels div { padding: 14px 12px 0 0; font-size: 14px; line-height: 1.4; font-weight: 600; }
 .tl-labels div + div, .tl-group + .tl-group { border-top: 1px solid var(--line); }
 .tl-scroll { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; }
 .tl-scroll::-webkit-scrollbar { display: none; }
 .tl-scroll.dragging { cursor: grabbing; user-select: none; }
-.tl-scroll.dragging .entry { pointer-events: none; }
+.tl-scroll.dragging .entry * { pointer-events: none; }
 .tl-scroll:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .tl-inner { position: relative; }
 .tl-axis { position: relative; height: 37px; border-bottom: 1px solid var(--line); }
@@ -158,20 +158,16 @@ footer { width: min(1080px, calc(100% - 48px)); margin: 96px auto 0; padding: 24
 .tl-group h3 { display: none; }
 .tl-rows { position: relative; }
 
-.entry { position: absolute; display: flex; align-items: center; gap: 8px; height: 36px; margin: 0; padding: 0; background: none; border: 0; color: var(--text); font: 500 14px/1 var(--sans); white-space: nowrap; cursor: pointer; -webkit-user-drag: none; }
+/* Navnet over, feltet under. Navnet blir stående synlig over lange felt når man drar */
+.entry { position: absolute; display: block; height: 34px; pointer-events: none; margin: 0; padding: 0; background: none; border: 0; color: var(--text); font: 500 14px/20px var(--sans); text-align: left; white-space: nowrap; cursor: pointer; -webkit-user-drag: none; }
+.entry .name, .entry .mark { pointer-events: auto; }
+.entry .name { position: sticky; left: 0; display: block; width: fit-content; background: var(--bg); }
 .entry.cut .name { visibility: hidden; }
-.entry .mark { flex: none; display: flex; align-items: center; height: 26px; border-radius: 4px; background: var(--t); }
-.entry.has-page .mark { background: var(--c); }
-.entry.point .mark { height: var(--d); border-radius: 50%; background: var(--bg); border: 2px solid var(--c); }
-.entry.point.has-page .mark { background: var(--c); }
-.entry.series .mark { background: var(--t); box-shadow: inset 0 0 0 1.5px var(--c); }
-/* Navnet blir stående synlig i lange felt når man drar */
-.entry.inside .name { position: sticky; left: 0; padding: 0 10px; }
-.entry.inside.has-page:not(.series) .name { color: #fff; }
-.entry:not(.inside) .name { background: var(--bg); padding: 4px 0; }
+.entry .mark { display: block; height: 10px; margin-top: 4px; border-radius: 3px; background: var(--c); }
 .entry:hover .name { text-decoration: underline; text-underline-offset: 3px; }
 .entry.on .mark { outline: 2px solid var(--text); outline-offset: 2px; }
-.entry:focus-visible { outline-offset: 0; }
+.entry:focus-visible { outline: 0; }
+.entry:focus-visible .name { outline: 2px solid var(--brass); outline-offset: 2px; }
 
 .tip { position: fixed; z-index: 120; width: 350px; max-height: calc(100vh - 84px); overflow-y: auto; background: var(--soft); border: 1px solid #c3c8ce; border-radius: 6px; font-size: 14px; line-height: 1.5; box-shadow: 0 10px 32px rgba(21,24,29,.16); }
 .tip:focus { outline: none; }

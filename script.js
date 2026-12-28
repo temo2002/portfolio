@@ -21,7 +21,7 @@ menu.addEventListener("click", (e) => { if (e.target.tagName === "A") { menu.cla
 // ---------- Tidslinje ----------
 // Oversikt øverst, et utsnitt man kan dra under, og en boks med detaljer når man trykker på noe.
 const EARLY = 2018; // årene før dette deler én kolonne
-const ROW_H = 36, BAR_PAD = 10, GAP = 16, GROUP_PAD = 14;
+const ROW_H = 46, MIN_BAR = 12, GAP = 16, GROUP_PAD = 14;
 const TL = {
   no: { all: "Alle", project: "Prosjekter", krets: "Elektronikk", kode: "Innebygd kode", fpga: "FPGA", signal: "Signalbehandling", count: (n) => `${n} innslag`, open: "Åpne prosjektdypdykk", read: "Les mer", kind: { work: "Jobb", school: "Skole", hobby: "Hobby og verv" }, one: "Prosjekt",
     series: { dp: ["12 designprosjekter", "DP1 til DP12", "Individuelle prosjekter i IELS2021, IELS2022 og IELS2023, fra analoge filtre til digital signalbehandling på mikrokontroller."], vhdl: ["5 VHDL-øvinger", "VHDL-øvinger", "Individuelle øvinger i IELS3012, simulert og kjørt på FPGA-kortet DE10-Lite."] } },
@@ -59,7 +59,7 @@ const pageUrl = (e) => e.projectPage + ".html";
 
 function normalize(raw) {
   const start = toYear(raw.start), end = Math.max(start, raw.end ? toYear(raw.end) : start);
-  return { ...raw, startVal: start, endVal: end, isRange: end - start >= 0.12 };
+  return { ...raw, startVal: start, endVal: end };
 }
 
 async function loadEntries() {
@@ -113,15 +113,14 @@ function renderTimeline(keep) {
   scale = makeScale(minYear, Math.floor(now), view, !filter.fold && filter.id !== "work" && filter.id !== "hobby");
   const { cols, x } = scale;
   measure.font = '500 14px "Schibsted Grotesk", sans-serif';
-  // Navnet står inni feltet når det får plass, ellers alltid til høyre for det
+  // Samme regel for alle: navnet står over feltet, og feltet viser bare tiden
   entries.forEach((e) => {
     e.name = loc(e, "label") || loc(e, "title");
     e.tw = textWidth(e.name);
-    e.dot = (e.importance || 40) >= 60 ? 17 : 12;
-    e.w = e.isRange ? Math.max(x(e.endVal) - x(e.startVal), 16) : e.dot;
+    e.w = Math.max(x(e.endVal) - x(e.startVal), MIN_BAR);
     e.x = x(e.startVal);
-    e.inside = e.isRange && e.w >= e.tw + BAR_PAD * 2;
-    e.right = e.x + e.w + (e.inside ? 0 : 8 + e.tw);
+    e.right = e.x + Math.max(e.w, e.tw);
+    e.free = Math.max(e.x + e.w + 3, e.x + e.tw + GAP); // herfra er raden ledig igjen
   });
   const width = scale.width = Math.max(scale.width, ...entries.map((e) => e.right + 8));
   inner.style.width = width + "px";
@@ -137,11 +136,15 @@ function renderTimeline(keep) {
     if (!items.length) return;
     const rows = [];
     items.forEach((e) => {
-      const from = e.x, to = e.right;
-      let r = rows.findIndex((taken) => taken.every(([a, b, bar]) => { const gap = bar && e.inside ? 3 : GAP; return b + gap <= from || to + gap <= a; }));
+      let r = rows.findIndex((taken) => taken.every((o) => o.free <= e.x || e.free <= o.x));
       if (r < 0) r = rows.push([]) - 1;
-      rows[r].push([from, to, e.inside]); e.row = r;
+      rows[r].push(e); e.row = r;
     });
+    // Plass navnet kan gli på mens feltet dras ut til venstre, fram til neste i raden
+    rows.forEach((r) => r.forEach((e) => {
+      const next = Math.min(width, ...r.filter((o) => o.x > e.x).map((o) => o.x - GAP));
+      e.room = Math.max(e.right - e.x, Math.min(e.w + e.tw, next - e.x));
+    }));
     const h = rows.length * ROW_H;
     const sec = document.createElement("section");
     sec.className = "tl-group";
@@ -170,7 +173,7 @@ function syncMap() {
   win.style.left = (left / w) * 100 + "%";
   win.style.width = (view / w) * 100 + "%";
   // Skjul navn som ellers ville blitt kuttet midt i av venstre kant
-  drawn.forEach((e) => e.el.classList.toggle("cut", e.inside ? e.x < left && e.x + e.w - left < e.tw + BAR_PAD * 2 : e.x + e.w + 8 < left));
+  drawn.forEach((e) => e.el.classList.toggle("cut", e.x < left && (e.x + e.w <= left || e.x + e.room - left < e.tw)));
   const from = Math.floor(scale.year(left)), to = Math.min(Math.floor(scale.year(left + view)), new Date().getFullYear());
   $("tlRange").textContent = from === to ? from : `${from} – ${to}`;
   map.setAttribute("aria-valuenow", Math.round((left / Math.max(1, w - view)) * 100));
@@ -181,9 +184,9 @@ function entryEl(e) {
   const el = document.createElement(e.projectPage ? "a" : "button");
   if (e.projectPage) el.href = pageUrl(e); else el.type = "button";
   el.draggable = false;
-  el.className = `entry cat-${e.category}` + (e.projectPage || e.members ? " has-page" : "") + (e.members ? " series" : "") + (e.inside ? " inside" : "") + (e.isRange ? "" : " point");
-  el.style.cssText = `left:${e.x}px;top:${e.row * ROW_H}px;--d:${e.dot}px`;
-  el.innerHTML = `<span class="mark" style="width:${e.w}px">${e.inside ? `<span class="name">${esc(e.name)}</span>` : ""}</span>${e.inside ? "" : `<span class="name">${esc(e.name)}</span>`}`;
+  el.className = `entry cat-${e.category}`;
+  el.style.cssText = `left:${e.x}px;top:${e.row * ROW_H}px;width:${e.room}px`;
+  el.innerHTML = `<span class="name">${esc(e.name)}</span><span class="mark" style="width:${e.w}px"></span>`;
   el.setAttribute("aria-label", `${e.name}, ${fmtDate(e)}`);
   el.setAttribute("aria-haspopup", "dialog");
   el.addEventListener("click", (ev) => {
@@ -220,12 +223,12 @@ function showTip(e, el) {
   tipAt = [scrollY, scroller.scrollLeft];
   tip.style.left = tip.style.top = "";
   if (innerWidth >= 700) {
-    const r = el.getBoundingClientRect(), s = scroller.getBoundingClientRect(), t = tip.getBoundingClientRect();
-    const seenL = Math.max(r.left, s.left), seenR = Math.min(r.right, s.right), W = document.documentElement.clientWidth;
+    const r = el.lastChild.getBoundingClientRect(), s = scroller.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    const seenL = Math.max(r.left, s.left), seenR = Math.min(Math.max(r.right, el.firstChild.getBoundingClientRect().right), s.right), W = document.documentElement.clientWidth;
     let left = seenR + 12;
     if (left + t.width > W - 12) left = seenL - t.width - 12;
-    let top = r.top - 40;
-    if (left < 12) { left = Math.min(Math.max(12, seenL), W - t.width - 12); top = r.top > t.height + 76 ? r.top - t.height - 8 : r.bottom + 8; }
+    let top = r.top - 64;
+    if (left < 12) { left = Math.min(Math.max(12, seenL), W - t.width - 12); top = r.top > t.height + 76 ? r.top - t.height - 32 : r.bottom + 8; }
     tip.style.left = left + "px";
     tip.style.top = Math.max(68, Math.min(top, innerHeight - t.height - 12)) + "px";
   }
