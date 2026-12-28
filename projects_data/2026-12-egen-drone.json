@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-egen-drone",
+  "label": "Egen drone",
+  "title": "Drone fra bunnen av",
+  "shortDescription": "Jeg skal lage min egen drone, med egen flight controller og egne motorstyringer (ESC). Kretskortene tegner jeg selv.",
+  "tags": [
+    "KiCad",
+    "flight controller",
+    "ESC"
+  ],
+  "category": "hobby",
+  "isProject": true,
+  "start": "2026-12",
+  "end": "present",
+  "status": "ongoing",
+  "importance": 70,
+  "types": [
+    "krets"
+  ],
+  "en": {
+    "label": "My own drone",
+    "title": "A drone from scratch",
+    "shortDescription": "I am going to build my own drone, with my own flight controller and motor controllers (ESC). I design the circuit boards myself.",
+    "tags": [
+      "KiCad",
+      "flight controller",
+      "ESC"
+    ]
+  }
+}

@@ -41,5 +41,8 @@
   "2026-11-iels3011-avstandssensorer.json",
   "2026-11-iels3012-safe.json",
   "2026-11-iels3012-uart-fpga.json",
-  "2026-12-iels3011-fargesensor.json"
+  "2026-12-digital-maskinvare.json",
+  "2026-12-egen-drone.json",
+  "2026-12-iels3011-fargesensor.json",
+  "2026-12-mixed-signal-kort.json"
 ]

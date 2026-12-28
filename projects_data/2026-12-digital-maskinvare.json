@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-digital-maskinvare",
+  "label": "Digital maskinvare",
+  "title": "Avansert digital maskinvare",
+  "shortDescription": "Kurset Advanced Digital Hardware Design av Philip Salmony (Phil’s Lab), om kort med FPGA, DDR3-minne og raske grensesnitt.",
+  "tags": [
+    "FPGA",
+    "DDR3",
+    "kurs"
+  ],
+  "category": "hobby",
+  "isProject": true,
+  "start": "2026-12",
+  "end": "present",
+  "status": "ongoing",
+  "importance": 50,
+  "types": [
+    "krets",
+    "fpga"
+  ],
+  "en": {
+    "label": "Digital hardware",
+    "title": "Advanced digital hardware",
+    "shortDescription": "The course Advanced Digital Hardware Design by Philip Salmony (Phil’s Lab), on boards with FPGAs, DDR3 memory and high-speed interfaces.",
+    "tags": [
+      "FPGA",
+      "DDR3",
+      "course"
+    ]
+  }
+}

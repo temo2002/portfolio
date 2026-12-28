@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-mixed-signal-kort",
+  "label": "Mixed-signal-kort",
+  "title": "Mixed-signal-kort i KiCad",
+  "shortDescription": "Jeg tegner et mixed-signal-kort mens jeg tar kurset Mixed-Signal Hardware Design with KiCad av Philip Salmony (Phil’s Lab).",
+  "tags": [
+    "KiCad",
+    "mixed-signal",
+    "kurs"
+  ],
+  "category": "hobby",
+  "isProject": true,
+  "start": "2026-12",
+  "end": "present",
+  "status": "ongoing",
+  "importance": 55,
+  "types": [
+    "krets"
+  ],
+  "en": {
+    "label": "Mixed-signal board",
+    "title": "Mixed-signal board in KiCad",
+    "shortDescription": "I am designing a mixed-signal board while taking the course Mixed-Signal Hardware Design with KiCad by Philip Salmony (Phil’s Lab).",
+    "tags": [
+      "KiCad",
+      "mixed-signal",
+      "course"
+    ]
+  }
+}
