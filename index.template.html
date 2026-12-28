@@ -140,15 +140,7 @@
   <section id="{{id_timeline}}">
     <h2 class="sec">{{sec_timeline}}</h2>
     <p class="muted tl-intro" id="tlIntro" data-touch="{{tl_intro_touch}}">{{tl_intro}}</p>
-    <div class="filters" id="filters" role="group" aria-label="{{filter_aria}}">
-      <button class="filter-chip on" data-filter="all">{{f_all}}</button>
-      <button class="filter-chip" data-filter="project">{{f_project}}</button>
-      <button class="filter-chip" data-filter="work">{{f_work}}</button>
-      <button class="filter-chip" data-filter="school">{{f_school}}</button>
-      <button class="filter-chip" data-filter="hobby">{{f_hobby}}</button>
-    </div>
-    <div class="swimlane"><div class="swimlane-scroll" id="laneWrap"><div class="swimlane-inner" id="swimInner"><div class="year-axis" id="yearAxis"></div><div class="lane" id="lane"></div></div></div></div>
-    <div class="tl-list" id="tlList"></div>
+    <div class="tl" id="tl" tabindex="0" role="region" aria-label="{{sec_timeline}}"><div class="tl-inner" id="tlInner"></div></div>
     <p class="muted" id="tlError" hidden>{{tl_error}}</p>
     <div class="tip" id="tip" role="tooltip" hidden></div>
   </section>

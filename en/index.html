@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=b53230bb">
+<link rel="stylesheet" href="../style.css?v=fcd645a7">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/">
@@ -136,16 +136,8 @@
 
   <section id="timeline">
     <h2 class="sec">Timeline</h2>
-    <p class="muted tl-intro" id="tlIntro" data-touch="Swipe sideways and tap an entry for details.">Each row is something I have worked on. Size and weight show how much it meant. Hover for details.</p>
-    <div class="filters" id="filters" role="group" aria-label="Filter the timeline">
-      <button class="filter-chip on" data-filter="all">All</button>
-      <button class="filter-chip" data-filter="project">Projects</button>
-      <button class="filter-chip" data-filter="work">Work</button>
-      <button class="filter-chip" data-filter="school">School</button>
-      <button class="filter-chip" data-filter="hobby">Hobby</button>
-    </div>
-    <div class="swimlane"><div class="swimlane-scroll" id="laneWrap"><div class="swimlane-inner" id="swimInner"><div class="year-axis" id="yearAxis"></div><div class="lane" id="lane"></div></div></div></div>
-    <div class="tl-list" id="tlList"></div>
+    <p class="muted tl-intro" id="tlIntro" data-touch="Swipe sideways and tap an entry for details.">Click the dark bars to read more. The light ones have no page of their own.</p>
+    <div class="tl" id="tl" tabindex="0" role="region" aria-label="Timeline"><div class="tl-inner" id="tlInner"></div></div>
     <p class="muted" id="tlError" hidden>Could not load the timeline right now. Try reloading the page.</p>
     <div class="tip" id="tip" role="tooltip" hidden></div>
   </section>
@@ -186,6 +178,6 @@
   <span>© <span id="year">2026</span> Temmam Nabil Altaie</span>
 </footer>
 
-<script src="../script.js?v=2bcd271d"></script>
+<script src="../script.js?v=a8473615"></script>
 </body>
 </html>

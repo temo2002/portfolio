@@ -4,8 +4,8 @@ const $ = (id) => document.getElementById(id);
 const LANG = document.documentElement.lang === "en" ? "en" : "no";
 const ROOT = document.documentElement.dataset.root || "";
 const STR = {
-  no: { ongoing: "pågår", today: "i dag", to: "til", more: "til", go: "Les mer om dette", cats: { work: "Jobb", school: "Skole", hobby: "Hobby" }, empty: "Ingen treff i dette filteret." },
-  en: { ongoing: "ongoing", today: "present", to: "to", more: "more", go: "Read more about this", cats: { work: "Work", school: "School", hobby: "Hobby" }, empty: "No entries match this filter." },
+  no: { today: "i dag", now: "nå", to: "til", before: "før", go: "Les mer om dette", close: "Lukk", groups: { work: "Jobb", school: "Skole", hobby: "Hobby og verv", project: "Prosjekter" } },
+  en: { today: "present", now: "now", to: "to", before: "before", go: "Read more about this", close: "Close", groups: { work: "Work", school: "School", hobby: "Hobby and roles", project: "Projects" } },
 }[LANG];
 
 // ---------- Små automatikker ----------
@@ -19,33 +19,37 @@ burger.addEventListener("click", () => {
 menu.addEventListener("click", (e) => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
 
 // ---------- Tidslinje ----------
-const EARLY_BREAK = 2018, EARLY_W = 340;
-const MOBILE_BREAK = 900, PX_PER_YEAR = 260, ROWS = 18, ROW_H = 28, PAD_T = 8, RANGE_MIN_YEARS = 0.25;
-const nowYear = () => { const d = new Date(); return d.getFullYear() + d.getMonth() / 12; };
+// Faste grupper nedover, tid bortover. Bredden per år følger hvor mye som skjedde, så alt får plass uten å scrolle på PC.
+const EARLY = 2018;                       // årene før dette deler én smal kolonne
+const YEAR_WEIGHT = { early: 3.2, quiet: 1, 2024: 1.7, busy: 5.2 }, TAIL = 1.3;
+const ROW_H = 30, BAR_PAD = 9, DOT = 11, GAP = 14, MIN_W = 960;
+const GROUPS = [
+  { id: "work", test: (e) => e.category === "work" },
+  { id: "school", test: (e) => e.category === "school" && !e.isProject },
+  { id: "hobby", test: (e) => !e.isProject },
+  { id: "project", test: () => true },
+];
+const nowYear = () => { const d = new Date(); return d.getFullYear() + d.getMonth() / 12 + d.getDate() / 365; };
 const toYear = (s) => {
   if (s === "present") return nowYear();
   const [y, m] = String(s).split("-").map(Number);
   return y + ((m || 1) - 1) / 12;
 };
 const loc = (e, k) => (LANG === "en" && e.en && e.en[k]) || e[k];
-const fmtDate = (e) => {
-  const end = e.end === "present" ? STR.today : e.end;
-  return !e.end || e.end === e.start ? e.start : `${e.start} ${STR.to} ${end}`;
+const fmtPart = (s) => {
+  if (s === "present") return STR.today;
+  const [y, m] = String(s).split("-").map(Number);
+  return m ? new Intl.DateTimeFormat(LANG === "en" ? "en-GB" : "nb-NO", { month: "long", year: "numeric" }).format(new Date(y, m - 1, 1)) : String(y);
 };
+const fmtDate = (e) => (!e.end || e.end === e.start ? fmtPart(e.start) : `${fmtPart(e.start)} ${STR.to} ${fmtPart(e.end)}`);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pageUrl = (e) => e.projectPage + ".html";
+const TOUCH_UI = () => matchMedia("(hover: none)").matches || innerWidth < 700;
 
 function normalize(raw) {
-  const start = toYear(raw.start);
-  const end = raw.end ? toYear(raw.end) : start;
-  const importance = Math.min(100, Math.max(1, raw.importance ?? 40));
-  const endVal = Math.max(end, start);
-  return { ...raw, startVal: start, endVal, importance, imp: importance / 100, isRange: endVal - start >= RANGE_MIN_YEARS, types: raw.types || [] };
+  const start = toYear(raw.start), end = Math.max(start, raw.end ? toYear(raw.end) : start);
+  return { ...raw, startVal: start, endVal: end, isRange: end - start >= 0.12 };
 }
-const matches = (e, f) => f === "all" || (f === "project" ? e.isProject : e.category === f || e.types.includes(f));
-
-let entries = [], activeFilter = "all";
-const TOUCH_UI = () => matchMedia("(hover: none)").matches || innerWidth < 700;
 
 async function loadEntries() {
   const manifest = await (await fetch(ROOT + "projects_data/manifest.json", { cache: "no-cache" })).json();
@@ -53,191 +57,121 @@ async function loadEntries() {
     try { return normalize(await (await fetch(ROOT + "projects_data/" + f, { cache: "no-cache" })).json()); }
     catch (err) { console.warn("Hoppet over", f, err); return null; }
   }));
-  return loaded.filter(Boolean).sort((a, b) => a.startVal - b.startVal);
+  return loaded.filter(Boolean).sort((a, b) => a.startVal - b.startVal || b.endVal - a.endVal);
 }
 
-// Årene før EARLY_BREAK trykkes sammen til én smal blokk, så tidslinjen ikke blir lang å scrolle
-function xOf(v, minYear) {
-  if (minYear >= EARLY_BREAK) return (v - minYear) * PX_PER_YEAR;
-  if (v < EARLY_BREAK) return ((v - minYear) / (EARLY_BREAK - minYear)) * EARLY_W;
-  return EARLY_W + (v - EARLY_BREAK) * PX_PER_YEAR;
-}
-
-// Plassering: tyngst først, fra midtraden og utover. Etiketter som ikke får plass skjules.
-function layout(items, minYear) {
-  const mid = Math.floor(ROWS / 2), order = [];
-  for (let d = 0; order.length < ROWS; d++) {
-    if (d === 0) order.push(mid);
-    else { if (mid - d >= 0) order.push(mid - d); if (mid + d < ROWS) order.push(mid + d); }
+// Lager funksjonen fra årstall til piksler
+function makeScale(minYear, lastYear, width) {
+  const cols = [];
+  if (minYear < EARLY) cols.push({ from: minYear, to: EARLY, w: YEAR_WEIGHT.early, label: STR.before + " " + EARLY });
+  for (let y = Math.max(EARLY, minYear); y <= lastYear; y++) {
+    cols.push({ from: y, to: y + 1, w: YEAR_WEIGHT[y] || (y >= 2025 ? YEAR_WEIGHT.busy : YEAR_WEIGHT.quiet), label: String(y) });
   }
-  const used = Array.from({ length: ROWS }, () => []);
-  const free = (r, a, b) => used[r].every(([x, y]) => b + 6 <= x || a >= y + 6);
-  items.forEach((it) => {
-    it.x = xOf(it.startVal, minYear);
-    it.title_ = loc(it, "label") || loc(it, "title");
-    const lab = Math.min(240, Math.round(it.title_.length * 7.4 + 8));
-    if (it.isRange) {
-      it.w = Math.max(xOf(it.endVal, minYear) - it.x, 36);
-      it.wMin = it.w;
-      it.wFull = Math.max(it.w, lab);
-    } else {
-      it.marker = Math.round(5 + it.imp * 8);
-      it.wMin = it.marker + 6;
-      it.wFull = it.marker + 7 + lab;
-    }
-  });
-  [...items].sort((a, b) => b.importance - a.importance).forEach((it) => {
-    let row = order.find((r) => free(r, it.x, it.x + it.wFull));
-    it.hideLabel = false;
-    if (row === undefined) { row = order.find((r) => free(r, it.x, it.x + it.wMin)); it.hideLabel = true; }
-    if (row === undefined) { row = order[0]; it.hideLabel = true; }
-    used[row].push([it.x, it.x + (it.hideLabel ? it.wMin : it.wFull)]);
-    it.row = row;
-  });
-  const rows = items.map((i) => i.row), lo = Math.min(...rows), hi = Math.max(...rows);
-  items.forEach((i) => { i.row -= lo; });
-  return hi - lo + 1;
+  const unit = width / (cols.reduce((n, c) => n + c.w, 0) + TAIL);
+  let x = 0;
+  cols.forEach((c) => { c.x = x; c.px = c.w * unit; x += c.px; });
+  const end = x;
+  return { cols, x: (v) => {
+    const c = cols.find((k) => v < k.to);
+    return c ? c.x + ((v - c.from) / (c.to - c.from)) * c.px : end;
+  } };
 }
 
-function renderSwimlane() {
-  const lane = $("lane"), axis = $("yearAxis"), inner = $("swimInner");
-  lane.innerHTML = ""; axis.innerHTML = "";
-  const minYear = Math.floor(Math.min(...entries.map((e) => e.startVal)));
-  const maxYear = Math.ceil(Math.max(...entries.map((e) => e.endVal)) + 0.01);
-  const rowsUsed = layout(entries, minYear);
-  const right = Math.max(...entries.map((e) => e.x + e.wFull));
-  const total = Math.max(xOf(maxYear, minYear), right) + 30;
-  inner.style.width = total + "px";
-  lane.style.height = PAD_T * 2 + rowsUsed * ROW_H + "px";
+const measure = document.createElement("canvas").getContext("2d");
+const textWidth = (t) => Math.ceil(measure.measureText(t).width) + 2;
 
-  const cur = Math.floor(nowYear());
-  const addTick = (text, left, width, isCur) => {
-    const t = document.createElement("div");
-    t.className = "year-tick" + (isCur ? " current" : "");
-    t.style.left = left + "px"; t.style.width = width + "px";
-    t.textContent = text; axis.appendChild(t);
-    const g = document.createElement("div");
-    g.className = "year-guide"; g.style.left = left + "px"; lane.appendChild(g);
-  };
-  const early = minYear < EARLY_BREAK;
-  const earlyLabel = document.documentElement.lang === "en" ? `before ${EARLY_BREAK}` : `før ${EARLY_BREAK}`;
-  for (let y = minYear; y < maxYear; y++) {
-    if (early && y < EARLY_BREAK) { if (y === minYear) addTick(earlyLabel, 0, EARLY_W, false); continue; }
-    addTick(y, xOf(y, minYear), PX_PER_YEAR, y === cur);
-  }
+function renderTimeline(entries) {
+  const wrap = $("tl"), inner = $("tlInner"), narrow = innerWidth <= 900;
+  const gutter = narrow ? 0 : 116, width = Math.max(wrap.clientWidth - gutter, MIN_W - gutter);
+  const minYear = Math.floor(entries[0].startVal), now = nowYear();
+  const { cols, x } = makeScale(minYear, Math.floor(now), width);
+  measure.font = '500 14px "Schibsted Grotesk", sans-serif';
+  inner.style.width = gutter + width + "px";
+  inner.innerHTML = "";
 
-  entries.forEach((e) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = `entry ${e.isRange ? "range" : "point"} cat-${e.category}` + (e.projectPage ? " clickable" : "") + (e.hideLabel ? " label-hidden" : "") + (e.status === "ongoing" && e.isRange ? " ongoing" : "");
-    b.dataset.id = e.id;
-    b.style.cssText = `left:${e.x}px;top:${PAD_T + e.row * ROW_H}px;height:${ROW_H}px;--imp:${e.imp};z-index:${Math.round(1 + e.imp * 10)};` + (e.isRange ? `width:${e.wFull}px;` : "");
-    b.innerHTML = e.isRange
-      ? `<span class="rlabel">${esc(e.title_)}</span><span class="bar" style="width:${e.w}px"></span>`
-      : `<span class="marker"></span><span class="label">${esc(e.title_)}</span>`;
-    b.setAttribute("aria-label", `${e.title_}, ${fmtDate(e)}`);
-    if (TOUCH_UI()) {
-      b.addEventListener("click", (ev) => { ev.stopPropagation(); showTip(e, b, true); });
-    } else {
-      b.addEventListener("mouseenter", () => showTip(e, b));
-      b.addEventListener("focus", () => showTip(e, b));
-      b.addEventListener("mouseleave", hideTip);
-      b.addEventListener("blur", hideTip);
-      if (e.projectPage) b.addEventListener("click", () => { location.href = pageUrl(e); });
-    }
-    lane.appendChild(b);
-  });
-  const sc = $("laneWrap");
-  // Åpne med dagens dato i synsfeltet, og la tittelen i lange barer følge med når man scroller
-  sc.scrollLeft = Math.max(0, xOf(nowYear(), minYear) - sc.clientWidth * 0.7);
-  const follow = () => {
-    const edge = sc.scrollLeft;
-    lane.querySelectorAll(".entry.range").forEach((b) => {
-      const x = parseFloat(b.style.left), w = parseFloat(b.lastChild.style.width);
-      b.firstChild.style.marginLeft = Math.min(Math.max(0, edge - x), Math.max(0, w - 110)) + "px";
+  const axis = document.createElement("div");
+  axis.className = "tl-axis";
+  axis.innerHTML = cols.map((c) => `<span style="left:${gutter + c.x}px">${c.label}</span>`).join("") + `<span class="now" style="left:${gutter + x(now)}px">${STR.now}</span>`;
+  inner.appendChild(axis);
+  const guides = document.createElement("div");
+  guides.className = "tl-guides";
+  guides.innerHTML = cols.slice(1).map((c) => `<i style="left:${gutter + c.x}px"></i>`).join("") + `<i class="now" style="left:${gutter + x(now)}px"></i>`;
+  inner.appendChild(guides);
+
+  const rest = new Set(entries);
+  GROUPS.forEach((g) => {
+    const items = [...rest].filter(g.test);
+    items.forEach((e) => rest.delete(e));
+    if (!items.length) return;
+    const rows = [];
+    items.forEach((e) => {
+      e.name = loc(e, "label") || loc(e, "title");
+      const tw = textWidth(e.name);
+      e.x = x(e.startVal);
+      e.w = e.isRange ? Math.max(x(e.endVal) - e.x, 14) : DOT;
+      e.inside = e.isRange && e.w >= tw + BAR_PAD * 2;
+      const right = e.inside ? e.x + e.w : e.x + e.w + 7 + tw;
+      let r = rows.findIndex((end) => end + GAP <= e.x);
+      if (r < 0) r = rows.push(0) - 1;
+      rows[r] = right; e.row = r;
     });
-  };
-  sc.onscroll = follow; follow();
+    const sec = document.createElement("section");
+    sec.className = "tl-group";
+    sec.innerHTML = `<h3>${STR.groups[g.id]}</h3><div class="tl-rows" style="margin-left:${gutter}px;height:${rows.length * ROW_H}px"></div>`;
+    items.forEach((e) => sec.lastChild.appendChild(entryEl(e)));
+    inner.appendChild(sec);
+  });
+  if (narrow) wrap.scrollLeft = wrap.scrollWidth;
 }
 
-function renderList() {
-  const list = $("tlList");
-  list.innerHTML = "";
-  const byYear = new Map();
-  [...entries].sort((a, b) => b.startVal - a.startVal).forEach((e) => {
-    const y = Math.floor(e.startVal);
-    if (!byYear.has(y)) byYear.set(y, []);
-    byYear.get(y).push(e);
-  });
-  const card = (e) => `<article class="tl cat-${e.category}" data-id="${e.id}">
-      <span class="when">${fmtDate(e)}${e.status === "ongoing" ? " · " + STR.ongoing : ""} · ${STR.cats[e.category]}</span>
-      <h3>${e.projectPage ? `<a href="${pageUrl(e)}">${esc(loc(e, "title"))}</a>` : esc(loc(e, "title"))}</h3>
-      <p>${esc(loc(e, "shortDescription"))}</p></article>`;
-  byYear.forEach((items, y) => {
-    const major = items.filter((e) => e.importance >= 50), minor = items.filter((e) => e.importance < 50);
-    const g = document.createElement("div");
-    g.className = "tl-year";
-    g.innerHTML = `<h4>${y}</h4>${major.map(card).join("")}` +
-      (minor.length ? `<details><summary>${minor.length} ${STR.more}</summary>${minor.map(card).join("")}</details>` : "");
-    list.appendChild(g);
-  });
-  const empty = document.createElement("p");
-  empty.className = "muted"; empty.id = "tlEmpty"; empty.hidden = true; empty.textContent = STR.empty; list.appendChild(empty);
+function entryEl(e) {
+  const el = document.createElement(e.projectPage ? "a" : "button");
+  if (e.projectPage) el.href = pageUrl(e); else el.type = "button";
+  el.className = `entry cat-${e.category}` + (e.projectPage ? " has-page" : "") + (e.inside ? " inside" : "") + (e.isRange ? "" : " point");
+  el.style.cssText = `left:${e.x}px;top:${e.row * ROW_H}px`;
+  el.innerHTML = `<span class="mark" style="width:${e.w}px">${e.inside ? `<span class="name">${esc(e.name)}</span>` : ""}</span>${e.inside ? "" : `<span class="name">${esc(e.name)}</span>`}`;
+  el.setAttribute("aria-label", `${e.name}, ${fmtDate(e)}`);
+  el.addEventListener("click", (ev) => { if (TOUCH_UI()) { ev.preventDefault(); ev.stopPropagation(); showTip(e, el, true); } });
+  el.addEventListener("mouseenter", () => { if (!TOUCH_UI()) showTip(e, el); });
+  el.addEventListener("mouseleave", () => { if (!tip.classList.contains("sheet")) hideTip(); });
+  el.addEventListener("focus", () => { if (!TOUCH_UI() && el.matches(":focus-visible")) showTip(e, el); });
+  el.addEventListener("blur", () => { if (!tip.classList.contains("sheet")) hideTip(); });
+  return el;
 }
 
-function applyFilter() {
-  const byId = new Map(entries.map((e) => [e.id, e]));
-  document.querySelectorAll("[data-id]").forEach((el) => {
-    const ok = matches(byId.get(el.dataset.id), activeFilter);
-    el.classList.toggle("is-faded", !ok);
-    if (el.classList.contains("tl")) el.hidden = !ok;
-  });
-  document.querySelectorAll(".tl-year").forEach((g) => { g.hidden = !g.querySelector(".tl:not([hidden])"); });
-  document.querySelectorAll(".tl-year details").forEach((d) => { d.hidden = !d.querySelector(".tl:not([hidden])"); });
-  const any = entries.some((e) => matches(e, activeFilter));
-  const emp = $("tlEmpty"); if (emp) emp.hidden = any;
-}
-
-// Tooltip (kun på desktop)
+// Detaljboks: ved siden av feltet på PC, som et ark nederst på berøringsskjerm
 const tip = $("tip");
 function showTip(e, el, pinned = false) {
   const tags = loc(e, "tags") || [];
   tip.innerHTML = `<strong class="tt-title">${esc(loc(e, "title"))}</strong>
-    <span class="tt-cat">${STR.cats[e.category]}, ${fmtDate(e)}</span>
+    <span class="tt-cat">${fmtDate(e)}</span>
     <p>${esc(loc(e, "shortDescription"))}</p>
     ${tags.length ? `<span class="tip-tags">${tags.map((t) => `<i>${esc(t)}</i>`).join("")}</span>` : ""}
-    ${e.projectPage ? (pinned ? `<a class="tip-go" href="${pageUrl(e)}">${STR.go}</a>` : `<span class="tip-go">${STR.go}</span>`) : ""}${pinned ? '<button type="button" class="tip-close" aria-label="×">×</button>' : ""}`;
+    ${pinned && e.projectPage ? `<a class="tip-go" href="${pageUrl(e)}">${STR.go}</a>` : ""}${pinned ? `<button type="button" class="tip-close" aria-label="${STR.close}">×</button>` : ""}`;
   tip.classList.toggle("sheet", pinned);
   tip.hidden = false;
-  if (pinned) {
-    tip.style.left = ""; tip.style.top = "";
-    tip.querySelector(".tip-close").addEventListener("click", hideTip);
-    return;
-  }
-  const r = el.getBoundingClientRect(), tr = tip.getBoundingClientRect();
-  const left = Math.min(Math.max(8, r.left + r.width / 2 - tr.width / 2), innerWidth - tr.width - 8);
-  const top = r.top - tr.height - 12 > 8 ? r.top - tr.height - 12 : r.bottom + 12;
-  tip.style.left = left + "px"; tip.style.top = top + "px";
+  tip.style.left = tip.style.top = "";
+  if (pinned) { tip.querySelector(".tip-close").addEventListener("click", hideTip); return; }
+  const r = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
+  const above = r.top - t.height - 8;
+  tip.style.left = Math.min(Math.max(12, r.left), document.documentElement.clientWidth - t.width - 12) + "px";
+  tip.style.top = (above > 68 ? above : r.bottom + 8) + "px";
 }
 const hideTip = () => { tip.hidden = true; tip.classList.remove("sheet"); };
+document.addEventListener("click", (ev) => { if (!tip.hidden && !tip.contains(ev.target)) hideTip(); });
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") hideTip(); });
+addEventListener("scroll", () => { if (!tip.classList.contains("sheet")) hideTip(); }, { passive: true });
 
-$("filters").addEventListener("click", (ev) => {
-  const b = ev.target.closest(".filter-chip");
-  if (!b) return;
-  activeFilter = b.dataset.filter;
-  document.querySelectorAll(".filter-chip").forEach((x) => x.classList.toggle("on", x === b));
-  applyFilter();
-});
-
-loadEntries().then((list) => {
-  entries = list;
+Promise.all([loadEntries(), document.fonts.load('500 14px "Schibsted Grotesk"').catch(() => {})]).then(([entries]) => {
   if (!entries.length) throw new Error("ingen oppføringer");
-  renderSwimlane(); renderList(); applyFilter();
-  if (TOUCH_UI()) {
-    const intro = $("tlIntro");
-    if (intro && intro.dataset.touch) intro.textContent = intro.dataset.touch;
-    document.addEventListener("click", (ev) => { if (!tip.contains(ev.target)) hideTip(); });
-  }
+  const intro = $("tlIntro");
+  if (TOUCH_UI()) intro.textContent = intro.dataset.touch;
+  renderTimeline(entries);
+  let last = $("tl").clientWidth;
+  new ResizeObserver(() => {
+    const w = $("tl").clientWidth;
+    if (w !== last) { last = w; hideTip(); renderTimeline(entries); }
+  }).observe($("tl"));
 }).catch((err) => { console.error(err); $("tlError").hidden = false; });
 
 // ---------- RC-lavpassfilter (Bode) ----------
