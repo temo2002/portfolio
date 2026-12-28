@@ -182,6 +182,8 @@ footer { width: min(1080px, calc(100% - 48px)); margin: 96px auto 0; padding: 24
 .tip.in { animation: tip-in .2s cubic-bezier(.2,.7,.3,1); }
 .tip.out { opacity: 0; transition: opacity .13s; pointer-events: none; }
 .tip.follow { pointer-events: none; }
+.tip.follow .tip-close, .tip.follow .tip-go, .tip:not(.follow) .tip-pin { display: none; }
+.tip-pin { display: block; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); }
 @keyframes tip-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
 .tip img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--soft); }
 .tip-in { padding: 16px 20px 18px; }

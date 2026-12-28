@@ -57,9 +57,9 @@ markSpot();
 const EARLY = 2018; // årene før dette deler én kolonne
 const ROW_H = 38, BOX_PAD = 28, GAP = 4, GROUP_PAD = 14;
 const TL = {
-  no: { all: "Alle", ongoing: "Pågående", project: "Prosjekter", krets: "Elektronikk", kode: "Innebygd kode", fpga: "FPGA", signal: "Signalbehandling", count: (n) => `${n} innslag`, open: "Åpne prosjektdypdykk", read: "Les mer", kind: { work: "Jobb", school: "Skole", hobby: "Hobby og verv" }, one: "Prosjekt",
+  no: { all: "Alle", ongoing: "Pågående", project: "Prosjekter", krets: "Elektronikk", kode: "Innebygd kode", fpga: "FPGA", signal: "Signalbehandling", count: (n) => `${n} innslag`, open: "Åpne prosjektdypdykk", read: "Les mer", pin: "Klikk på feltet for å holde boksen åpen", kind: { work: "Jobb", school: "Skole", hobby: "Hobby og verv" }, one: "Prosjekt",
     series: { dp: ["12 designprosjekter", "DP1 til DP12", "Individuelle prosjekter i IELS2021, IELS2022 og IELS2023, fra analoge filtre til digital signalbehandling på mikrokontroller."], vhdl: ["5 VHDL-øvinger", "VHDL-øvinger", "Individuelle øvinger i IELS3012, simulert og kjørt på FPGA-kortet DE10-Lite."] } },
-  en: { all: "All", ongoing: "Ongoing", project: "Projects", krets: "Electronics", kode: "Embedded code", fpga: "FPGA", signal: "Signal processing", count: (n) => `${n} entries`, open: "Open the full project", read: "Read more", kind: { work: "Work", school: "School", hobby: "Hobby and roles" }, one: "Project",
+  en: { all: "All", ongoing: "Ongoing", project: "Projects", krets: "Electronics", kode: "Embedded code", fpga: "FPGA", signal: "Signal processing", count: (n) => `${n} entries`, open: "Open the full project", read: "Read more", pin: "Click the entry to keep this open", kind: { work: "Work", school: "School", hobby: "Hobby and roles" }, one: "Project",
     series: { dp: ["12 design projects", "DP1 to DP12", "Individual projects in IELS2021, IELS2022 and IELS2023, from analogue filters to digital signal processing on a microcontroller."], vhdl: ["5 VHDL exercises", "VHDL exercises", "Individual exercises in IELS3012, simulated and run on the DE10-Lite FPGA board."] } },
 }[LANG];
 const GROUPS = [
@@ -223,10 +223,8 @@ function entryEl(e) {
     if (ev.pointerType !== "mouse" || drag || (tipFrom && !tipHover)) return;
     mouse = [ev.clientX, ev.clientY];
     clearTimeout(tipWait);
-    if (tipFrom === el) follow(true);
     if (tipFrom !== el) tipWait = setTimeout(() => showTip(e, el, true), 120);
   });
-  el.addEventListener("pointermove", (ev) => { mouse = [ev.clientX, ev.clientY]; if (tipFrom === el) follow(); });
   el.addEventListener("pointerleave", leaveTip);
   return el;
 }
@@ -260,7 +258,8 @@ function showTip(e, el, hover = false) {
     ${e.end === "present" || e.status === "ongoing" ? `<span class="tip-now">${TL.ongoing}</span>` : ""}
     ${tags.length ? `<span class="tip-tags">${tags.map((t) => `<i>${esc(t)}</i>`).join("")}</span>` : ""}
     ${e.members ? `<ul class="tip-list">${e.members.map((m) => `<li><a href="${pageUrl(m)}">${esc(loc(m, "title").replace(/^IELS3012 /, ""))}</a></li>`).join("")}</ul>` : ""}
-    ${e.projectPage ? `<a class="tip-go" href="${pageUrl(e)}"><span aria-hidden="true">↗</span> ${e.isProject ? TL.open : TL.read}</a>` : ""}</div>
+    ${e.projectPage ? `<a class="tip-go" href="${pageUrl(e)}"><span aria-hidden="true">↗</span> ${e.isProject ? TL.open : TL.read}</a>` : ""}
+    ${e.projectPage || e.members ? `<span class="tip-pin">${TL.pin}</span>` : ""}</div>
     <button type="button" class="tip-close" aria-label="${STR.close}">×</button>`;
   tip.hidden = false;
   tip.querySelector(".tip-close").addEventListener("click", () => { hideTip(); el.focus({ preventScroll: true }); });
@@ -290,7 +289,7 @@ function showTip(e, el, hover = false) {
 
 // Boksen glir etter musa, ved siden av den, og bytter side når det ikke er plass
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-let tipPos = null, tipLeft = false, following = false, followFrame = 0;
+let tipPos = null, tipLeft = false, turn = 0, following = false, followFrame = 0;
 function follow(on) {
   if (on !== undefined) { following = on; tip.classList.toggle("follow", on); }
   if (following && !followFrame) followFrame = requestAnimationFrame(glideTip);
@@ -300,8 +299,11 @@ function glideTip() {
   if (!following || !tipFrom) return;
   const W = document.documentElement.clientWidth, w = tip.offsetWidth, h = tip.offsetHeight, [mx, my] = mouse;
   const fitsR = mx + 22 + w <= W - 12, fitsL = mx - 22 - w >= 12;
-  if (!tipPos) tipLeft = !fitsR;
-  else if (tipLeft ? !fitsL : !fitsR) tipLeft = !tipLeft;
+  if (!tipPos) { tipLeft = !fitsR; turn = mx; }
+  // Går musa mot boksen, flytter boksen seg til den andre siden, så den ikke dekker feltet man er på vei til
+  turn = tipLeft ? Math.max(turn, mx) : Math.min(turn, mx);
+  const towards = Math.abs(mx - turn) > 60;
+  if (tipLeft ? fitsR && (towards || !fitsL) : fitsL && (towards || !fitsR)) { tipLeft = !tipLeft; turn = mx; }
   const to = [Math.max(12, tipLeft ? mx - 22 - w : mx + 22), Math.max(68, Math.min(my - 44, innerHeight - h - 12))];
   const k = !tipPos || calm.matches ? 1 : 0.2;
   tipPos = tipPos ? tipPos.map((v, i) => v + (to[i] - v) * k) : to;
@@ -322,10 +324,9 @@ function hideTip() {
   }
   tipFrom = null;
 }
-// Litt tid til å flytte musa fra feltet og inn i boksen
-const leaveTip = () => { follow(false); clearTimeout(tipWait); if (tipHover) tipWait = setTimeout(hideTip, 220); };
-tip.addEventListener("pointerenter", () => { if (tipHover) clearTimeout(tipWait); });
-tip.addEventListener("pointerleave", leaveTip);
+// Så lenge boksen bare vises med musa, slipper den musa gjennom (.follow i CSS). Trykk på feltet for å bruke lenkene i den.
+const leaveTip = () => { clearTimeout(tipWait); if (tipHover) tipWait = setTimeout(hideTip, 180); };
+document.addEventListener("pointermove", (ev) => { if (tipHover) { mouse = [ev.clientX, ev.clientY]; follow(); } }, { passive: true });
 document.addEventListener("click", (ev) => { if (tipFrom && !tip.contains(ev.target)) hideTip(); });
 document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && tipFrom) { const el = tipFrom; hideTip(); el.focus({ preventScroll: true }); } });
 addEventListener("scroll", () => { if (innerWidth >= 700 && movedAway()) hideTip(); }, { passive: true });
