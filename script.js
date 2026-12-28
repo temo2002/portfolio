@@ -23,9 +23,9 @@ menu.addEventListener("click", (e) => { if (e.target.tagName === "A") { menu.cla
 const EARLY = 2018; // årene før dette deler én kolonne
 const ROW_H = 38, BOX_PAD = 28, GAP = 4, GROUP_PAD = 14;
 const TL = {
-  no: { all: "Alle", project: "Prosjekter", krets: "Elektronikk", kode: "Innebygd kode", fpga: "FPGA", signal: "Signalbehandling", count: (n) => `${n} innslag`, open: "Åpne prosjektdypdykk", read: "Les mer", kind: { work: "Jobb", school: "Skole", hobby: "Hobby og verv" }, one: "Prosjekt",
+  no: { all: "Alle", ongoing: "Pågående", project: "Prosjekter", krets: "Elektronikk", kode: "Innebygd kode", fpga: "FPGA", signal: "Signalbehandling", count: (n) => `${n} innslag`, open: "Åpne prosjektdypdykk", read: "Les mer", kind: { work: "Jobb", school: "Skole", hobby: "Hobby og verv" }, one: "Prosjekt",
     series: { dp: ["12 designprosjekter", "DP1 til DP12", "Individuelle prosjekter i IELS2021, IELS2022 og IELS2023, fra analoge filtre til digital signalbehandling på mikrokontroller."], vhdl: ["5 VHDL-øvinger", "VHDL-øvinger", "Individuelle øvinger i IELS3012, simulert og kjørt på FPGA-kortet DE10-Lite."] } },
-  en: { all: "All", project: "Projects", krets: "Electronics", kode: "Embedded code", fpga: "FPGA", signal: "Signal processing", count: (n) => `${n} entries`, open: "Open the full project", read: "Read more", kind: { work: "Work", school: "School", hobby: "Hobby and roles" }, one: "Project",
+  en: { all: "All", ongoing: "Ongoing", project: "Projects", krets: "Electronics", kode: "Embedded code", fpga: "FPGA", signal: "Signal processing", count: (n) => `${n} entries`, open: "Open the full project", read: "Read more", kind: { work: "Work", school: "School", hobby: "Hobby and roles" }, one: "Project",
     series: { dp: ["12 design projects", "DP1 to DP12", "Individual projects in IELS2021, IELS2022 and IELS2023, from analogue filters to digital signal processing on a microcontroller."], vhdl: ["5 VHDL exercises", "VHDL exercises", "Individual exercises in IELS3012, simulated and run on the DE10-Lite FPGA board."] } },
 }[LANG];
 const GROUPS = [
@@ -53,7 +53,7 @@ const fmtPart = (s) => {
   const [y, m] = String(s).split("-").map(Number);
   return m ? new Intl.DateTimeFormat(LANG === "en" ? "en-GB" : "nb-NO", { month: "long", year: "numeric" }).format(new Date(y, m - 1, 1)) : String(y);
 };
-const fmtDate = (e) => (!e.end || e.end === e.start ? fmtPart(e.start) : `${fmtPart(e.start)} ${STR.to} ${fmtPart(e.end)}`);
+const fmtDate = (e, to = STR.to) => (!e.end || e.end === e.start ? fmtPart(e.start) : `${fmtPart(e.start)} ${to} ${fmtPart(e.end)}`);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pageUrl = (e) => e.projectPage + ".html";
 
@@ -72,6 +72,7 @@ async function loadEntries() {
 }
 const byDate = (list) => list.sort((a, b) => a.startVal - b.startVal || b.endVal - a.endVal);
 
+const SERIES_PIC = { dp: "2026-06-dp10-fsk-demodulator", vhdl: "2026-09-iels3012-alu" }; // bildet i samleboksene
 // Små øvinger i samme serie samles i ett felt, så de ikke drukner resten
 function foldSeries(entries) {
   const out = entries.filter((e) => !TL.series[e.series]);
@@ -79,7 +80,7 @@ function foldSeries(entries) {
     const members = entries.filter((e) => e.series === id);
     if (!members.length) return;
     const last = members.reduce((a, b) => (b.startVal > a.startVal ? b : a));
-    out.push({ ...normalize({ start: byDate(members)[0].start, end: last.start, category: "school", isProject: true, label, title, shortDescription: text }), endVal: last.startVal + 1 / 12, members: id === "dp" ? members.sort((a, b) => a.title.localeCompare(b.title, "nb", { numeric: true })) : members });
+    out.push({ ...normalize({ start: byDate(members)[0].start, end: last.start, category: "school", isProject: true, label, title, shortDescription: text, thumb: (members.find((m) => m.id === SERIES_PIC[id]) || last).thumb }), endVal: last.startVal + 1 / 12, members: id === "dp" ? members.sort((a, b) => a.title.localeCompare(b.title, "nb", { numeric: true })) : members });
   });
   return byDate(out);
 }
@@ -184,41 +185,49 @@ function entryEl(e) {
     ev.preventDefault(); ev.stopPropagation();
     showTip(e, el);
   });
-  // Mus over: en liten beskrivelse. Trykk åpner hele boksen.
+  // Mus over viser boksen. Trykk holder den åpen.
   el.addEventListener("pointerenter", (ev) => {
-    if (ev.pointerType !== "mouse" || drag || (tipFrom && !tipMini)) return;
-    clearTimeout(tipWait);
+    if (ev.pointerType !== "mouse" || drag || (tipFrom && !tipHover)) return;
     hoverX = ev.clientX;
-    tipWait = setTimeout(() => showTip(e, el, true), tipMini ? 0 : 90);
+    clearTimeout(tipWait);
+    if (tipFrom !== el) tipWait = setTimeout(() => showTip(e, el, true), 120);
   });
   el.addEventListener("pointermove", (ev) => { hoverX = ev.clientX; });
-  el.addEventListener("pointerleave", () => { clearTimeout(tipWait); if (tipMini) tipWait = setTimeout(hideTip, 60); });
+  el.addEventListener("pointerleave", leaveTip);
   return el;
 }
 
 // Detaljboksen: ved siden av feltet på PC, som et ark nederst på små skjermer
 const tip = $("tip");
-let tipFrom = null, tipAt = [0, 0], tipMini = false, tipWait = 0, hoverX = 0;
+let tipFrom = null, tipAt = [0, 0], tipHover = false, tipWait = 0, hoverX = 0;
 const movedAway = () => Math.abs(scrollY - tipAt[0]) + Math.abs(scroller.scrollLeft - tipAt[1]) > 60;
-function showTip(e, el, mini = false) {
-  if (tipFrom === el && !tipMini) { hideTip(); return; }
+function showTip(e, el, hover = false) {
+  if (tipFrom === el && tipHover) { // fra mus over til fast åpen
+    tipHover = false;
+    clearTimeout(tipWait);
+    el.classList.add("on");
+    tip.focus({ preventScroll: true });
+    return;
+  }
+  if (tipFrom === el) { hideTip(); return; }
   hideTip();
   const tags = loc(e, "tags") || [];
-  tipMini = mini;
-  tip.className = `tip cat-${e.category}${mini ? " mini" : ""}`;
+  tipHover = hover;
+  tip.className = `tip cat-${e.category}`;
   tip.setAttribute("aria-label", loc(e, "title"));
-  tip.innerHTML = `${e.thumb ? `<img src="${ROOT}${esc(e.thumb)}" alt="">` : ""}<div class="tip-in">
+  tip.innerHTML = `${e.thumb ? `<img src="${ROOT}${esc(e.thumb)}" alt=""${e.thumbTop ? ' style="object-position:top"' : ""}>` : ""}<div class="tip-in">
     <span class="tip-kind"><i></i>${TL.kind[e.category]}${e.isProject ? " · " + TL.one : ""}</span>
     <strong class="tt-title">${esc(loc(e, "title"))}</strong>
-    <span class="tt-date">${fmtDate(e)}</span>
+    <span class="tt-date">${fmtDate(e, "→")}</span>
     <p>${esc(loc(e, "shortDescription"))}</p>
+    ${e.end === "present" || e.status === "ongoing" ? `<span class="tip-now">${TL.ongoing}</span>` : ""}
     ${tags.length ? `<span class="tip-tags">${tags.map((t) => `<i>${esc(t)}</i>`).join("")}</span>` : ""}
     ${e.members ? `<ul class="tip-list">${e.members.map((m) => `<li><a href="${pageUrl(m)}">${esc(loc(m, "title").replace(/^IELS3012 /, ""))}</a></li>`).join("")}</ul>` : ""}
-    ${e.projectPage ? `<a class="tip-go" href="${pageUrl(e)}">${e.isProject ? TL.open : TL.read} <span aria-hidden="true">→</span></a>` : ""}</div>
+    ${e.projectPage ? `<a class="tip-go" href="${pageUrl(e)}"><span aria-hidden="true">↗</span> ${e.isProject ? TL.open : TL.read}</a>` : ""}</div>
     <button type="button" class="tip-close" aria-label="${STR.close}">×</button>`;
   tip.hidden = false;
   tip.querySelector(".tip-close").addEventListener("click", () => { hideTip(); el.focus({ preventScroll: true }); });
-  if (!mini) el.classList.add("on");
+  if (!hover) el.classList.add("on");
   tipFrom = el;
   tipAt = [scrollY, scroller.scrollLeft];
   tip.style.left = tip.style.top = "";
@@ -228,19 +237,24 @@ function showTip(e, el, mini = false) {
     let left = seenR + 12;
     if (left + t.width > W - 12) left = seenL - t.width - 12;
     let top = r.top - 40;
-    if (left < 12) { left = Math.min(Math.max(12, mini ? hoverX - 40 : seenL), W - t.width - 12); top = r.top > t.height + 76 ? r.top - t.height - 8 : r.bottom + 8; }
+    if (left < 12 && hover) left = hoverX + 24 + t.width > W - 12 ? hoverX - t.width - 24 : hoverX + 24; // lange felt: ved siden av musa
+    else if (left < 12) { left = Math.min(Math.max(12, seenL), W - t.width - 12); top = r.top > t.height + 76 ? r.top - t.height - 8 : r.bottom + 8; }
     tip.style.left = left + "px";
     tip.style.top = Math.max(68, Math.min(top, innerHeight - t.height - 12)) + "px";
   }
-  if (!mini) tip.focus({ preventScroll: true });
+  if (!hover) tip.focus({ preventScroll: true });
 }
 function hideTip() {
   clearTimeout(tipWait);
-  tipMini = false;
+  tipHover = false;
   tip.hidden = true;
   if (tipFrom) tipFrom.classList.remove("on");
   tipFrom = null;
 }
+// Litt tid til å flytte musa fra feltet og inn i boksen
+const leaveTip = () => { clearTimeout(tipWait); if (tipHover) tipWait = setTimeout(hideTip, 220); };
+tip.addEventListener("pointerenter", () => { if (tipHover) clearTimeout(tipWait); });
+tip.addEventListener("pointerleave", leaveTip);
 document.addEventListener("click", (ev) => { if (!tip.hidden && !tip.contains(ev.target)) hideTip(); });
 document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && tipFrom) { const el = tipFrom; hideTip(); el.focus({ preventScroll: true }); } });
 addEventListener("scroll", () => { if (innerWidth >= 700 && movedAway()) hideTip(); }, { passive: true });

@@ -98,6 +98,12 @@
   },
   "figures": [],
   "noPdf": true,
+  "links": [
+    {
+      "label": "Kildekode på GitHub",
+      "url": "https://github.com/mathiasekse/UART_FPGA"
+    }
+  ],
   "en": {
     "title": "IELS3012 UART on an FPGA",
     "label": "UART on FPGA",
@@ -162,6 +168,9 @@
         "Resources",
         "400 logic elements, under 1 %"
       ]
+    ],
+    "links": [
+      "Source code on GitHub"
     ]
   },
   "types": [

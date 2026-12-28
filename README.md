@@ -55,6 +55,8 @@ Siden finnes på norsk (rotmappa) og engelsk (`en/`). Forsidetekstene ligger i `
 | `status` | `ongoing`, `nda` eller `lost` (valgfri) |
 | `types` | Filtrene på tidslinjen: `krets`, `kode`, `fpga`, `signal` (valgfri) |
 | `series` | `dp` eller `vhdl` samler små øvinger i ett felt på tidslinjen (valgfri) |
+| `thumb` | Bildet i boksen på tidslinjen. Settes automatisk for rapporter med bilder (valgfri) |
+| `thumbTop` | `true` viser øverste del av bildet i stedet for midten (valgfri) |
 | `projectPage` | Sti uten `.html`, for eksempel `projects/mitt-prosjekt` (valgfri) |
 
 Bygg-skriptet gir en tydelig feilmelding hvis noe er feil i en JSON-fil, for eksempel en ugyldig dato eller en `projectPage` som ikke finnes.
