@@ -1,6 +1,6 @@
 {
   "id": "2026-10-iels3012-pwm",
-  "title": "IELS3012 PWM i VHDL",
+  "title": "PWM i VHDL",
   "category": "school",
   "isProject": true,
   "start": "2026-10",
@@ -20,7 +20,7 @@
   ],
   "series": "vhdl",
   "en": {
-    "title": "IELS3012 PWM in VHDL",
+    "title": "PWM in VHDL",
     "label": "VHDL PWM",
     "shortDescription": "Pulse-width modulator with eight levels and 60 ns resolution, with a self-checking test bench.",
     "tags": [

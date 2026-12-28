@@ -1,5 +1,5 @@
 {
-  "title": "IELS3011 Infrarød mot ultralyd",
+  "title": "Infrarød mot ultralyd",
   "label": "Avstandssensorer",
   "category": "school",
   "isProject": true,
@@ -92,7 +92,7 @@
   "figures": [],
   "noPdf": true,
   "en": {
-    "title": "IELS3011 Infrared versus ultrasound",
+    "title": "Infrared versus ultrasound",
     "label": "Distance sensors",
     "shortDescription": "Comparison of two distance sensors for Colorophone, an aid that turns colours into sound for visually impaired people. Group project of two.",
     "tags": [
@@ -150,6 +150,10 @@
       [
         "Group",
         "Two students"
+      ],
+      [
+        "Course",
+        "IELS3011, NTNU"
       ]
     ]
   },
@@ -173,6 +177,10 @@
     [
       "Gruppe",
       "To studenter"
+    ],
+    [
+      "Emne",
+      "IELS3011, NTNU"
     ]
   ]
 }

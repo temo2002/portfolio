@@ -1,5 +1,5 @@
 {
-  "title": "IELS3012 Sekvensdetektor i VHDL",
+  "title": "Sekvensdetektor i VHDL",
   "label": "VHDL sekvensdetektor",
   "category": "school",
   "isProject": true,
@@ -69,7 +69,7 @@
   },
   "figures": [],
   "en": {
-    "title": "IELS3012 Sequence detector in VHDL",
+    "title": "Sequence detector in VHDL",
     "label": "VHDL sequence detector",
     "shortDescription": "Finds the pattern 1011 in a bit stream. Solved both as a state machine and with a shift register, and tested with over 2000 bits without errors.",
     "tags": [
@@ -126,6 +126,10 @@
       [
         "Resources",
         "5 logic elements each"
+      ],
+      [
+        "Course",
+        "IELS3012, NTNU"
       ]
     ]
   },
@@ -149,6 +153,10 @@
     [
       "Ressurser",
       "5 logikkelementer hver"
+    ],
+    [
+      "Emne",
+      "IELS3012, NTNU"
     ]
   ]
 }

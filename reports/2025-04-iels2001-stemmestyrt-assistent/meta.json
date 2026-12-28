@@ -1,5 +1,5 @@
 {
-  "title": "IELS2001 Stemmestyrt assistent",
+  "title": "Stemmestyrt assistent",
   "start": "2025-01",
   "shortDescription": "Lokal stemmeassistent for smarthus: ESP32 med I2S-mikrofon strømmer lyd til Node-RED og Whisper, som styrer lys via Home Assistant, uten skytjenester.",
   "tags": [
@@ -90,7 +90,7 @@
     "fit": "contain"
   },
   "en": {
-    "title": "IELS2001 Voice-controlled assistant",
+    "title": "Voice-controlled assistant",
     "shortDescription": "Local voice assistant for smart homes: an ESP32 with an I2S microphone streams audio to Node-RED and Whisper, which controls lights through Home Assistant, with no cloud services.",
     "tags": [
       "ESP32",
@@ -148,6 +148,10 @@
       [
         "Cloud services",
         "None"
+      ],
+      [
+        "Course",
+        "IELS2001, NTNU"
       ]
     ]
   },
@@ -171,6 +175,10 @@
     [
       "Skytjenester",
       "Ingen"
+    ],
+    [
+      "Emne",
+      "IELS2001, NTNU"
     ]
   ],
   "figures": []

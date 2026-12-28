@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f3f5f7">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=8130c794">
+<link rel="stylesheet" href="../style.css?v=9c23bb7b">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/">
@@ -51,7 +51,7 @@
     <div>
       <h1>Temmam Nabil Altaie</h1>
       <p class="lead">Electronics student from Lofoten who builds circuits and programs embedded systems. Plays the trumpet on the side. Interested in both technology and people.</p>
-      <p class="hero-facts">Bachelor in electronic systems design at NTNU in Trondheim, graduating 2027. Looking for a summer job in 2027.</p>
+      <p class="hero-facts">Bachelor in electronic systems design at NTNU in Trondheim, graduating 2027. Grade A in all four project courses. Looking for a summer job in 2027.</p>
       <div class="cta">
         <a class="btn primary" href="#work">See selected work</a>
         <a class="link" href="../cv/Temmam_Altaie_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
@@ -64,13 +64,13 @@
     <h2 class="sec">Selected work</h2>
     <div class="work">
       <article class="project">
-        <img class="thumb" src="../reports/2026-01-iels2003-objektdeteksjon-blinde/img/belte-innside.webp" alt="Inside of the vibration belt with motors and wiring" width="1400" height="1050" loading="lazy">
+        <img class="thumb" src="../reports/2026-01-iels2003-objektdeteksjon-blinde/img/paa-brystet.webp" alt="The camera module worn on the chest with straps" width="672" height="448" loading="lazy">
         <div>
           <h3>Object detection for the blind and visually impaired</h3>
           <p class="status">Group project of three, 2026</p>
-          <p class="desc">A wearable aid that finds fruit with a camera and shows the direction with a vibration belt and Norwegian speech. I was responsible for the software.</p>
+          <p class="desc">A wearable aid that finds fruit with a camera and shows the direction with a vibration belt and Norwegian speech. I was responsible for the software, which processes 6 to 8 frames per second.</p>
           <ul class="tags"><li>Raspberry Pi 5</li><li>YOLOv8</li><li>ESP32</li><li>Python</li></ul>
-          <p class="more"><a href="../en/projects/2026-01-iels2003-objektdeteksjon-blinde.html">Read more</a><a href="https://github.com/temo2002/IELS2003_BlindeProsjekt" target="_blank" rel="noopener">GitHub ↗</a></p>
+          <p class="more"><a href="../en/projects/2026-01-iels2003-objektdeteksjon-blinde.html">Read more</a><a href="https://www.youtube.com/watch?v=ycoaMnyXRqc" target="_blank" rel="noopener">Watch video ↗</a><a href="https://github.com/temo2002/IELS2003_BlindeProsjekt" target="_blank" rel="noopener">GitHub ↗</a></p>
         </div>
       </article>
       <article class="project">
@@ -78,7 +78,7 @@
         <div>
           <h3>ECG measurement system</h3>
           <p class="status">Group project of two, 2025</p>
-          <p class="desc">I made the analog interface circuit, the heart rate calculation on the ESP32 and the live view in the browser. My project partner designed the circuit board.</p>
+          <p class="desc">The prototype shows the ECG and heart rate live in the browser, within 1 to 3 beats of a Garmin watch. I made the analog interface circuit, the heart rate calculation on the ESP32 and the live view. My project partner designed the circuit board in the photo.</p>
           <ul class="tags"><li>LTspice</li><li>ESP32</li><li>C++</li><li>JavaScript</li></ul>
           <p class="more"><a href="../en/projects/2025-08-iels2002-ekg-malesystem.html">Read more</a></p>
         </div>
@@ -90,15 +90,15 @@
           <p class="status">Group project of two, 2026</p>
           <p class="desc">Synchronous buck converter with the LTC3807. I drew the circuit board in KiCad. The first revision failed because of a wiring error, while revision two keeps the output within ±30 mV.</p>
           <ul class="tags"><li>LTC3807</li><li>KiCad</li><li>LTspice</li><li>PCB</li></ul>
-          <p class="more"><a href="../en/projects/2026-02-iels2031-buck-converter.html">Read more</a></p>
+          <p class="more"><a href="../en/projects/2026-02-iels2031-buck-converter.html">Read more</a><a href="https://www.youtube.com/watch?v=BG9fH19cnxo" target="_blank" rel="noopener">Watch video ↗</a></p>
         </div>
       </article>
       <article class="project">
         <img class="thumb" src="../reports/2025-08-stm32f411-drivere/img/i2c-signal-en.webp" alt="Drawing of the I2C signal when the driver sends address 0x68 with the write bit and gets an ACK" width="1440" height="960" loading="lazy">
         <div>
           <h3>Drivers for the STM32F411RE</h3>
-          <p class="status">Own project, 2025</p>
-          <p class="desc">Drivers for GPIO, I2C, SPI and USART written from scratch in C, without HAL, with example programs.</p>
+          <p class="status">Own project based on a course, 2025</p>
+          <p class="desc">Drivers for GPIO, I2C, SPI and USART in C, written directly against the registers without HAL. Made while taking a Udemy course on driver development.</p>
           <ul class="tags"><li>C</li><li>STM32</li><li>I2C</li><li>SPI</li></ul>
           <p class="more"><a href="../en/projects/2025-08-stm32f411-drivere.html">Read more</a><a href="https://github.com/temo2002/stm32f411-bare-metal-drivers" target="_blank" rel="noopener">GitHub ↗</a></p>
         </div>
@@ -276,7 +276,6 @@
         <div><dt>Studying</dt><dd>Electronic systems design, NTNU</dd></div>
         <div><dt>Graduating</dt><dd>June 2027</dd></div>
         <div><dt>Place of study</dt><dd>Trondheim</dd></div>
-        <div><dt>Project courses</dt><dd>Grade A in all four</dd></div>
       </dl>
     </div>
   </section>

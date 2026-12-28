@@ -1,5 +1,5 @@
 {
-  "title": "IELS3012 Safe på FPGA",
+  "title": "Safe på FPGA",
   "label": "VHDL safe",
   "category": "school",
   "isProject": true,
@@ -71,7 +71,7 @@
   },
   "figures": [],
   "en": {
-    "title": "IELS3012 Safe on an FPGA",
+    "title": "Safe on an FPGA",
     "label": "VHDL safe",
     "shortDescription": "Code lock in VHDL on the DE10-Lite. The code is set with a button and switches, shown on 7-segment displays, and the safe only opens with the right number.",
     "tags": [
@@ -130,6 +130,10 @@
       [
         "Status",
         "Run on the board"
+      ],
+      [
+        "Course",
+        "IELS3012, NTNU"
       ]
     ]
   },
@@ -153,6 +157,10 @@
     [
       "Status",
       "Kjørt på kortet"
+    ],
+    [
+      "Emne",
+      "IELS3012, NTNU"
     ]
   ]
 }

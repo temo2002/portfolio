@@ -1,5 +1,5 @@
 {
-  "title": "IELS3012 PWM i VHDL",
+  "title": "PWM i VHDL",
   "label": "VHDL PWM",
   "category": "school",
   "isProject": true,
@@ -60,7 +60,7 @@
   },
   "figures": [],
   "en": {
-    "title": "IELS3012 PWM in VHDL",
+    "title": "PWM in VHDL",
     "label": "VHDL PWM",
     "shortDescription": "Pulse-width modulator with eight levels and 60 ns resolution, with a self-checking test bench.",
     "tags": [
@@ -116,6 +116,10 @@
       [
         "Resources",
         "9 logic elements, 6 registers"
+      ],
+      [
+        "Course",
+        "IELS3012, NTNU"
       ]
     ]
   },
@@ -139,6 +143,10 @@
     [
       "Ressurser",
       "9 logikkelementer, 6 registre"
+    ],
+    [
+      "Emne",
+      "IELS3012, NTNU"
     ]
   ]
 }

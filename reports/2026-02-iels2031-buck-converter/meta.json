@@ -1,5 +1,5 @@
 {
-  "title": "IELS2031 Nedstigningsomformer 5 V til 1 V",
+  "title": "Buck converter, 5 V til 1 V",
   "label": "Buck converter",
   "category": "school",
   "isProject": true,
@@ -15,7 +15,7 @@
     "PCB"
   ],
   "noPdf": true,
-  "lede": "Design, simulering, bygging og testing av en synkron nedstigningsomformer i emnet IELS2031 Elektronikkonstruksjon ved NTNU. Gruppeprosjekt på to.",
+  "lede": "Det første kortet kollapset til 0,4 V ved full last. Vi fant en koblingsfeil i layouten, og jeg tegnet kortet på nytt. Det andre holder 1 V innenfor ±30 mV opp til 2 A. Gruppeprosjekt på to.",
   "hero": {
     "file": "img/kort-rev2.webp",
     "w": 863,
@@ -140,7 +140,7 @@
     }
   ],
   "en": {
-    "title": "IELS2031 Buck converter, 5 V to 1 V",
+    "title": "Buck converter, 5 V to 1 V",
     "label": "Buck converter",
     "shortDescription": "Synchronous buck converter with the LTC3807 regulating 5 V down to 1 V within ±30 mV for loads from 0.5 to 100 ohm. Two PCB revisions, where the first failed because of a wiring error. Group project of two.",
     "tags": [
@@ -150,7 +150,7 @@
       "LTspice",
       "PCB"
     ],
-    "lede": "Design, simulation, build and test of a synchronous buck converter in the course IELS2031 Electronics Design at NTNU. Group project of two.",
+    "lede": "The first board collapsed to 0.4 V at full load. We found a wiring error in the layout, and I redrew the board. The second one holds 1 V within ±30 mV up to 2 A. Group project of two.",
     "sections": [
       {
         "title": "The task",
@@ -203,6 +203,10 @@
     },
     "facts": [
       [
+        "My role",
+        "PCB layout in KiCad"
+      ],
+      [
         "Output",
         "1 V ±30 mV, up to 2 A"
       ],
@@ -217,6 +221,10 @@
       [
         "Controller",
         "LTC3807, 350 kHz"
+      ],
+      [
+        "Course",
+        "IELS2031, NTNU"
       ]
     ]
   },
@@ -224,6 +232,10 @@
     "krets"
   ],
   "facts": [
+    [
+      "Min rolle",
+      "Tegnet kretskortet i KiCad"
+    ],
     [
       "Ut",
       "1 V ±30 mV, opptil 2 A"
@@ -239,6 +251,10 @@
     [
       "Kontroller",
       "LTC3807, 350 kHz"
+    ],
+    [
+      "Emne",
+      "IELS2031, NTNU"
     ]
   ]
 }

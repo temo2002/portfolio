@@ -1,5 +1,5 @@
 {
-  "title": "IELS3012 Teller med LFSR i VHDL",
+  "title": "Teller med LFSR i VHDL",
   "label": "VHDL teller",
   "category": "school",
   "isProject": true,
@@ -62,7 +62,7 @@
   ],
   "figures": [],
   "en": {
-    "title": "IELS3012 Counter with LFSR in VHDL",
+    "title": "Counter with LFSR in VHDL",
     "label": "VHDL counter",
     "shortDescription": "10-bit counter that counts in binary or pseudo-randomly with an LFSR. Uses 29 logic elements on a MAX 10.",
     "tags": [
@@ -119,6 +119,10 @@
       [
         "Resources",
         "29 logic elements, 23 registers"
+      ],
+      [
+        "Course",
+        "IELS3012, NTNU"
       ]
     ]
   },
@@ -142,6 +146,10 @@
     [
       "Ressurser",
       "29 logikkelementer, 23 registre"
+    ],
+    [
+      "Emne",
+      "IELS3012, NTNU"
     ]
   ]
 }

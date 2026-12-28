@@ -1,5 +1,5 @@
 {
-  "title": "IELS3011 Fargesensor",
+  "title": "Fargesensor",
   "label": "Fargesensor",
   "category": "school",
   "isProject": true,
@@ -88,7 +88,7 @@
   "figures": [],
   "noPdf": true,
   "en": {
-    "title": "IELS3011 Colour sensor",
+    "title": "Colour sensor",
     "label": "Colour sensor",
     "shortDescription": "Colour meter with the TCS3200, NI myDAQ and LabVIEW, tested on twelve screen colours and five objects. Group project of two.",
     "tags": [
@@ -147,6 +147,10 @@
       [
         "Tested on",
         "12 screen colours, 5 objects"
+      ],
+      [
+        "Course",
+        "IELS3011, NTNU"
       ]
     ]
   },
@@ -170,6 +174,10 @@
     [
       "Testet på",
       "12 skjermfarger, 5 gjenstander"
+    ],
+    [
+      "Emne",
+      "IELS3011, NTNU"
     ]
   ]
 }

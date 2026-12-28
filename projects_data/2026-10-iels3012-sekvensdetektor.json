@@ -1,6 +1,6 @@
 {
   "id": "2026-10-iels3012-sekvensdetektor",
-  "title": "IELS3012 Sekvensdetektor i VHDL",
+  "title": "Sekvensdetektor i VHDL",
   "category": "school",
   "isProject": true,
   "start": "2026-10",
@@ -20,7 +20,7 @@
   ],
   "series": "vhdl",
   "en": {
-    "title": "IELS3012 Sequence detector in VHDL",
+    "title": "Sequence detector in VHDL",
     "label": "VHDL sequence detector",
     "shortDescription": "Finds the pattern 1011 in a bit stream. Solved both as a state machine and with a shift register, and tested with over 2000 bits without errors.",
     "tags": [

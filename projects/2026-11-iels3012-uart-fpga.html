@@ -5,12 +5,12 @@
 <!-- Denne siden er laget av tools/import_reports.py. Fjern merket over for å redigere den selv. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IELS3012 UART på FPGA · Temmam Nabil Altaie</title>
+<title>UART på FPGA · Temmam Nabil Altaie</title>
 <meta name="description" content="UART i VHDL på en MAX 10 FPGA, med 11 baudrater opp til 1 Mbit/s. Testet mot en ESP32 uten feil. Gruppeprosjekt på to.">
 <meta name="theme-color" content="#f3f5f7">
 <link rel="icon" href="../icon.png">
 <link rel="preload" href="../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=8130c794">
+<link rel="stylesheet" href="../style.css?v=9c23bb7b">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/projects/2026-11-iels3012-uart-fpga.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-11-iels3012-uart-fpga.html">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="nb_NO">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Temmam Nabil Altaie">
-<meta property="og:title" content="IELS3012 UART på FPGA · Temmam Nabil Altaie">
+<meta property="og:title" content="UART på FPGA · Temmam Nabil Altaie">
 <meta property="og:description" content="UART i VHDL på en MAX 10 FPGA, med 11 baudrater opp til 1 Mbit/s. Testet mot en ESP32 uten feil. Gruppeprosjekt på to.">
 <meta property="og:url" content="https://temmamaltaie.no/projects/2026-11-iels3012-uart-fpga.html">
 <meta property="og:image" content="https://temmamaltaie.no/og.png">
@@ -45,15 +45,15 @@
 <main class="project-page">
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>
 
-  <h1 class="project-title">IELS3012 UART på FPGA</h1>
+  <h1 class="project-title">UART på FPGA</h1>
   <div class="project-meta-row"><span class="cat-tag">skole</span> <span class="project-year">2026</span></div>
-  <p class="project-lede">En komplett UART-modul i VHDL på DE10-Lite, med mottaker, sender og styring. Semesterprosjekt på to i IELS3012 Innvevde systemer.</p>
+  <p class="project-lede">Den første mottakeren ga 36 feil da vi sendte 100 tegn helt tett. Vi fant årsaken med logikkanalysator og bygde den om. Nå kommer alt riktig tilbake på 11 baudrater, opp til 1 Mbit/s. Semesterprosjekt på to.</p>
   <ul class="tags"><li>VHDL</li><li>FPGA</li><li>UART</li><li>Quartus</li><li>ESP32</li></ul>
   <figure class="fig fig-hero"><a class="tile" href="../reports/2026-11-iels3012-uart-fpga/img/oppsett.webp" data-caption="DE10-Lite koblet til en ESP32, under test av baudrate." style="--bg:#ffffff;--fit:contain;--src:url(../reports/2026-11-iels3012-uart-fpga/img/oppsett.webp)"><img src="../reports/2026-11-iels3012-uart-fpga/img/oppsett.webp" alt="DE10-Lite koblet til en ESP32, under test av baudrate." width="1440" height="750"></a><figcaption>DE10-Lite koblet til en ESP32, under test av baudrate.</figcaption></figure>
 
   <section class="project-section">
     <h2>Kort oppsummert</h2>
-    <dl class="facts"><div><dt>Baudrater</dt><dd>11, opp til 1 Mbit/s</dd></div><div><dt>Feil mot ESP32</dt><dd>0 på alle baudrater</dd></div><div><dt>Toleranse</dt><dd>−5 til +4 % (simulert)</dd></div><div><dt>Ressurser</dt><dd>400 logikkelementer, under 1 %</dd></div></dl>
+    <dl class="facts"><div><dt>Min rolle</dt><dd>Sender, mottaker og test på kortet</dd></div><div><dt>Baudrater</dt><dd>11, opp til 1 Mbit/s</dd></div><div><dt>Feil mot ESP32</dt><dd>0 på alle baudrater</dd></div><div><dt>Toleranse</dt><dd>−5 til +4 % (simulert)</dd></div><div><dt>Ressurser</dt><dd>400 logikkelementer, under 1 %</dd></div><div><dt>Emne</dt><dd>IELS3012, NTNU</dd></div></dl>
   </section>
 
   <section class="project-section">
@@ -78,7 +78,7 @@
 
   <section class="project-section">
     <h2>Andre prosjekter</h2>
-    <div class="next"><a href="2026-12-iels3011-fargesensor.html"><strong>IELS3011 Fargesensor</strong><span>Fargemåler med TCS3200, NI myDAQ og LabVIEW, testet på tolv skjermfarger og fem gjenstander. Gruppeprosjekt på to.</span></a><a href="2026-11-iels3012-safe.html"><strong>IELS3012 Safe på FPGA</strong><span>Kodelås i VHDL på DE10-Lite. Koden stilles inn med knapp og brytere, vises på 7-segment, og safen åpnes bare med riktig tall.</span></a></div>
+    <div class="next"><a href="2026-12-iels3011-fargesensor.html"><strong>Fargesensor</strong><span>Fargemåler med TCS3200, NI myDAQ og LabVIEW, testet på tolv skjermfarger og fem gjenstander. Gruppeprosjekt på to.</span></a><a href="2026-11-iels3012-safe.html"><strong>Safe på FPGA</strong><span>Kodelås i VHDL på DE10-Lite. Koden stilles inn med knapp og brytere, vises på 7-segment, og safen åpnes bare med riktig tall.</span></a></div>
   </section>
 
   <a class="back" href="../#tidslinje">← Tilbake til tidslinjen</a>

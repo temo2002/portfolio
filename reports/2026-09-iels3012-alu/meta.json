@@ -1,5 +1,5 @@
 {
-  "title": "IELS3012 ALU i VHDL",
+  "title": "ALU i VHDL",
   "label": "VHDL ALU",
   "category": "school",
   "isProject": true,
@@ -63,7 +63,7 @@
   },
   "figures": [],
   "en": {
-    "title": "IELS3012 ALU in VHDL",
+    "title": "ALU in VHDL",
     "label": "VHDL ALU",
     "shortDescription": "4-bit arithmetic logic unit with 15 operations, simulated and tested on the DE10-Lite FPGA board.",
     "tags": [
@@ -114,6 +114,10 @@
       [
         "Type of logic",
         "Combinational, no clock"
+      ],
+      [
+        "Course",
+        "IELS3012, NTNU"
       ]
     ]
   },
@@ -137,6 +141,10 @@
     [
       "Type logikk",
       "Kombinatorisk, uten klokke"
+    ],
+    [
+      "Emne",
+      "IELS3012, NTNU"
     ]
   ]
 }

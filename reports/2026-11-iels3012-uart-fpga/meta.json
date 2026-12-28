@@ -1,5 +1,5 @@
 {
-  "title": "IELS3012 UART på FPGA",
+  "title": "UART på FPGA",
   "label": "UART på FPGA",
   "category": "school",
   "isProject": true,
@@ -14,7 +14,7 @@
     "Quartus",
     "ESP32"
   ],
-  "lede": "En komplett UART-modul i VHDL på DE10-Lite, med mottaker, sender og styring. Semesterprosjekt på to i IELS3012 Innvevde systemer.",
+  "lede": "Den første mottakeren ga 36 feil da vi sendte 100 tegn helt tett. Vi fant årsaken med logikkanalysator og bygde den om. Nå kommer alt riktig tilbake på 11 baudrater, opp til 1 Mbit/s. Semesterprosjekt på to.",
   "sections": [
     {
       "title": "Modulen",
@@ -105,7 +105,7 @@
     }
   ],
   "en": {
-    "title": "IELS3012 UART on an FPGA",
+    "title": "UART on an FPGA",
     "label": "UART on FPGA",
     "shortDescription": "UART in VHDL on a MAX 10 FPGA, with 11 baud rates up to 1 Mbit/s. Tested against an ESP32 without errors. Group project of two.",
     "tags": [
@@ -115,7 +115,7 @@
       "Quartus",
       "ESP32"
     ],
-    "lede": "A complete UART module in VHDL on the DE10-Lite, with receiver, transmitter and control. Semester project for two in IELS3012 Embedded Systems.",
+    "lede": "The first receiver gave 36 errors when we sent 100 characters back to back. We found the cause with a logic analyser and rebuilt it. Now everything comes back correctly at 11 baud rates, up to 1 Mbit/s. Semester project for two.",
     "sections": [
       {
         "title": "The module",
@@ -153,6 +153,10 @@
     },
     "facts": [
       [
+        "My role",
+        "Transmitter, receiver and board testing"
+      ],
+      [
         "Baud rates",
         "11, up to 1 Mbit/s"
       ],
@@ -167,6 +171,10 @@
       [
         "Resources",
         "400 logic elements, under 1 %"
+      ],
+      [
+        "Course",
+        "IELS3012, NTNU"
       ]
     ],
     "links": [
@@ -178,6 +186,10 @@
     "kode"
   ],
   "facts": [
+    [
+      "Min rolle",
+      "Sender, mottaker og test på kortet"
+    ],
     [
       "Baudrater",
       "11, opp til 1 Mbit/s"
@@ -193,6 +205,10 @@
     [
       "Ressurser",
       "400 logikkelementer, under 1 %"
+    ],
+    [
+      "Emne",
+      "IELS3012, NTNU"
     ]
   ]
 }

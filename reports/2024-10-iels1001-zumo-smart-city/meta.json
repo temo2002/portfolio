@@ -1,5 +1,5 @@
 {
-  "title": "IELS1001 Selvkjørende Zumo i smart by",
+  "title": "Selvkjørende Zumo i smart by",
   "label": "Selvkjørende Zumo",
   "category": "school",
   "isProject": true,
@@ -97,7 +97,7 @@
   "figures": [],
   "noPdf": true,
   "en": {
-    "title": "IELS1001 Self-driving Zumo in a smart city",
+    "title": "Self-driving Zumo in a smart city",
     "label": "Self-driving Zumo",
     "shortDescription": "Zumo robot that follows a line with PID control, finds the shortest way to a chosen place and keeps track of a simulated battery. Group project of three.",
     "tags": [
@@ -158,6 +158,10 @@
     },
     "facts": [
       [
+        "My role",
+        "Line following with PID"
+      ],
+      [
         "Platform",
         "Pololu Zumo 32U4"
       ],
@@ -172,6 +176,10 @@
       [
         "Group",
         "Three students"
+      ],
+      [
+        "Course",
+        "IELS1001, NTNU"
       ]
     ]
   },
@@ -179,6 +187,10 @@
     "kode"
   ],
   "facts": [
+    [
+      "Min rolle",
+      "Linjefølging med PID"
+    ],
     [
       "Plattform",
       "Pololu Zumo 32U4"
@@ -194,6 +206,10 @@
     [
       "Gruppe",
       "Tre studenter"
+    ],
+    [
+      "Emne",
+      "IELS1001, NTNU"
     ]
   ],
   "hero": {

@@ -1,5 +1,5 @@
 {
-  "title": "IELS2003 Objektdeteksjon for blinde og svaksynte",
+  "title": "Objektdeteksjon for blinde og svaksynte",
   "start": "2026-01",
   "shortDescription": "Bærbart hjelpemiddel som finner frukt med kamerabasert objektdeteksjon og viser retningen med et vibrasjonsbelte og norsk tale. Gruppeprosjekt på tre.",
   "tags": [
@@ -207,7 +207,7 @@
     "caption": "Det ferdige systemet: brystmontert modul, vibrasjonsbelte og batteripakke."
   },
   "en": {
-    "title": "IELS2003 Object detection for the blind and visually impaired",
+    "title": "Object detection for the blind and visually impaired",
     "shortDescription": "Wearable aid that finds fruit with camera-based object detection and shows the direction with a vibration belt and Norwegian speech. Group project of three.",
     "tags": [
       "YOLOv8",
@@ -279,6 +279,10 @@
     "label": "Object detection",
     "facts": [
       [
+        "My role",
+        "Software and integration"
+      ],
+      [
         "Detection",
         "YOLOv8n on Raspberry Pi 5"
       ],
@@ -291,16 +295,25 @@
         "Piper and Whisper in Norwegian"
       ],
       [
-        "My part",
-        "Software and integration"
+        "Speed",
+        "6 to 8 frames per second"
+      ],
+      [
+        "Course",
+        "IELS2003, NTNU"
       ]
-    ]
+    ],
+    "lede": "We wanted to make it possible to find an apple, a banana or an orange without seeing. A camera on the chest finds the fruit, and a belt vibrates on the side where it is. Group project of three."
   },
   "label": "Objektdeteksjon",
   "types": [
     "kode"
   ],
   "facts": [
+    [
+      "Min rolle",
+      "Programvare og integrasjon"
+    ],
     [
       "Deteksjon",
       "YOLOv8n på Raspberry Pi 5"
@@ -314,9 +327,14 @@
       "Piper og Whisper på norsk"
     ],
     [
-      "Min del",
-      "Programvare og integrasjon"
+      "Hastighet",
+      "6 til 8 bilder i sekundet"
+    ],
+    [
+      "Emne",
+      "IELS2003, NTNU"
     ]
   ],
-  "figures": []
+  "figures": [],
+  "lede": "Vi ville gjøre det mulig å finne eple, banan og appelsin uten å se. Et kamera på brystet finner frukten, og et belte vibrerer på den siden den ligger. Gruppeprosjekt på tre."
 }

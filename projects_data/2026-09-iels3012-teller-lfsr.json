@@ -1,6 +1,6 @@
 {
   "id": "2026-09-iels3012-teller-lfsr",
-  "title": "IELS3012 Teller med LFSR i VHDL",
+  "title": "Teller med LFSR i VHDL",
   "category": "school",
   "isProject": true,
   "start": "2026-09",
@@ -20,7 +20,7 @@
   ],
   "series": "vhdl",
   "en": {
-    "title": "IELS3012 Counter with LFSR in VHDL",
+    "title": "Counter with LFSR in VHDL",
     "label": "VHDL counter",
     "shortDescription": "10-bit counter that counts in binary or pseudo-randomly with an LFSR. Uses 29 logic elements on a MAX 10.",
     "tags": [

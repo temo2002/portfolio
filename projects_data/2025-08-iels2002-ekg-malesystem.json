@@ -1,6 +1,6 @@
 {
   "id": "2025-08-iels2002-ekg-malesystem",
-  "title": "IELS2002 EKG-målesystem",
+  "title": "EKG-målesystem",
   "category": "school",
   "isProject": true,
   "start": "2025-08",
@@ -23,7 +23,7 @@
   ],
   "thumb": "reports/2025-08-iels2002-ekg-malesystem/img/tidslinje.webp",
   "en": {
-    "title": "IELS2002 ECG measurement system",
+    "title": "ECG measurement system",
     "label": "ECG system",
     "shortDescription": "Complete ECG measurement system: analog interface circuit, ADC, ESP32 with heart rate calculation and web-based live display, from breadboard to four-layer PCB.",
     "tags": [

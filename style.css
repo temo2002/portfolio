@@ -232,6 +232,7 @@ main > .back:last-child { display: inline-block; margin-top: 56px; }
 .facts div { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .facts dt { font-size: 14px; color: var(--muted); }
 .facts dd { margin: 0; font-weight: 500; }
+.facts div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .code { max-width: 760px; margin: 18px 0 4px; padding: 16px 20px; overflow-x: auto; background: var(--soft); border-radius: 4px; font: 14px/1.6 var(--mono); }
 .code code { font: inherit; }
 .next { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; border-top: 1px solid var(--line); }

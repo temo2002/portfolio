@@ -5,12 +5,12 @@
 <!-- Denne siden er laget av tools/import_reports.py. Fjern merket over for å redigere den selv. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IELS3012 UART on an FPGA · Temmam Nabil Altaie</title>
+<title>UART on an FPGA · Temmam Nabil Altaie</title>
 <meta name="description" content="UART in VHDL on a MAX 10 FPGA, with 11 baud rates up to 1 Mbit/s. Tested against an ESP32 without errors. Group project of two.">
 <meta name="theme-color" content="#f3f5f7">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=8130c794">
+<link rel="stylesheet" href="../../style.css?v=9c23bb7b">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2026-11-iels3012-uart-fpga.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2026-11-iels3012-uart-fpga.html">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="nb_NO">
 <meta property="og:site_name" content="Temmam Nabil Altaie">
-<meta property="og:title" content="IELS3012 UART on an FPGA · Temmam Nabil Altaie">
+<meta property="og:title" content="UART on an FPGA · Temmam Nabil Altaie">
 <meta property="og:description" content="UART in VHDL on a MAX 10 FPGA, with 11 baud rates up to 1 Mbit/s. Tested against an ESP32 without errors. Group project of two.">
 <meta property="og:url" content="https://temmamaltaie.no/en/projects/2026-11-iels3012-uart-fpga.html">
 <meta property="og:image" content="https://temmamaltaie.no/og.png">
@@ -45,15 +45,15 @@
 <main class="project-page">
   <a class="back" href="../#timeline">← Back to the timeline</a>
 
-  <h1 class="project-title">IELS3012 UART on an FPGA</h1>
+  <h1 class="project-title">UART on an FPGA</h1>
   <div class="project-meta-row"><span class="cat-tag">school</span> <span class="project-year">2026</span></div>
-  <p class="project-lede">A complete UART module in VHDL on the DE10-Lite, with receiver, transmitter and control. Semester project for two in IELS3012 Embedded Systems.</p>
+  <p class="project-lede">The first receiver gave 36 errors when we sent 100 characters back to back. We found the cause with a logic analyser and rebuilt it. Now everything comes back correctly at 11 baud rates, up to 1 Mbit/s. Semester project for two.</p>
   <ul class="tags"><li>VHDL</li><li>FPGA</li><li>UART</li><li>Quartus</li><li>ESP32</li></ul>
   <figure class="fig fig-hero"><a class="tile" href="../../reports/2026-11-iels3012-uart-fpga/img/oppsett.webp" data-caption="DE10-Lite connected to an ESP32 while testing the baud rate." style="--bg:#ffffff;--fit:contain;--src:url(../../reports/2026-11-iels3012-uart-fpga/img/oppsett.webp)"><img src="../../reports/2026-11-iels3012-uart-fpga/img/oppsett.webp" alt="DE10-Lite connected to an ESP32 while testing the baud rate." width="1440" height="750"></a><figcaption>DE10-Lite connected to an ESP32 while testing the baud rate.</figcaption></figure>
 
   <section class="project-section">
     <h2>In short</h2>
-    <dl class="facts"><div><dt>Baud rates</dt><dd>11, up to 1 Mbit/s</dd></div><div><dt>Errors against ESP32</dt><dd>0 at all baud rates</dd></div><div><dt>Tolerance</dt><dd>−5 to +4 % (simulated)</dd></div><div><dt>Resources</dt><dd>400 logic elements, under 1 %</dd></div></dl>
+    <dl class="facts"><div><dt>My role</dt><dd>Transmitter, receiver and board testing</dd></div><div><dt>Baud rates</dt><dd>11, up to 1 Mbit/s</dd></div><div><dt>Errors against ESP32</dt><dd>0 at all baud rates</dd></div><div><dt>Tolerance</dt><dd>−5 to +4 % (simulated)</dd></div><div><dt>Resources</dt><dd>400 logic elements, under 1 %</dd></div><div><dt>Course</dt><dd>IELS3012, NTNU</dd></div></dl>
   </section>
 
   <section class="project-section">
@@ -78,7 +78,7 @@
 
   <section class="project-section">
     <h2>Other projects</h2>
-    <div class="next"><a href="2026-12-iels3011-fargesensor.html"><strong>IELS3011 Colour sensor</strong><span>Colour meter with the TCS3200, NI myDAQ and LabVIEW, tested on twelve screen colours and five objects. Group project of two.</span></a><a href="2026-11-iels3012-safe.html"><strong>IELS3012 Safe on an FPGA</strong><span>Code lock in VHDL on the DE10-Lite. The code is set with a button and switches, shown on 7-segment displays, and the safe only…</span></a></div>
+    <div class="next"><a href="2026-12-iels3011-fargesensor.html"><strong>Colour sensor</strong><span>Colour meter with the TCS3200, NI myDAQ and LabVIEW, tested on twelve screen colours and five objects. Group project of two.</span></a><a href="2026-11-iels3012-safe.html"><strong>Safe on an FPGA</strong><span>Code lock in VHDL on the DE10-Lite. The code is set with a button and switches, shown on 7-segment displays, and the safe only…</span></a></div>
   </section>
 
   <a class="back" href="../#timeline">← Back to the timeline</a>

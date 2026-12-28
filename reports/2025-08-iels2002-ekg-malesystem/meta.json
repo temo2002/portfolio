@@ -1,5 +1,5 @@
 {
-  "title": "IELS2002 EKG-målesystem",
+  "title": "EKG-målesystem",
   "start": "2025-08",
   "shortDescription": "Komplett EKG-målesystem: analog interfacekrets, ADC, ESP32 med pulsberegning og nettbasert sanntidsvisning, fra brødbrett til firelags PCB.",
   "tags": [
@@ -140,7 +140,7 @@
     "fit": "cover"
   },
   "en": {
-    "title": "IELS2002 ECG measurement system",
+    "title": "ECG measurement system",
     "shortDescription": "Complete ECG measurement system: analog interface circuit, ADC, ESP32 with heart rate calculation and web-based live display, from breadboard to four-layer PCB.",
     "tags": [
       "ECG",
@@ -195,6 +195,10 @@
     "label": "ECG system",
     "facts": [
       [
+        "My role",
+        "Analog circuit, heart rate and live view"
+      ],
+      [
         "Heart rate",
         "1 to 3 beats from a sports watch"
       ],
@@ -209,8 +213,13 @@
       [
         "Sampling",
         "16 bits, 860 per second"
+      ],
+      [
+        "Course",
+        "IELS2002, NTNU"
       ]
-    ]
+    ],
+    "lede": "The heart gives a signal of around one millivolt. We built a system that amplifies it about 1000 times and shows the ECG and heart rate live in the browser. Group project of two."
   },
   "label": "EKG-målesystem",
   "types": [
@@ -219,6 +228,10 @@
     "signal"
   ],
   "facts": [
+    [
+      "Min rolle",
+      "Analog krets, pulsberegning og visning"
+    ],
     [
       "Puls",
       "1 til 3 slag fra pulsklokke"
@@ -234,7 +247,12 @@
     [
       "Punktprøving",
       "16 bit, 860 per sekund"
+    ],
+    [
+      "Emne",
+      "IELS2002, NTNU"
     ]
   ],
-  "figures": []
+  "figures": [],
+  "lede": "Hjertet gir et signal på rundt én millivolt. Vi bygde en måler som forsterker det omtrent 1000 ganger og viser EKG og puls direkte i nettleseren. Gruppeprosjekt på to."
 }

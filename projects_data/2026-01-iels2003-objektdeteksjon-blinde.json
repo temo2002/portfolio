@@ -1,6 +1,6 @@
 {
   "id": "2026-01-iels2003-objektdeteksjon-blinde",
-  "title": "IELS2003 Objektdeteksjon for blinde og svaksynte",
+  "title": "Objektdeteksjon for blinde og svaksynte",
   "category": "school",
   "isProject": true,
   "start": "2026-01",
@@ -22,7 +22,7 @@
   ],
   "thumb": "reports/2026-01-iels2003-objektdeteksjon-blinde/img/tidslinje.webp",
   "en": {
-    "title": "IELS2003 Object detection for the blind and visually impaired",
+    "title": "Object detection for the blind and visually impaired",
     "label": "Object detection",
     "shortDescription": "Wearable aid that finds fruit with camera-based object detection and shows the direction with a vibration belt and Norwegian speech. Group project of three.",
     "tags": [
