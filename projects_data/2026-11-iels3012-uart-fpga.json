@@ -15,7 +15,7 @@
   "importance": 72,
   "projectPage": "projects/2026-11-iels3012-uart-fpga",
   "generated": true,
-  "label": "IELS3012 UART",
+  "label": "UART på FPGA",
   "end": "2026-12",
   "types": [
     "fpga",
@@ -24,7 +24,7 @@
   "thumb": "reports/2026-11-iels3012-uart-fpga/img/oppsett.webp",
   "en": {
     "title": "IELS3012 UART on an FPGA",
-    "label": "IELS3012 UART",
+    "label": "UART on FPGA",
     "shortDescription": "UART in VHDL on a MAX 10 FPGA, with 11 baud rates up to 1 Mbit/s. Tested against an ESP32 without errors. Group project of two.",
     "tags": [
       "VHDL",

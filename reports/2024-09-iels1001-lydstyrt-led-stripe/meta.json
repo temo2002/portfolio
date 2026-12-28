@@ -1,6 +1,6 @@
 {
   "title": "IELS1001 Lydstyrt LED-stripe",
-  "label": "IELS1001 LED-stripe",
+  "label": "Lydstyrt LED-stripe",
   "category": "school",
   "isProject": true,
   "start": "2024-09",
@@ -48,7 +48,7 @@
   "noPdf": true,
   "en": {
     "title": "IELS1001 Sound-reactive LED strip",
-    "label": "IELS1001 LED strip",
+    "label": "Sound-reactive LED strip",
     "shortDescription": "RGB strip driven by an Arduino, with a microphone, five light patterns, two buttons and a potentiometer for brightness. My first project in the degree.",
     "tags": [
       "Arduino",

@@ -14,7 +14,7 @@
   "importance": 48,
   "projectPage": "projects/2026-12-iels3011-fargesensor",
   "generated": true,
-  "label": "IELS3011 Fargesensor",
+  "label": "Fargesensor",
   "types": [
     "krets",
     "signal"
@@ -22,7 +22,7 @@
   "thumb": "reports/2026-12-iels3011-fargesensor/img/tilstander.webp",
   "en": {
     "title": "IELS3011 Colour sensor",
-    "label": "IELS3011 Colour sensor",
+    "label": "Colour sensor",
     "shortDescription": "Colour meter with the TCS3200, NI myDAQ and LabVIEW, tested on twelve screen colours and five objects. Group project of two.",
     "tags": [
       "LabVIEW",

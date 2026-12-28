@@ -102,7 +102,7 @@ function makeScale(minYear, lastYear, view, wide) {
 const measure = document.createElement("canvas").getContext("2d");
 const textWidth = (t) => Math.ceil(measure.measureText(t).width) + 2;
 const scroller = $("tlScroll"), map = $("tlMap");
-let allEntries = [], filter = FILTERS[0], scale = null;
+let allEntries = [], drawn = [], filter = FILTERS[0], scale = null;
 
 function renderTimeline(keep) {
   const inner = $("tlInner"), view = scroller.clientWidth, now = nowYear();
@@ -111,11 +111,22 @@ function renderTimeline(keep) {
   const entries = filter.fold ? foldSeries(shown) : shown;
   const minYear = Math.floor(allEntries[0].startVal);
   scale = makeScale(minYear, Math.floor(now), view, !filter.fold && filter.id !== "work" && filter.id !== "hobby");
-  const { cols, x, width } = scale;
+  const { cols, x } = scale;
   measure.font = '500 14px "Schibsted Grotesk", sans-serif';
+  // Navnet står inni feltet når det får plass, ellers alltid til høyre for det
+  entries.forEach((e) => {
+    e.name = loc(e, "label") || loc(e, "title");
+    e.tw = textWidth(e.name);
+    e.dot = (e.importance || 40) >= 60 ? 17 : 12;
+    e.w = e.isRange ? Math.max(x(e.endVal) - x(e.startVal), 16) : e.dot;
+    e.x = x(e.startVal);
+    e.inside = e.isRange && e.w >= e.tw + BAR_PAD * 2;
+    e.right = e.x + e.w + (e.inside ? 0 : 8 + e.tw);
+  });
+  const width = scale.width = Math.max(scale.width, ...entries.map((e) => e.right + 8));
   inner.style.width = width + "px";
   inner.innerHTML = `<div class="tl-axis">${cols.map((c) => `<span style="left:${c.x}px">${c.label}</span>`).join("")}<span class="now" style="left:${x(now)}px">${STR.now}</span></div>
-    <div class="tl-guides">${cols.slice(1).map((c) => `<i style="left:${c.x}px"></i>`).join("")}<i class="now" style="left:${x(now)}px"></i></div>`;
+    <div class="tl-guides">${cols.slice(1).map((c) => `<i style="left:${c.x}px"></i>`).join("")}</div>`;
   const labels = $("tlLabels");
   labels.innerHTML = "";
 
@@ -126,25 +137,16 @@ function renderTimeline(keep) {
     if (!items.length) return;
     const rows = [];
     items.forEach((e) => {
-      e.name = loc(e, "label") || loc(e, "title");
-      const tw = textWidth(e.name);
-      e.dot = (e.importance || 40) >= 60 ? 17 : 12;
-      e.w = e.isRange ? Math.max(x(e.endVal) - x(e.startVal), 16) : e.dot;
-      e.x = x(e.startVal);
-      e.inside = e.isRange && e.w >= tw + BAR_PAD * 2;
-      // Navnet står til venstre for feltet når det ikke er plass på høyre side
-      e.flip = !e.inside && e.x + e.w + 8 + tw > width;
-      const from = e.flip ? e.x - 8 - tw : e.x;
-      const to = e.x + e.w + (e.inside || e.flip ? 0 : 8 + tw);
+      const from = e.x, to = e.right;
       let r = rows.findIndex((taken) => taken.every(([a, b, bar]) => { const gap = bar && e.inside ? 3 : GAP; return b + gap <= from || to + gap <= a; }));
       if (r < 0) r = rows.push([]) - 1;
-      rows[r].push([from, to, e.inside]); e.row = r; e.left = from;
+      rows[r].push([from, to, e.inside]); e.row = r;
     });
     const h = rows.length * ROW_H;
     const sec = document.createElement("section");
     sec.className = "tl-group";
     sec.innerHTML = `<h3>${STR.groups[g.id]}</h3><div class="tl-rows" style="height:${h}px"></div>`;
-    items.forEach((e) => sec.lastChild.appendChild(entryEl(e)));
+    items.forEach((e) => sec.lastChild.appendChild((e.el = entryEl(e))));
     inner.appendChild(sec);
     const lab = document.createElement("div");
     lab.style.height = h + GROUP_PAD * 2 + "px";
@@ -152,6 +154,7 @@ function renderTimeline(keep) {
     labels.appendChild(lab);
   });
   $("tlCount").textContent = TL.count(shown.length);
+  drawn = entries;
 
   const lane = { work: 0, school: 1, hobby: 2 };
   map.innerHTML = shown.map((e) => {
@@ -166,6 +169,8 @@ function syncMap() {
   const view = scroller.clientWidth, left = scroller.scrollLeft, w = scale.width, win = $("tlWin");
   win.style.left = (left / w) * 100 + "%";
   win.style.width = (view / w) * 100 + "%";
+  // Skjul navn som ellers ville blitt kuttet midt i av venstre kant
+  drawn.forEach((e) => e.el.classList.toggle("cut", e.inside ? e.x < left && e.x + e.w - left < e.tw + BAR_PAD * 2 : e.x + e.w + 8 < left));
   const from = Math.floor(scale.year(left)), to = Math.min(Math.floor(scale.year(left + view)), new Date().getFullYear());
   $("tlRange").textContent = from === to ? from : `${from} – ${to}`;
   map.setAttribute("aria-valuenow", Math.round((left / Math.max(1, w - view)) * 100));
@@ -176,8 +181,8 @@ function entryEl(e) {
   const el = document.createElement(e.projectPage ? "a" : "button");
   if (e.projectPage) el.href = pageUrl(e); else el.type = "button";
   el.draggable = false;
-  el.className = `entry cat-${e.category}` + (e.projectPage || e.members ? " has-page" : "") + (e.members ? " series" : "") + (e.inside ? " inside" : "") + (e.isRange ? "" : " point") + (e.flip ? " flip" : "");
-  el.style.cssText = `left:${e.left}px;top:${e.row * ROW_H}px;--d:${e.dot}px`;
+  el.className = `entry cat-${e.category}` + (e.projectPage || e.members ? " has-page" : "") + (e.members ? " series" : "") + (e.inside ? " inside" : "") + (e.isRange ? "" : " point");
+  el.style.cssText = `left:${e.x}px;top:${e.row * ROW_H}px;--d:${e.dot}px`;
   el.innerHTML = `<span class="mark" style="width:${e.w}px">${e.inside ? `<span class="name">${esc(e.name)}</span>` : ""}</span>${e.inside ? "" : `<span class="name">${esc(e.name)}</span>`}`;
   el.setAttribute("aria-label", `${e.name}, ${fmtDate(e)}`);
   el.setAttribute("aria-haspopup", "dialog");

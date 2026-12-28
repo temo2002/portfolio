@@ -276,7 +276,7 @@
       "img/kapsling-lokk.webp": "Lid with camera mount.",
       "img/teststrategi.webp": "Test strategy: component testing before integration testing."
     },
-    "label": "IELS2003 Object detection",
+    "label": "Object detection",
     "facts": [
       [
         "Detection",
@@ -296,7 +296,7 @@
       ]
     ]
   },
-  "label": "IELS2003 Objektdeteksjon",
+  "label": "Objektdeteksjon",
   "types": [
     "kode"
   ],

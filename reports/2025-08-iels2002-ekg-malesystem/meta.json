@@ -192,7 +192,7 @@
       "img/pcb.webp": "Four-layer PCB with ESP32, ADC and battery.",
       "img/pcb-layout.webp": "PCB layout in KiCad, designed by my project partner."
     },
-    "label": "IELS2002 ECG",
+    "label": "ECG system",
     "facts": [
       [
         "Heart rate",
@@ -212,7 +212,7 @@
       ]
     ]
   },
-  "label": "IELS2002 EKG",
+  "label": "EKG-målesystem",
   "types": [
     "krets",
     "kode",

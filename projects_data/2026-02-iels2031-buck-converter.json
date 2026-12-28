@@ -15,7 +15,7 @@
   "importance": 70,
   "projectPage": "projects/2026-02-iels2031-buck-converter",
   "generated": true,
-  "label": "IELS2031 Buck converter",
+  "label": "Buck converter",
   "end": "2026-05",
   "types": [
     "krets"
@@ -23,7 +23,7 @@
   "thumb": "reports/2026-02-iels2031-buck-converter/img/kort-rev2.webp",
   "en": {
     "title": "IELS2031 Buck converter, 5 V to 1 V",
-    "label": "IELS2031 Buck converter",
+    "label": "Buck converter",
     "shortDescription": "Synchronous buck converter with the LTC3807 regulating 5 V down to 1 V within ±30 mV for loads from 0.5 to 100 ohm. Two PCB revisions, where the first failed because of a wiring error. Group project of two.",
     "tags": [
       "LTC3807",

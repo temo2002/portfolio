@@ -1,6 +1,6 @@
 {
   "title": "IELS3011 Den perfekte grønne te",
-  "label": "IELS3011 Grønn te",
+  "label": "Grønn te",
   "category": "school",
   "isProject": true,
   "start": "2026-10",
@@ -86,7 +86,7 @@
   "noPdf": true,
   "en": {
     "title": "IELS3011 The perfect green tea",
-    "label": "IELS3011 Green tea",
+    "label": "Green tea",
     "shortDescription": "Measurement system with a thermistor, NI myDAQ and LabVIEW that finds when the tea water has cooled to 80 °C. Group project of two.",
     "tags": [
       "LabVIEW",

@@ -155,13 +155,12 @@ footer { width: min(1080px, calc(100% - 48px)); margin: 96px auto 0; padding: 24
 .tl-axis .now { color: var(--text); font-weight: 600; }
 .tl-guides { position: absolute; inset: 37px 0 0; pointer-events: none; }
 .tl-guides i { position: absolute; top: 0; bottom: 0; width: 1px; background: #eceef0; }
-.tl-guides .now { background: #9aa1aa; }
 .tl-group { position: relative; padding: 14px 0; }
 .tl-group h3 { display: none; }
 .tl-rows { position: relative; }
 
 .entry { position: absolute; display: flex; align-items: center; gap: 8px; height: 36px; margin: 0; padding: 0; background: none; border: 0; color: var(--text); font: 500 14px/1 var(--sans); white-space: nowrap; cursor: pointer; -webkit-user-drag: none; }
-.entry.flip { flex-direction: row-reverse; }
+.entry.cut .name { visibility: hidden; }
 .entry .mark { flex: none; display: flex; align-items: center; height: 26px; border-radius: 4px; background: var(--t); }
 .entry.has-page .mark { background: var(--c); }
 .entry.point .mark { height: var(--d); border-radius: 50%; background: var(--bg); border: 2px solid var(--c); }

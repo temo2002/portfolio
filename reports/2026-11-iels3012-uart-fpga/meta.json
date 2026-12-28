@@ -1,6 +1,6 @@
 {
   "title": "IELS3012 UART på FPGA",
-  "label": "IELS3012 UART",
+  "label": "UART på FPGA",
   "category": "school",
   "isProject": true,
   "start": "2026-11",
@@ -97,7 +97,7 @@
   "noPdf": true,
   "en": {
     "title": "IELS3012 UART on an FPGA",
-    "label": "IELS3012 UART",
+    "label": "UART on FPGA",
     "shortDescription": "UART in VHDL on a MAX 10 FPGA, with 11 baud rates up to 1 Mbit/s. Tested against an ESP32 without errors. Group project of two.",
     "tags": [
       "VHDL",

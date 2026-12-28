@@ -1,6 +1,6 @@
 {
   "title": "IELS1001 Selvkjørende Zumo i smart by",
-  "label": "IELS1001 Zumo",
+  "label": "Selvkjørende Zumo",
   "category": "school",
   "isProject": true,
   "start": "2024-10",
@@ -40,7 +40,7 @@
   "noPdf": true,
   "en": {
     "title": "IELS1001 Self-driving Zumo in a smart city",
-    "label": "IELS1001 Zumo",
+    "label": "Self-driving Zumo",
     "shortDescription": "Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery with paid charging. Group project of three.",
     "tags": [
       "C++",
