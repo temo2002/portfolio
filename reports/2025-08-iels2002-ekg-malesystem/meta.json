@@ -5,9 +5,8 @@
   "tags": [
     "EKG",
     "analog design",
-    "KiCad",
-    "ESP32",
-    "PCB"
+    "LTspice",
+    "ESP32"
   ],
   "importance": 80,
   "isProject": true,
@@ -15,7 +14,7 @@
     {
       "title": "Hva vi bygde",
       "paragraphs": [
-        "Et gruppeprosjekt på to i Ingeniørprosjekt II. Systemet forsterker og filtrerer svake biopotensialer og viser EKG og puls i sanntid i nettleseren."
+        "Et gruppeprosjekt på to i Ingeniørprosjekt II. Systemet forsterker og filtrerer svake biopotensialer og viser EKG og puls i sanntid i nettleseren.", "Jeg hadde den analoge interfacekretsen, pulsberegningen på ESP32 og visningen i nettleseren. Medstudenten min designet kretskortet."
       ],
       "figures": [
         {
@@ -75,7 +74,7 @@
       "bullets": [
         "Tydelige QRS-komplekser på prototypekortet, og puls som avvek 1 til 3 slag i minuttet fra en Garmin pulsklokke.",
         "Målte knekkfrekvenser nær de beregnede, og CMRR på nesten 100 dB på PCB-en.",
-        "Realisert i fire steg: simulering, brødbrett, prototypekort og firelags PCB tegnet i KiCad."
+        "Realisert i fire steg: simulering, brødbrett, prototypekort og firelags PCB."
       ],
       "figures": [
         {
@@ -122,7 +121,7 @@
           "file": "img/pcb-layout.webp",
           "w": 1100,
           "h": 1334,
-          "caption": "PCB-layout tegnet i KiCad.",
+          "caption": "PCB-layout i KiCad, designet av medstudenten min.",
           "bg": "#25343b",
           "fit": "contain"
         }
@@ -145,15 +144,14 @@
     "tags": [
       "ECG",
       "analog design",
-      "KiCad",
-      "ESP32",
-      "PCB"
+      "LTspice",
+      "ESP32"
     ],
     "sections": [
       {
         "title": "What we built",
         "paragraphs": [
-          "A group project of two in Engineering Project II. The system amplifies and filters weak biopotentials and shows the ECG and heart rate live in the browser."
+          "A group project of two in Engineering Project II. The system amplifies and filters weak biopotentials and shows the ECG and heart rate live in the browser.", "I did the analog interface circuit, the heart rate calculation on the ESP32 and the browser view. My project partner designed the circuit board."
         ]
       },
       {
@@ -169,7 +167,7 @@
         "bullets": [
           "Clear QRS complexes on the prototype board, and a heart rate that differed by 1 to 3 beats per minute from a Garmin watch.",
           "Measured cutoff frequencies close to the calculated ones, and a CMRR of almost 100 dB on the PCB.",
-          "Realized in four steps: simulation, breadboard, prototype board and a four-layer PCB drawn in KiCad."
+          "Realized in four steps: simulation, breadboard, prototype board and a four-layer PCB."
         ]
       },
       {
@@ -190,7 +188,7 @@
       "img/amplituderespons.webp": "Amplitude response for simulation, breadboard, prototype board and PCB.",
       "img/cmrr.webp": "CMRR for the four realizations.",
       "img/pcb.webp": "Four-layer PCB with ESP32, ADC and battery.",
-      "img/pcb-layout.webp": "PCB layout drawn in KiCad."
+      "img/pcb-layout.webp": "PCB layout in KiCad, designed by my project partner."
     },
     "label": "IELS2002 ECG"
   },

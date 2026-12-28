@@ -8,9 +8,8 @@
   "tags": [
     "EKG",
     "analog design",
-    "KiCad",
-    "ESP32",
-    "PCB"
+    "LTspice",
+    "ESP32"
   ],
   "importance": 80,
   "projectPage": "projects/2025-08-iels2002-ekg-malesystem",
@@ -24,9 +23,8 @@
     "tags": [
       "ECG",
       "analog design",
-      "KiCad",
-      "ESP32",
-      "PCB"
+      "LTspice",
+      "ESP32"
     ]
   }
 }
