@@ -116,9 +116,8 @@
     {
       "title": "Hva jeg tar med meg",
       "bullets": [
-        "Riktig MOSFET-kobling, kompakt layout og kontroll på strømsløyfene avgjør om en svitsjeregulator fungerer i praksis",
-        "Å teste mot beregninger og simulering gjør det mulig å skille layoutfeil fra dimensjoneringsfeil",
-        "Iterasjon over to revisjoner av PCB, fra diagnose til validering"
+        "En feil i layouten var nok til at kortet ikke virket, selv om beregningene stemte",
+        "Å teste mot beregninger og simulering gjør det mulig å skille layoutfeil fra dimensjoneringsfeil"
       ],
       "figures": [
         {
@@ -181,9 +180,8 @@
       {
         "title": "What I take with me",
         "bullets": [
-          "Correct MOSFET wiring, a compact layout and control of the current loops decide whether a switching regulator works in practice",
-          "Testing against calculations and simulation makes it possible to tell layout errors from dimensioning errors",
-          "Iterating over two PCB revisions, from diagnosis to validation"
+          "One layout mistake was enough to stop the board from working, even though the calculations were right",
+          "Testing against calculations and simulation makes it possible to tell layout errors from dimensioning errors"
         ]
       }
     ],

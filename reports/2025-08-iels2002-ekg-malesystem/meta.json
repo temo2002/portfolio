@@ -107,7 +107,7 @@
     {
       "title": "Det som ikke fungerte",
       "paragraphs": [
-        "PCB-en fikk et offset-problem i trinn 2 som sendte neste trinn i metning, så den ble aldri brukt til EKG-logging. Rapporten beskriver feilen åpent og foreslår retting i neste revisjon, mens all logging er gjort på prototypekortet."
+        "PCB-en fikk et offset-problem i trinn 2 som sendte neste trinn i metning, så den ble aldri brukt til EKG-logging. Vi fant feilen, men rakk ikke å lage et nytt kort. All logging er gjort på prototypekortet."
       ],
       "figures": [
         {
@@ -175,7 +175,7 @@
       {
         "title": "What did not work",
         "paragraphs": [
-          "The PCB got an offset problem in stage 2 that drove the next stage into saturation, so it was never used for ECG logging. The report describes the fault openly and proposes a fix for the next revision, while all logging was done on the prototype board."
+          "The PCB got an offset problem in stage 2 that drove the next stage into saturation, so it was never used for ECG logging. We found the fault but did not have time to make a new board. All logging was done on the prototype board."
         ]
       }
     ],
