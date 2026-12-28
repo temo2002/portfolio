@@ -165,5 +165,17 @@
   "cf4_t": "Project courses",
   "cf4_d": "Grade A in all four",
   "p4_img": "i2c-signal-en.webp",
-  "p4_alt": "Drawing of the I2C signal when the driver sends address 0x68 with the write bit and gets an ACK"
+  "p4_alt": "Drawing of the I2C signal when the driver sends address 0x68 with the write bit and gets an ACK",
+  "p5_title": "UART on FPGA",
+  "p5_status": "Group project of two, 2026",
+  "p5_text": "UART module in VHDL with 11 baud rates up to 1 Mbit/s, tested against an ESP32 without errors. The first receiver failed when characters came back to back. We found the cause with a logic analyser and rebuilt it.",
+  "p5_alt": "DE10-Lite board connected to an ESP32 during baud rate testing",
+  "id_now": "now",
+  "sec_now": "Working on now",
+  "now1_t": "A drone from scratch",
+  "now1_d": "I am going to build my own drone, with my own flight controller and motor controllers (ESC). I design the circuit boards myself.",
+  "now2_t": "Mixed-signal in KiCad",
+  "now2_d": "Taking the course Mixed-Signal Hardware Design with KiCad by Philip Salmony (Phil’s Lab), from idea to a board ready for manufacturing.",
+  "now3_t": "Advanced digital hardware",
+  "now3_d": "Also taking Advanced Digital Hardware Design by the same instructor, on boards with FPGAs, DDR3 memory and high-speed interfaces."
 }

@@ -216,14 +216,14 @@ def build_entry(folder):
 
 # ---------- Side ----------
 UI = {
-    "no": {"html": "nb", "back": "← Tilbake til tidslinjen", "ids": {"work": "arbeid", "timeline": "tidslinje", "about": "om", "contact": "kontakt"},
-           "nav": {"work": "Arbeid", "timeline": "Tidslinje", "about": "Om meg", "contact": "Kontakt"},
+    "no": {"html": "nb", "back": "← Tilbake til tidslinjen", "ids": {"work": "arbeid", "timeline": "tidslinje", "about": "om", "tools": "verktoy", "contact": "kontakt"},
+           "nav": {"work": "Arbeid", "timeline": "Tidslinje", "about": "Om meg", "tools": "Ferdigheter", "contact": "Kontakt"},
            "cats": {"work": "jobb", "school": "skole", "hobby": "hobby"}, "version": "versjon", "report": "Rapporten", "open_pdf": "Åpne PDF",
            "no_pdf": "Nettleseren din viser ikke PDF direkte.", "download": "Last ned rapporten her", "links": "Lenker", "figures": "Figurer", "facts": "Kort oppsummert", "more": "Andre prosjekter",
            "footer": "servert av GitHub Pages", "pdf_aria": "Rapport som PDF", "alt_label": "EN", "alt_title": "English version",
            "locale": "nb"},
-    "en": {"html": "en", "back": "← Back to the timeline", "ids": {"work": "work", "timeline": "timeline", "about": "about", "contact": "contact"},
-           "nav": {"work": "Work", "timeline": "Timeline", "about": "About", "contact": "Contact"},
+    "en": {"html": "en", "back": "← Back to the timeline", "ids": {"work": "work", "timeline": "timeline", "about": "about", "tools": "tools", "contact": "contact"},
+           "nav": {"work": "Work", "timeline": "Timeline", "about": "About me", "tools": "Skills", "contact": "Contact"},
            "cats": {"work": "work", "school": "school", "hobby": "hobby"}, "version": "version", "report": "The report", "open_pdf": "Open PDF",
            "no_pdf": "Your browser cannot display PDFs directly.", "download": "Download the report here", "links": "Links", "figures": "Figures", "facts": "In short", "more": "Other projects",
            "footer": "served by GitHub Pages", "pdf_aria": "Report as PDF", "alt_label": "NO", "alt_title": "Norsk versjon",
@@ -370,7 +370,9 @@ def render_page(e0, lang="no", near=()):
     <a href="../#{ids["work"]}">{ui["nav"]["work"]}</a>
     <a href="../#{ids["timeline"]}">{ui["nav"]["timeline"]}</a>
     <a href="../#{ids["about"]}">{ui["nav"]["about"]}</a>
+    <a href="../#{ids["tools"]}">{ui["nav"]["tools"]}</a>
     <a href="../#{ids["contact"]}">{ui["nav"]["contact"]}</a>
+    <a class="nav-cv" href="{up}cv/Temmam_Altaie_CV.pdf" target="_blank" rel="noopener">CV</a>
     <a class="lang-switch" href="{alt_href}" hreflang="{alt_lang}" lang="{alt_lang}" title="{ui["alt_title"]}">{ui["alt_label"]}</a>
   </nav>
 </header>

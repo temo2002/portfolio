@@ -4,7 +4,7 @@
   "category": "school",
   "isProject": true,
   "start": "2024-10",
-  "shortDescription": "Zumo-robot som følger en linje med PID-regulering, kjenner igjen kryss og holder styr på et simulert batteri med betalt lading. Gruppeprosjekt på tre.",
+  "shortDescription": "Zumo-robot som følger en linje med PID-regulering, finner korteste vei til valgt sted og holder styr på et simulert batteri. Gruppeprosjekt på tre.",
   "tags": [
     "C++",
     "PID",
@@ -19,10 +19,11 @@
   "types": [
     "kode"
   ],
+  "thumb": "reports/2024-10-iels1001-zumo-smart-city/img/bil.webp",
   "en": {
     "title": "IELS1001 Self-driving Zumo in a smart city",
     "label": "Self-driving Zumo",
-    "shortDescription": "Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery with paid charging. Group project of three.",
+    "shortDescription": "Zumo robot that follows a line with PID control, finds the shortest way to a chosen place and keeps track of a simulated battery. Group project of three.",
     "tags": [
       "C++",
       "PID",

@@ -85,6 +85,10 @@ h2.sec { font-size: 28px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 
 .al-item p:not(.status):not(.more) { margin: 0; color: var(--body); }
 .al-item .more { margin-top: 8px; }
 
+.now-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; border-top: 1px solid var(--line); padding-top: 24px; }
+.now-grid h3 { font-size: 20px; font-weight: 600; margin: 0 0 6px; }
+.now-grid p { margin: 0; color: var(--body); }
+
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
 .about-text p { margin: 0 0 16px; color: var(--body); }
 .about-text .lead { color: var(--text); margin-bottom: 20px; }
@@ -275,12 +279,13 @@ body.lb-open { overflow: hidden; }
 }
 @media (max-width: 700px) {
   section { padding-top: 64px; }
-  .hero, .alongside, .demo, .about, .contact { grid-template-columns: 1fr; }
+  .hero, .alongside, .demo, .about, .contact, .now-grid { grid-template-columns: 1fr; }
+  .now-grid { gap: 24px; }
   .contact { padding: 32px 24px; }
   .hero { padding-top: 40px; }
   .project { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; }
   .nav nav.open-static { gap: 16px; font-size: 14px; }
-  .nav nav.open-static a:not(.lang-switch) { display: none; }
+  .nav nav.open-static a:not(.lang-switch, .nav-cv) { display: none; }
   .facts, .next { grid-template-columns: 1fr; }
   .tl-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -24px 20px; padding: 0 24px; }
   .tl-filters button { flex: none; height: 40px; border-radius: 20px; }

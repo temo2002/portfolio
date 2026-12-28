@@ -6,7 +6,7 @@
   "start": "2024-10",
   "end": "2024-12",
   "importance": 45,
-  "shortDescription": "Zumo-robot som følger en linje med PID-regulering, kjenner igjen kryss og holder styr på et simulert batteri med betalt lading. Gruppeprosjekt på tre.",
+  "shortDescription": "Zumo-robot som følger en linje med PID-regulering, finner korteste vei til valgt sted og holder styr på et simulert batteri. Gruppeprosjekt på tre.",
   "tags": [
     "C++",
     "PID",
@@ -18,21 +18,79 @@
     {
       "title": "Oppgaven",
       "paragraphs": [
-        "Bilen skulle kjøre selv i en liten by, holde styr på batteriet sitt og betale for lading. Vi delte koden i egne biblioteker for linjefølging, batteri, skjerm, fjernkontroll og kjøredata, slik at vi kunne jobbe hver for oss i GitHub."
+        "Bilen skulle kjøre selv i en liten by med jobb, McDonalds, ladestasjon og to lyskryss. Vi valgte et sted med fjernkontrollen, og bilen tok korteste vei dit.",
+        "Koden er delt i egne biblioteker for linjefølging, batteri, skjerm, infrarød mottaker, navigasjon og kjøredata, slik at vi kunne jobbe hver for oss i GitHub."
       ]
     },
     {
       "title": "Min del: linjefølging",
       "paragraphs": [
         "Sensorene gir en posisjon mellom 0 og 4000, der 2000 betyr at bilen står midt på linja. Avviket går inn i en PID-regulator som justerer farten på hvert belte. Integralleddet begrenses og nullstilles nær midten, så det ikke bygger seg opp i svingene.",
-        "Når alle fem sensorene ser teip samtidig, bytter bilen mellom full og redusert fart. Er bare de to ytterste mørke, har den funnet et kryss."
+        "Når alle fem sensorene ser teip samtidig, bytter bilen mellom full og redusert fart. Er bare de to ytterste mørke, har den funnet et kryss.",
+        "Først ga de samme PID-verdiene ulikt resultat fra gang til gang. Feilen lå i kalibreringen av linjesensorene, ikke i regulatoren. Da den var rettet, tok bilen skarpe svinger i full fart."
       ],
-      "code": "integral += error;\nintegral = constrain(integral, -1000, 1000);\nif (abs(error) < 50) integral = 0;\n\nint derivative = error - lastError;\nint adjustment = Kp * error + Ki * integral + Kd * derivative;\nmotors.setSpeeds(maxSpeed + adjustment, maxSpeed - adjustment);"
+      "code": "integral += error;\nintegral = constrain(integral, -1000, 1000);\nif (abs(error) < 50) integral = 0;\n\nint derivative = error - lastError;\nint adjustment = Kp * error + Ki * integral + Kd * derivative;\nmotors.setSpeeds(maxSpeed + adjustment, maxSpeed - adjustment);",
+      "figures": [
+        {
+          "file": "img/pid-plott.webp",
+          "w": 560,
+          "h": 443,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Plott på PC-en mens vi stilte inn PID-verdiene."
+        },
+        {
+          "file": "img/bane.webp",
+          "w": 479,
+          "h": 462,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Banen i svart teip. Pilene viser de to kryssene, der teipen er fjernet i midten."
+        }
+      ]
+    },
+    {
+      "title": "Finne veien",
+      "paragraphs": [
+        "Ved hvert stopp og kryss står en infrarød diode som sender sin egen adresse med NEC-protokollen. Slik vet bilen hvor den er. Den øverste halvdelen av adressen er lik for alle våre dioder, så signaler fra andre sendere i rommet blir ignorert.",
+        "I kryssene bruker bilen forrige posisjon og målet til å velge venstre, høyre eller rett fram, og den stopper på rødt lys. En Arduino Nano tar imot fjernkontrollen og styrer diodene. Den delen laget vi sammen med en annen gruppe."
+      ],
+      "figures": [
+        {
+          "file": "img/banekart.webp",
+          "w": 747,
+          "h": 547,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Kart over banen med adressen til hver infrarøde diode."
+        },
+        {
+          "file": "img/banekontroller.webp",
+          "w": 1080,
+          "h": 508,
+          "bg": "#ffffff",
+          "fit": "contain",
+          "caption": "Banekontrolleren: en Arduino Nano og en demultiplekser som styrer diodene."
+        }
+      ]
     },
     {
       "title": "Batteri og lading",
       "paragraphs": [
-        "Bilen har et simulert batteri som tappes mens den kjører, med varsel under 10 og 5 prosent. En tilstandsmaskin styrer kjøring, vanlig lading, nødlading og avbrudd. Nødlading går fem ganger så fort og koster tre ganger så mye. Vi styrte valgene med en infrarød fjernkontroll."
+        "Bilen har et simulert batteri som tappes raskere jo fortere den kjører, med varsel under 10 og 5 prosent. Nivået lagres i EEPROM, så det overlever at bilen skrus av. Nødlading går fem ganger så fort og koster tre ganger så mye."
+      ]
+    },
+    {
+      "title": "Tomt for minne",
+      "paragraphs": [
+        "Plutselig hoppet bilen over kalibreringen ved oppstart. Årsaken var at teksten på skjermen hadde brukt opp minnet, så det ikke var plass til en lokal variabel. Vi flyttet tekstene til flash og leste dem ut ett tegn om gangen."
+      ],
+      "code": "void printStringDisplay(const char* str) {\n    char c;\n    while ((c = pgm_read_byte(str++))) {\n        Display.print(c);\n    }\n}"
+    },
+    {
+      "title": "Det vi ville gjort annerledes",
+      "paragraphs": [
+        "Navigasjonen ble laget helt til slutt og passer bare til vår bane, så den er tung å utvide. I starten skrev vi også for dårlige commit-meldinger, og brukte lang tid på å finne tilbake til en versjon som virket."
       ]
     }
   ],
@@ -41,7 +99,7 @@
   "en": {
     "title": "IELS1001 Self-driving Zumo in a smart city",
     "label": "Self-driving Zumo",
-    "shortDescription": "Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery with paid charging. Group project of three.",
+    "shortDescription": "Zumo robot that follows a line with PID control, finds the shortest way to a chosen place and keeps track of a simulated battery. Group project of three.",
     "tags": [
       "C++",
       "PID",
@@ -53,24 +111,51 @@
       {
         "title": "The task",
         "paragraphs": [
-          "The car was to drive itself in a small city, keep track of its battery and pay for charging. We split the code into separate libraries for line following, battery, display, remote control and driving data, so we could work in parallel on GitHub."
+          "The car was to drive itself in a small city with a workplace, a McDonalds, a charging station and two traffic lights. We chose a place with the remote, and the car took the shortest way there.",
+          "The code is split into separate libraries for line following, battery, display, infrared receiver, navigation and driving data, so we could work in parallel on GitHub."
         ]
       },
       {
         "title": "My part: line following",
         "paragraphs": [
           "The sensors give a position between 0 and 4000, where 2000 means the car is in the middle of the line. The error goes into a PID controller that adjusts the speed of each track. The integral term is limited and reset near the middle, so it does not build up in turns.",
-          "When all five sensors see tape at once, the car switches between full and reduced speed. If only the two outermost are dark, it has found an intersection."
+          "When all five sensors see tape at once, the car switches between full and reduced speed. If only the two outermost are dark, it has found an intersection.",
+          "At first the same PID values gave different results from run to run. The fault was in the calibration of the line sensors, not in the controller. Once that was fixed, the car took sharp turns at full speed."
+        ]
+      },
+      {
+        "title": "Finding the way",
+        "paragraphs": [
+          "At every stop and intersection there is an infrared diode that sends its own address with the NEC protocol. That is how the car knows where it is. The upper half of the address is the same for all our diodes, so signals from other transmitters in the room are ignored.",
+          "At the intersections the car uses its previous position and the destination to choose left, right or straight ahead, and it stops at a red light. An Arduino Nano receives the remote and controls the diodes. We made that part together with another group."
         ]
       },
       {
         "title": "Battery and charging",
         "paragraphs": [
-          "The car has a simulated battery that drains while it drives, with warnings below 10 and 5 per cent. A state machine handles driving, normal charging, emergency charging and cancelling. Emergency charging is five times as fast and costs three times as much. We made the choices with an infrared remote."
+          "The car has a simulated battery that drains faster the faster it drives, with warnings below 10 and 5 per cent. The level is stored in EEPROM, so it survives the car being switched off. Emergency charging is five times as fast and costs three times as much."
+        ]
+      },
+      {
+        "title": "Out of memory",
+        "paragraphs": [
+          "Suddenly the car skipped its calibration at start-up. The text on the display had used up the memory, leaving no room for a local variable. We moved the strings to flash and read them out one character at a time."
+        ]
+      },
+      {
+        "title": "What we would do differently",
+        "paragraphs": [
+          "The navigation was written at the very end and only fits our track, so it is hard to extend. Early on we also wrote poor commit messages, and spent a long time finding our way back to a version that worked."
         ]
       }
     ],
-    "captions": {},
+    "captions": {
+      "img/bil.webp": "The car. One wheel rotation is 11.8 cm, which we used to measure speed and distance.",
+      "img/pid-plott.webp": "Plot on the PC while we tuned the PID values.",
+      "img/bane.webp": "The track in black tape. The arrows show the two intersections, where the tape is removed in the middle.",
+      "img/banekart.webp": "Map of the track with the address of each infrared diode.",
+      "img/banekontroller.webp": "The track controller: an Arduino Nano and a demultiplexer that drives the diodes."
+    },
     "facts": [
       [
         "Platform",
@@ -110,5 +195,13 @@
       "Gruppe",
       "Tre studenter"
     ]
-  ]
+  ],
+  "hero": {
+    "file": "img/bil.webp",
+    "w": 921,
+    "h": 569,
+    "bg": "#ffffff",
+    "fit": "contain",
+    "caption": "Bilen. Én hjulrotasjon er 11,8 cm, og det brukte vi til å måle fart og avstand."
+  }
 }

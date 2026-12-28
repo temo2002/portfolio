@@ -6,11 +6,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IELS1001 Self-driving Zumo in a smart city · Temmam Nabil Altaie</title>
-<meta name="description" content="Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery with paid charging. Group project of three.">
+<meta name="description" content="Zumo robot that follows a line with PID control, finds the shortest way to a chosen place and keeps track of a simulated battery. Group project of three.">
 <meta name="theme-color" content="#f3f5f7">
 <link rel="icon" href="../../icon.png">
 <link rel="preload" href="../../fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=b06f128e">
+<link rel="stylesheet" href="../../style.css?v=6a20ac8a">
 <!-- seo:start -->
 <link rel="canonical" href="https://temmamaltaie.no/en/projects/2024-10-iels1001-zumo-smart-city.html">
 <link rel="alternate" hreflang="nb" href="https://temmamaltaie.no/projects/2024-10-iels1001-zumo-smart-city.html">
@@ -21,7 +21,7 @@
 <meta property="og:locale:alternate" content="nb_NO">
 <meta property="og:site_name" content="Temmam Nabil Altaie">
 <meta property="og:title" content="IELS1001 Self-driving Zumo in a smart city · Temmam Nabil Altaie">
-<meta property="og:description" content="Zumo robot that follows a line with PID control, recognises intersections and keeps track of a simulated battery with paid charging. Group project of three.">
+<meta property="og:description" content="Zumo robot that follows a line with PID control, finds the shortest way to a chosen place and keeps track of a simulated battery. Group project of three.">
 <meta property="og:url" content="https://temmamaltaie.no/en/projects/2024-10-iels1001-zumo-smart-city.html">
 <meta property="og:image" content="https://temmamaltaie.no/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -34,8 +34,10 @@
   <nav class="open-static">
     <a href="../#work">Work</a>
     <a href="../#timeline">Timeline</a>
-    <a href="../#about">About</a>
+    <a href="../#about">About me</a>
+    <a href="../#tools">Skills</a>
     <a href="../#contact">Contact</a>
+    <a class="nav-cv" href="../../cv/Temmam_Altaie_CV.pdf" target="_blank" rel="noopener">CV</a>
     <a class="lang-switch" href="../../projects/2024-10-iels1001-zumo-smart-city.html" hreflang="nb" lang="nb" title="Norsk versjon">NO</a>
   </nav>
 </header>
@@ -47,7 +49,7 @@
   <div class="project-meta-row"><span class="cat-tag">school</span> <span class="project-year">2024</span></div>
   <p class="project-lede">The main project of the first semester: a small tracked robot that drives itself around a course. Group project of three in the course IELS1001.</p>
   <ul class="tags"><li>C++</li><li>PID</li><li>PlatformIO</li><li>Zumo 32U4</li></ul>
-  
+  <figure class="fig fig-hero"><a class="tile" href="../../reports/2024-10-iels1001-zumo-smart-city/img/bil.webp" data-caption="The car. One wheel rotation is 11.8 cm, which we used to measure speed and distance." style="--bg:#ffffff;--fit:contain;--src:url(../../reports/2024-10-iels1001-zumo-smart-city/img/bil.webp)"><img src="../../reports/2024-10-iels1001-zumo-smart-city/img/bil.webp" alt="The car. One wheel rotation is 11.8 cm, which we used to measure speed and distance." width="921" height="569"></a><figcaption>The car. One wheel rotation is 11.8 cm, which we used to measure speed and distance.</figcaption></figure>
 
   <section class="project-section">
     <h2>In short</h2>
@@ -56,23 +58,43 @@
 
   <section class="project-section">
     <h2>The task</h2>
-    <p>The car was to drive itself in a small city, keep track of its battery and pay for charging. We split the code into separate libraries for line following, battery, display, remote control and driving data, so we could work in parallel on GitHub.</p>
+    <p>The car was to drive itself in a small city with a workplace, a McDonalds, a charging station and two traffic lights. We chose a place with the remote, and the car took the shortest way there.</p><p>The code is split into separate libraries for line following, battery, display, infrared receiver, navigation and driving data, so we could work in parallel on GitHub.</p>
   </section>
 
   <section class="project-section">
     <h2>My part: line following</h2>
-    <p>The sensors give a position between 0 and 4000, where 2000 means the car is in the middle of the line. The error goes into a PID controller that adjusts the speed of each track. The integral term is limited and reset near the middle, so it does not build up in turns.</p><p>When all five sensors see tape at once, the car switches between full and reduced speed. If only the two outermost are dark, it has found an intersection.</p><pre class="code"><code>integral += error;
+    <p>The sensors give a position between 0 and 4000, where 2000 means the car is in the middle of the line. The error goes into a PID controller that adjusts the speed of each track. The integral term is limited and reset near the middle, so it does not build up in turns.</p><p>When all five sensors see tape at once, the car switches between full and reduced speed. If only the two outermost are dark, it has found an intersection.</p><p>At first the same PID values gave different results from run to run. The fault was in the calibration of the line sensors, not in the controller. Once that was fixed, the car took sharp turns at full speed.</p><pre class="code"><code>integral += error;
 integral = constrain(integral, -1000, 1000);
 if (abs(error) &lt; 50) integral = 0;
 
 int derivative = error - lastError;
 int adjustment = Kp * error + Ki * integral + Kd * derivative;
-motors.setSpeeds(maxSpeed + adjustment, maxSpeed - adjustment);</code></pre>
+motors.setSpeeds(maxSpeed + adjustment, maxSpeed - adjustment);</code></pre><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2024-10-iels1001-zumo-smart-city/img/pid-plott.webp" data-caption="Plot on the PC while we tuned the PID values." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2024-10-iels1001-zumo-smart-city/img/pid-plott.webp" alt="Plot on the PC while we tuned the PID values." width="560" height="443" loading="lazy"></a><figcaption>Plot on the PC while we tuned the PID values.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2024-10-iels1001-zumo-smart-city/img/bane.webp" data-caption="The track in black tape. The arrows show the two intersections, where the tape is removed in the middle." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2024-10-iels1001-zumo-smart-city/img/bane.webp" alt="The track in black tape. The arrows show the two intersections, where the tape is removed in the middle." width="479" height="462" loading="lazy"></a><figcaption>The track in black tape. The arrows show the two intersections, where the tape is removed in the middle.</figcaption></figure></div>
+  </section>
+
+  <section class="project-section">
+    <h2>Finding the way</h2>
+    <p>At every stop and intersection there is an infrared diode that sends its own address with the NEC protocol. That is how the car knows where it is. The upper half of the address is the same for all our diodes, so signals from other transmitters in the room are ignored.</p><p>At the intersections the car uses its previous position and the destination to choose left, right or straight ahead, and it stops at a red light. An Arduino Nano receives the remote and controls the diodes. We made that part together with another group.</p><div class="gallery"><figure class="fig"><a class="tile" href="../../reports/2024-10-iels1001-zumo-smart-city/img/banekart.webp" data-caption="Map of the track with the address of each infrared diode." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2024-10-iels1001-zumo-smart-city/img/banekart.webp" alt="Map of the track with the address of each infrared diode." width="747" height="547" loading="lazy"></a><figcaption>Map of the track with the address of each infrared diode.</figcaption></figure><figure class="fig"><a class="tile" href="../../reports/2024-10-iels1001-zumo-smart-city/img/banekontroller.webp" data-caption="The track controller: an Arduino Nano and a demultiplexer that drives the diodes." style="--bg:#ffffff;--fit:contain"><img src="../../reports/2024-10-iels1001-zumo-smart-city/img/banekontroller.webp" alt="The track controller: an Arduino Nano and a demultiplexer that drives the diodes." width="1080" height="508" loading="lazy"></a><figcaption>The track controller: an Arduino Nano and a demultiplexer that drives the diodes.</figcaption></figure></div>
   </section>
 
   <section class="project-section">
     <h2>Battery and charging</h2>
-    <p>The car has a simulated battery that drains while it drives, with warnings below 10 and 5 per cent. A state machine handles driving, normal charging, emergency charging and cancelling. Emergency charging is five times as fast and costs three times as much. We made the choices with an infrared remote.</p>
+    <p>The car has a simulated battery that drains faster the faster it drives, with warnings below 10 and 5 per cent. The level is stored in EEPROM, so it survives the car being switched off. Emergency charging is five times as fast and costs three times as much.</p>
+  </section>
+
+  <section class="project-section">
+    <h2>Out of memory</h2>
+    <p>Suddenly the car skipped its calibration at start-up. The text on the display had used up the memory, leaving no room for a local variable. We moved the strings to flash and read them out one character at a time.</p><pre class="code"><code>void printStringDisplay(const char* str) {
+    char c;
+    while ((c = pgm_read_byte(str++))) {
+        Display.print(c);
+    }
+}</code></pre>
+  </section>
+
+  <section class="project-section">
+    <h2>What we would do differently</h2>
+    <p>The navigation was written at the very end and only fits our track, so it is hard to extend. Early on we also wrote poor commit messages, and spent a long time finding our way back to a version that worked.</p>
   </section>
 
   <section class="project-section">

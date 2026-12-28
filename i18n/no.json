@@ -165,5 +165,17 @@
   "cf4_t": "Prosjektfag",
   "cf4_d": "A i alle fire",
   "p4_img": "i2c-signal.webp",
-  "p4_alt": "Tegning av I2C-signalet når driveren sender adressen 0x68 med skrivebit og får ACK"
+  "p4_alt": "Tegning av I2C-signalet når driveren sender adressen 0x68 med skrivebit og får ACK",
+  "p5_title": "UART på FPGA",
+  "p5_status": "Gruppeprosjekt på to, 2026",
+  "p5_text": "UART-modul i VHDL med 11 baudrater opp til 1 Mbit/s, testet mot en ESP32 uten feil. Den første mottakeren feilet når tegnene kom tett. Vi fant årsaken med logikkanalysator og bygde den om.",
+  "p5_alt": "DE10-Lite-kort koblet til en ESP32 under test av baudrater",
+  "id_now": "naa",
+  "sec_now": "Jobber med nå",
+  "now1_t": "Drone fra bunnen av",
+  "now1_d": "Jeg skal lage min egen drone, med egen flight controller og egne motorstyringer (ESC). Kretskortene tegner jeg selv.",
+  "now2_t": "Mixed-signal i KiCad",
+  "now2_d": "Tar kurset Mixed-Signal Hardware Design with KiCad av Philip Salmony (Phil’s Lab), fra idé til kort som er klart for produksjon.",
+  "now3_t": "Avansert digital maskinvare",
+  "now3_d": "Tar også Advanced Digital Hardware Design av samme kursholder, om kort med FPGA, DDR3-minne og raske grensesnitt."
 }
