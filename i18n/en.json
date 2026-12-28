@@ -114,8 +114,6 @@
   "github_link": "GitHub ↗",
   "hero_facts": "Bachelor in electronic systems design at NTNU in Trondheim, graduating 2027. Looking for a summer job in 2027.",
   "btn_cv": "CV (PDF)",
-  "hero_photo_alt": "Green circuit board with an ESP32, ADC and connected battery, with red and green LEDs lit",
-  "hero_photo_cap": "The circuit board for the ECG measurement system, with ESP32, ADC and battery.",
   "p1_alt": "Inside of the vibration belt with motors and wiring",
   "p2_alt": "The ECG interface circuit on a breadboard",
   "p3_alt": "PCB layout for the second revision of the converter",

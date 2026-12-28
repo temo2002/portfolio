@@ -114,8 +114,6 @@
   "github_link": "GitHub ↗",
   "hero_facts": "Bachelor i elektronisk systemdesign ved NTNU i Trondheim, ferdig 2027. Ser etter sommerjobb 2027.",
   "btn_cv": "CV (PDF)",
-  "hero_photo_alt": "Grønt kretskort med ESP32, ADC og tilkoblet batteri, med røde og grønne lysdioder på",
-  "hero_photo_cap": "Kretskortet til EKG-målesystemet, med ESP32, ADC og batteri.",
   "p1_alt": "Innsiden av vibrasjonsbeltet med motorer og ledninger",
   "p2_alt": "EKG-interfacekretsen på brødbrett",
   "p3_alt": "PCB-layout for andre revisjon av omformeren",

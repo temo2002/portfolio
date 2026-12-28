@@ -54,8 +54,7 @@ h1 { font-size: clamp(40px, 5.2vw, 60px); line-height: 1.04; font-weight: 600; l
 .btn.primary:hover { background: #353b45; border-color: #353b45; }
 .link { text-decoration: underline; text-decoration-color: #aeb4bc; text-underline-offset: 4px; }
 .link:hover { color: var(--brass); text-decoration-color: currentColor; }
-.hero-photo { margin: 0; }
-.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 56% 50%; }
+.hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 82%; }
 figcaption { font-size: 14px; line-height: 1.45; color: var(--muted); margin-top: 10px; }
 
 /* ---------- Seksjoner ---------- */
@@ -87,11 +86,8 @@ h2.sec { font-size: 28px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 
 .al-item p:not(.status):not(.more) { margin: 0; color: var(--body); }
 .al-item .more { margin-top: 8px; }
 
-.about { display: grid; grid-template-columns: 1fr 340px; gap: 72px; align-items: start; }
 .about-text { max-width: 40em; }
 .about-text p { margin: 0 0 16px; color: var(--body); }
-.about-photo { margin: 0; }
-.about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 65%; }
 
 .tools { display: grid; grid-template-columns: 160px 1fr; margin: 0; border-top: 1px solid var(--line); }
 .tools dt, .tools dd { padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -214,16 +210,12 @@ body.lb-open { overflow: hidden; }
   .hero { gap: 36px; }
   .project { grid-template-columns: 240px 1fr; gap: 28px; }
   .alongside { gap: 36px; }
-  .about { grid-template-columns: 1fr 260px; gap: 40px; }
 }
 @media (max-width: 700px) {
   section { padding-top: 64px; }
-  .hero, .alongside, .about, .demo { grid-template-columns: 1fr; }
+  .hero, .alongside, .demo { grid-template-columns: 1fr; }
   .hero { padding-top: 40px; }
-  .hero-photo img { aspect-ratio: 6 / 5; }
   .project { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; }
-  .about-photo { order: -1; }
-  .about-photo img { aspect-ratio: 1 / 1; }
   .tools { grid-template-columns: 1fr; }
   .tools dt { border: 0; padding: 14px 0 0; }
   .tools dd { padding-top: 2px; }
