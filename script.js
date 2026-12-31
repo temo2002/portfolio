@@ -75,7 +75,7 @@ const FILTERS = [
   { id: "project", name: TL.project, test: (e) => e.isProject && e.category !== "work" },
   ...["krets", "kode", "fpga", "signal"].map((id) => ({ id, name: TL[id], topic: true, test: (e) => (e.types || []).includes(id) })),
 ];
-const nowYear = () => { const d = new Date(); return d.getFullYear() + d.getMonth() / 12 + d.getDate() / 365; };
+const nowYear = () => { const d = new Date(); return d.getFullYear() + (d.getMonth() + (d.getDate() - 1) / new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()) / 12; };
 const toYear = (s) => {
   if (s === "present") return nowYear();
   const [y, m] = String(s).split("-").map(Number);
@@ -92,7 +92,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const pageUrl = (e) => e.projectPage + ".html";
 
 function normalize(raw) {
-  const start = toYear(raw.start), end = Math.max(start, raw.end ? toYear(raw.end) : start);
+  const start = toYear(raw.start), end = Math.max(start, raw.status === "ongoing" ? nowYear() : raw.end ? toYear(raw.end) : start); // pågående går alltid fram til nå
   return { ...raw, startVal: start, endVal: end };
 }
 
@@ -128,7 +128,7 @@ function makeScale(minYear, lastYear, view, wide) {
   let at = 0;
   cols.forEach((c) => { c.x = at; at += c.px; });
   const conv = (v) => { const c = cols.find((k) => v < k.to) || cols[cols.length - 1]; return c.x + ((v - c.from) / (c.to - c.from)) * c.px; };
-  const width = Math.max(conv(nowYear()) + 70, view);
+  const width = Math.max(conv(nowYear()) + 90, view);
   const inv = (px) => { const c = cols.find((k) => px < k.x + k.px) || cols[cols.length - 1]; return c.from + ((px - c.x) / c.px) * (c.to - c.from); };
   return { cols, x: conv, year: inv, width };
 }
@@ -156,7 +156,7 @@ function renderTimeline(keep) {
   });
   const width = scale.width = Math.max(scale.width, ...entries.map((e) => e.right + 8));
   inner.style.width = width + "px";
-  inner.innerHTML = `<div class="tl-axis">${cols.map((c) => `<span style="left:${c.x}px">${c.label}</span>`).join("")}<span class="now" style="left:${x(now)}px">${STR.now}</span></div>
+  inner.innerHTML = `<div class="tl-axis">${cols.map((c) => `<span style="left:${c.x}px">${c.label}</span>`).join("")}<span class="now" style="left:${Math.max(x(now), cols[cols.length - 1].x + 46)}px">${STR.now}</span></div>
     <div class="tl-guides">${cols.slice(1).map((c) => `<i style="left:${c.x}px"></i>`).join("")}</div>`;
   const labels = $("tlLabels");
   labels.innerHTML = "";
